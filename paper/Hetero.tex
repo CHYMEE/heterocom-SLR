@@ -23,7 +23,7 @@
 \maketitle
 
 \begin{abstract}
-The growth of Industrial Internet of Things (IIoT) deployments increases demand for collaborative learning across unequal devices, yet existing federated learning (FL), compression, and blockchain methods address their joint requirements only partially. This systematic literature review evaluates five capabilities in blockchain-enabled FL for resource-constrained IIoT: live-resource-driven compression, convergence-guaranteed aggregation across mismatched models, contribution-metadata forgery protection, constant-cost on-chain verification, and multi-tier hardware evaluation. Following PRISMA 2020, searches of five databases from July to September 2026 identified 4,475 records; 3,117 unique records were screened, 323 full texts assessed, and 291 studies included. Each capability was rated Demonstrated, Partially demonstrated, or Not demonstrated/reported. No study demonstrated live-resource-driven compression; 5 (2\%), 39 (13\%), 8 (3\%), and 22 (8\%) demonstrated the remaining capabilities, respectively. Seventeen studies (5.84\%) were Demonstrated or Partially demonstrated on at least three capabilities, but none demonstrated all five; within the retrieved evidence, joint operation on resource-constrained hardware therefore remains undemonstrated. The review distinguishes complete from partial support and defines evidence requirements for integrated, resource-aware designs.
+The growth of Industrial Internet of Things (IIoT) deployments increases demand for collaborative learning across unequal devices, but federated learning (FL), compression, and blockchain methods address their requirements only partially. This systematic literature review evaluates five evidence dimensions for resource-constrained IIoT: live-resource-driven compression, convergence under model mismatch, contribution-integrity verification, operation-specific verification cost, and physical multi-tier evaluation. Following PRISMA 2020, searches of five databases from July to September 2026 identified 4,475 records; 3,117 unique records were screened, 323 full texts assessed, and 291 studies included. Each dimension was rated Demonstrated, Partially demonstrated, or Not demonstrated/reported. Demonstrated evidence was sparse and uneven: studies often reported relevant mechanisms without evidence fully matching the operational criteria, and verification results concerned different operations and scaling variables. No study demonstrated all five dimensions under the stated operational criteria. Evidence connecting them remained fragmented across the retrieved studies and did not establish integrated operation in practice. By distinguishing complete, partial, and unreported support, the review provides a reproducible assessment framework and research agenda for integrated, resource-aware designs.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -43,11 +43,11 @@ Federated learning (FL)~\cite{mcmahan2017communication} provides a way for parti
 
 The review focuses on five related technical concerns in blockchain-enabled federated learning (BFL), which correspond to its five capabilities.
 
-\textbf{Resource adaptation}.Model compression, such as pruning, quantization or submodel selection, reduces local training cost, whereas update compression reduces communication~\cite{323_cui2022fast,325_cui2020creat,71_ma2026dynamic}. Both differ from communication scheduling~\cite{37r_10856890}, client selection~\cite{35r_computers15030155} and resource allocation~\cite{ferreira2023resource}, and each can use a common setting, a predefined device-tier setting or one selected from current device resources~\cite{71_ma2026dynamic}.
+\textbf{Resource adaptation}. Model compression, such as pruning, quantization or submodel selection, reduces local training cost, whereas update compression reduces communication~\cite{323_cui2022fast,325_cui2020creat,71_ma2026dynamic}. Both differ from communication scheduling~\cite{37r_10856890}, client selection~\cite{35r_computers15030155} and resource allocation~\cite{ferreira2023resource}, and each can use a common setting, a predefined device-tier setting or one selected from current device resources~\cite{71_ma2026dynamic}.
 
 \textbf{Aggregation under mismatch}. Clients that adapt differently produce updates that differ in some respect, and a study must name which one: parameter dimensions, submodels, sparsity masks, numerical precision, model architecture, or output logits. Federated distillation, which exchanges soft labels or logits instead of parameters, is one route for the last case~\cite{3_abdulredha2026blockchain,7_javed2025ai}. Empirical results alone do not establish a convergence guarantee for the mismatch actually used.
 
-\textbf{Contribution-metadata integrity}. Blockchain may support coordination or record keeping, but storing a submitted value does not verify its correctness. A verification claim must state which property is checked: sender authentication, artifact integrity, training correctness, contribution quality, or truthfulness of a resource or compression claim.
+\textbf{Contribution-integrity verification}. Blockchain may support coordination or record keeping, but storing a submitted value does not verify its correctness. A verification claim must state which property is checked: identity, provenance, artifact integrity, execution correctness, contribution quality, or truthfulness of a resource or compression claim.
 
 \textbf{Verification cost}. A verification claim must also report its overhead, such as gas~\cite{330_li2026bflp} or on-chain latency~\cite{98_bellachia2025verifbfl}, and an O(1) claim must name its scaling variable: constant storage in model size~\cite{121_xu2023zkfl}, constant time per proof in circuit size~\cite{98_bellachia2025verifbfl} and approximately constant gas per submission across node counts~\cite{330_li2026bflp} are different properties, none of which implies constant total cost as participants grow.
 
@@ -60,12 +60,12 @@ Table~\ref{tab:related_reviews} compares ten representative reviews with this on
 \subsection{Review objective and questions}
 \label{sec:rqs}
 
-This review examines how the included primary studies address five capabilities: (a) live-resource-driven compression, (b) convergence-guaranteed aggregation across model mismatch, (c) explicit metadata-forgery threat modeling and defense, (d) $O(1)$ on-chain verification, and (e) evaluation across heterogeneous hardware tiers. Its purpose is to determine how completely included studies address these capabilities and which combinations appear in the reviewed evidence. It asks:
+This review examines how the included primary studies address five capabilities: (a) live-resource-driven compression, (b) convergence-guaranteed aggregation across model mismatch, (c) contribution-integrity verification, (d) operation-specific verification-cost evidence, and (e) evaluation across heterogeneous hardware tiers. Its purpose is to determine how completely included studies address these capabilities and which combinations appear in the reviewed evidence. It asks:
 \begin{enumerate}
   \item How are compression settings selected for clients with different or changing resource profiles?
   \item How are differently sized or represented client updates aggregated, and what convergence analysis is provided?
-  \item What threat models and mechanisms address forged contribution metadata?
-  \item What on-chain verification methods claim constant complexity, and what overhead do they report?
+  \item Which contribution claims are verified, by what mechanisms, and with what evidence?
+  \item Which verification operations and scaling variables are evaluated, and what overhead is reported?
   \item How are the included studies evaluated on heterogeneous physical hardware, and across how many device tiers?
   \item Which combinations of the five capabilities co-occur within the same study, and which combinations are not represented?
 \end{enumerate}
@@ -77,8 +77,8 @@ The contributions of this review are:
 \begin{itemize}
   \item An operationalized five-capability framework with an explicit rating scale (Demonstrated, Partially demonstrated, and Not demonstrated/reported) for each included study;
   \item A final adjudicated evidence matrix for 291 included studies, in which disagreements between the reviewers' ordinal scores were resolved by discussion, with the senior arbiter deciding when they could not agree;
-  \item An assessment, limited to the included studies, of individual capability coverage and co-occurrence, including the finding that no included study satisfies all five capabilities; and
-  \item Researcher-oriented priorities for reporting and evaluating resource adaptation, aggregation guarantees, metadata integrity, verification cost, and hardware heterogeneity.
+  \item An assessment, limited to the included studies, of individual capability coverage and the evidence needed to compute co-occurrence consistently; and
+  \item Researcher-oriented priorities for reporting and evaluating resource adaptation, aggregation guarantees, contribution integrity, verification cost, and hardware heterogeneity.
 \end{itemize}
 
  Section~\ref{sec:background} defines the concepts and positions the review against prior work. Section~\ref{sec:methods} describes the method. Section~\ref{sec:results-main} reports the results, Section~\ref{sec:discussion} discusses them, Section~\ref{sec:limitations} gives limitations, and Section~\ref{sec:conclusions} concludes. Figure~\ref{fig:paper-structure} summarizes this organization.
@@ -174,14 +174,14 @@ Recording does not verify: preserving a claim does not make it true, and matchin
 
 Reviews describe verification and auditing as processes with evidence, verifiers and acceptance decisions~\cite{11r_dib2026blockchain}, and in the included studies smart contracts take on coordination, update-checking, validation and incentive roles in varying combinations~\cite{116_mehta2024blockchain,227_singh2025blockchain,199_meenakshisundaram2025blockchain}; such roles still require the specific relation checked and its implementation evidence. Other security objectives remain distinct. Authentication establishes who sent a contribution~\cite{18r_s25247619}, for example through policy-based access control, submission permissions or post-quantum signatures~\cite{95_kalapaaking2023smart,196_gupta2025blockchain,183_commey2025post}, not whether the contribution is valid. Secure aggregation protects individual updates while computing their aggregate~\cite{26r_fi17070308,28r_9830997}, and robustness concerns the effect of malicious updates, which trades off against concealing them~\cite{19r_Xia2024PrivacyPreserving,12r_JIMENEZGUTIERREZ2026104155}. LPBFL~\cite{223_fan2023lightweight} and a later comment identifying a signature-forgery weakness in it~\cite{184_sui2024comments} show why each security claim must be assessed separately.
 
-Contribution-metadata forgery concerns a participant that falsifies claims about what it did, rather than sending harmful model values. Such claims can fall under any of the six targets above; misreporting the compression ratio, sparsity mask or numeric precision applied to an update, so that it appears cheaper, larger or more complete than it is, is the case that matters most for heterogeneous compression. Assessing this threat requires identifying manipulable metadata, adversary capabilities, verifier-accessible information, and the checked property; a general poisoning threat model or immutable update log does not necessarily supply this evidence.
+Contribution-integrity verification concerns whether a system checks a specified claim about a participant or its contribution, rather than merely recording submitted values. The six targets above include identity and provenance, submitted-artifact integrity, execution correctness, contribution quality, resource or compression claims, and policy compliance. Assessing this capability requires identifying the manipulable claim, adversary capabilities, verifier-accessible information, and checked property; a general poisoning threat model or immutable update log does not necessarily supply this evidence.
 
-An O(1) claim must name the verification operation and the variable against which its cost is constant; a constant-cost check repeated for every client does not give constant total cost per round. Overhead is therefore recorded as proof generation, proof checking, transaction submission, gas, storage, finality and total round cost, with on-chain and off-chain costs kept separate, and criterion (d) is scored Yes only when the per-submission on-chain check is constant with respect to a stated variable and supported by measured overhead. Reviews linking resource-limited training with decentralized coordination~\cite{38r_fragkou2024joint} and examining blockchain-based FL attacks, privacy, scalability and resource allocation~\cite{54r_manthu2025blockchain,57r_lakshmi2025systematic} motivate evaluating verification together with heterogeneous compression and aggregation.
+An $O(1)$ claim must name the verification operation and the variable against which its cost is constant; a constant-cost check repeated for every client does not give constant total cost per round. Overhead is therefore recorded as proof generation, proof checking, transaction submission, gas, storage, finality, and total round cost, with on-chain and off-chain costs kept separate. Criterion (d) is Demonstrated only when the verified operation, scaling variable, complexity relationship, and measured overhead are stated; constant storage, fixed contract-call count, constant per-proof checking, and constant total round cost are recorded as different claims. Reviews linking resource-limited training with decentralized coordination~\cite{38r_fragkou2024joint} and examining blockchain-based FL attacks, privacy, scalability and resource allocation~\cite{54r_manthu2025blockchain,57r_lakshmi2025systematic} motivate evaluating verification together with heterogeneous compression and aggregation.
 
 \begin{figure}[!htb]
   \centering
   \includegraphics[width=\columnwidth]{figures/Figure_3_Architecture_Upgraded.pdf}
-  \caption{End-to-end capability architecture. Circled letters mark where capabilities (a)--(e) apply: (a) compression set from measured resources, (b) convergence-guaranteed aggregation under model mismatch, (c) protection against forged contribution metadata, (d) constant-cost on-chain verification, and (e) evaluation on heterogeneous physical hardware tiers.}
+  \caption{End-to-end capability architecture. Circled letters mark where capabilities (a)--(e) apply: (a) compression set from measured resources, (b) convergence-guaranteed aggregation under model mismatch, (c) verification of specified contribution properties, (d) operation-specific verification-cost evidence, and (e) evaluation on heterogeneous physical hardware tiers.}
   \label{fig:Architecture}
 \end{figure}
 
@@ -193,7 +193,7 @@ Broad reviews establish the FL--IoT setting: the review in~\cite{hosseinzadeh202
 Security-oriented reviews address blockchain-based FL architectures, trust and IoT security~\cite{42r_issa2023blockchain,15r_liu2024enhancing}, blockchain-enabled defenses including verification and auditing~\cite{11r_dib2026blockchain}, and robust FL~\cite{43r_10.1145/3727643}; recent systematic reviews examine blockchain-enabled FL frameworks for IoT and edge computing~\cite{57r_lakshmi2025systematic} and their attacks, privacy and system integration~\cite{54r_manthu2025blockchain}. Solis et al.~\cite{solis2024synergy} give the closest integration perspective across fog computing and blockchain-enabled FL. The present review is narrower: it assesses evidence for specific capabilities within primary studies.
 
 
-Table~\ref{tab:related_reviews} summarizes representative reviews by publication year, setting and principal emphasis. The reviews fall into two groups that do not overlap. Compression- and heterogeneity-oriented reviews~\cite{ferreira2023resource,37r_10856890,24r_pei2024review,25r_fan2024survey,38r_fragkou2024joint,45r_da2025tiny} address resource adaptation, model mismatch and constrained hardware, whereas blockchain-oriented reviews~\cite{42r_issa2023blockchain,solis2024synergy,11r_dib2026blockchain} address verification, trust and security. No review in Table~\ref{tab:related_reviews} examines compression and verification together, and none assesses whether primary studies meet a specific evidence threshold for either. The combination left uncovered is compression set from measured device state (a), a convergence proof for the resulting model mismatch (b), protection against forged claims about that compression (c), and constant-cost on-chain checking of those claims (d), evaluated on distinct physical hardware tiers (e).
+Table~\ref{tab:related_reviews} summarizes representative reviews by publication year, setting and principal emphasis. The reviews fall into two groups that do not overlap. Compression- and heterogeneity-oriented reviews~\cite{ferreira2023resource,37r_10856890,24r_pei2024review,25r_fan2024survey,38r_fragkou2024joint,45r_da2025tiny} address resource adaptation, model mismatch and constrained hardware, whereas blockchain-oriented reviews~\cite{42r_issa2023blockchain,solis2024synergy,11r_dib2026blockchain} address verification, trust and security. No review in Table~\ref{tab:related_reviews} examines compression and verification together, and none assesses whether primary studies meet a specific evidence threshold for either. The combination left uncovered is compression set from measured device state (a), a convergence proof for the resulting model mismatch (b), verification of claims about the contribution and its compression (c), and explicit accounting of the relevant verification operation and scaling variable (d), evaluated on distinct physical hardware tiers (e).
 
 \begin{table*}[t]
 \centering
@@ -274,7 +274,7 @@ privacy preservation, and secure aggregation. \\
 & \textbf{Heterogeneous-compression FL and blockchain verification
 for constrained IIoT}
 & \textbf{Joint assessment of live-resource compression, convergence
-guarantees under model mismatch, metadata-forgery threat models,
+ guarantees under model mismatch, contribution-integrity claims,
 verification complexity and overhead, and physical hardware tiers}. \\
 
 \hline
@@ -356,8 +356,8 @@ The search covered IEEE Xplore, ACM Digital Library, Google Scholar, Web of Scie
 \midrule
 \textbf{(A)} & Adaptive live-resource compression: \blk{FL} AND \blk{COMP} AND \blk{ADAPT} AND \blk{RES} \\
 \textbf{(B)} & Convergence-guaranteed aggregation: \blk{FL} AND \blk{AGG} AND \blk{MISM} AND \blk{CONV} \\
-\textbf{(C)} & Metadata-forgery threat model: \blk{FL} AND \blk{ATTACK} AND \blk{META} \\
-\textbf{(D)} & $O(1)$ on-chain verification: \blk{FLX} AND \blk{CHAIN} AND \blk{VERIFY} AND \blk{COST} \\
+\textbf{(C)} & Contribution-integrity verification: \blk{FL} AND \blk{ATTACK} AND \blk{META} \\
+\textbf{(D)} & Operation-specific verification cost: \blk{FLX} AND \blk{CHAIN} AND \blk{VERIFY} AND \blk{COST} \\
 \textbf{(E)} & Heterogeneous multi-tier evaluation: \blk{FL} AND \blk{HETERO} AND \blk{HARDWARE} \\
 \bottomrule
 \end{tabular}
@@ -392,9 +392,9 @@ Scopus         & 111 & 49  & 182 & 135   & 244   & \textbf{721} \\
 \subsubsection{Eligibility criteria}
 \label{subsec:eligibility}
 
-English-language primary studies published in peer-reviewed journals or conference proceedings from 2022 through September~1, 2026, with an accessible full text, were eligible. At title and abstract screening, a study advanced when the abstract established a meaningful connection between federated learning (FL) and blockchain technology and indicated relevance to at least one of the five capabilities: resource-driven compression, aggregation across mismatched model sizes, contribution-metadata forgery or Byzantine threats, lightweight on-chain verification, or heterogeneous multi-tier evaluation in industrial Internet of Things (IIoT) or edge environments. Studies from adjacent domains, including healthcare, finance, energy, vehicular networks, unmanned aerial vehicles, metaverse applications, 6G spectrum, digital twins, and smart grids, advanced when they linked FL and blockchain and presented a clear compression or verification contribution. At full text, reviewers checked each study's technical contribution and quantitative outcomes; whether it addressed a named industrial or critical-infrastructure use case or a device-level resource limit on named hardware, with non-IID data on identical hardware not counting; and which role blockchain played and whether its checks affected update acceptance, rejection or weighting.
+English-language primary studies published in peer-reviewed journals or conference proceedings from 2022 through September~1, 2026, with an accessible full text, were eligible. At title and abstract screening, a study advanced when the abstract established a meaningful connection between federated learning (FL) and blockchain technology and indicated relevance to at least one of the five capabilities: resource-driven compression, aggregation across mismatched model sizes, contribution-integrity verification or Byzantine threats, operation-specific verification cost, or heterogeneous multi-tier evaluation in industrial Internet of Things (IIoT) or edge environments. Studies from adjacent domains, including healthcare, finance, energy, vehicular networks, unmanned aerial vehicles, metaverse applications, 6G spectrum, digital twins, and smart grids, advanced when they linked FL and blockchain and presented a clear compression or verification contribution. At full text, reviewers checked each study's technical contribution and quantitative outcomes; whether it addressed a named industrial or critical-infrastructure use case or a device-level resource limit on named hardware, with non-IID data on identical hardware not counting; and which role blockchain played and whether its checks affected update acceptance, rejection or weighting.
 
-Studies were excluded when statistical data heterogeneity was their only relevant feature, when they focused solely on blockchain ledger operations, when they were consumer-IoT studies without relevant edge, resource, or industrial framing, or when their application was unrelated. Surveys, reviews, and taxonomies were retained separately as related work. Each included study was then rated Yes (Demonstrated), Partial (Partially demonstrated) or No (Not demonstrated or reported) for each capability; a Yes rating was not required for inclusion
+Studies were excluded when statistical data heterogeneity was their only relevant feature, when they focused solely on blockchain ledger operations, when they were consumer-IoT studies without relevant edge, resource, or industrial framing, or when their application was unrelated. Surveys, reviews, and taxonomies were retained separately as related work. Each included study was rated Demonstrated, Partially demonstrated, or Not demonstrated/reported for each capability; a Demonstrated rating was not required for inclusion.
 
 \subsubsection{Record management and screening tools}
 \label{subsec:tools}
@@ -413,7 +413,7 @@ For title/abstract screening, inter-rater agreement was approximately 91\% raw a
 
 Data extraction and reconciliation were managed in Microsoft Excel. For each included study, the evidence matrix records bibliographic metadata (title, authors, year, venue, DOI/URL), five capability scores, accuracy and F1, reported cost/overhead metrics (gas, latency, memory, compression ratio), dataset and hardware/testbed, and a brief contribution and limitation summary, leaving unreported metrics blank rather than inferred.
 
-Each capability column (A)--(E), answering RQ1--RQ5, is organized into sub-criteria with descriptive categories, and a study may fall into several categories of one sub-criterion. The last sub-criterion is the capability score, assigned through a screening question as Yes, Partial or No, so a study can contribute descriptive evidence without satisfying the capability. RQ6 analyzes pairwise and higher-order combinations of Yes ratings, and separately of Yes or Partial ratings  Figure~\ref{fig:extraction-framework}.
+Each capability column (A)--(E), answering RQ1--RQ5, is organized into sub-criteria with descriptive categories, and a study may fall into several categories of one sub-criterion. The last sub-criterion is the capability score, assigned through a screening question as Demonstrated, Partially demonstrated, or Not demonstrated/reported, so a study can contribute descriptive evidence without satisfying the capability. RQ6 analyzes pairwise and higher-order combinations of Demonstrated ratings and, separately, Demonstrated or Partially demonstrated ratings (Fig.~\ref{fig:extraction-framework}).
 
 % \begin{figure*}[!t]
   % \centering
@@ -423,8 +423,8 @@ Each capability column (A)--(E), answering RQ1--RQ5, is organized into sub-crite
 % \end{figure*}
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/Figure_4_Polished capability co-occurrence research framework.png}
-\caption{Five-Capability Assessment Framework}
+\includegraphics[width=\columnwidth]{figures/Figure_4_Capability_Assessment_DPNNR_v2.png}
+\caption{Five-capability assessment framework. D: Demonstrated; P: Partially demonstrated; N--NR: Not demonstrated/reported.}
   \label{fig:extraction-framework}
 \end{figure}
 Study quality was checked separately from the capability ratings by the same two reviewers. For each included study, reviewers recorded whether it stated a clear threat model, described its experimental design, compared against stated baselines, provided enough detail to reproduce the experiments, reported its hardware, aligned its theorem with the system as implemented, and reported measured blockchain costs. This descriptive assessment informed PRISMA 2020 item 11 without affecting capability ratings or study inclusion. Reporting bias (item 14) and certainty of evidence (item 15) were not assessed.
@@ -453,9 +453,9 @@ Study quality was checked separately from the capability ratings by the same two
 \par\noindent (f)~\textit{Resource adaptation outside compression:} epochs, resource allocation, aggregation frequency or incentives adapt while model and update size stay unchanged~\cite{78_ahmed2026secure}, including contribution- or uncertainty-based participant selection~\cite{141_ma2024towards,326_s2025blockchain} and a VRF-based selection protocol~\cite{161_hossain2024mitigating}; these are recorded but not counted as adaptive compression.
 
 \textit{4. Capability score (a).} Screening question: does the compression ratio change in response to the device's measured resource state at runtime, or is it assigned once in advance by device class or tier?
-\par\noindent (a)~\textit{Yes:} the ratio is adjusted at runtime from the live resource state of the device.
-\par\noindent (b)~\textit{Partial:} the ratio is drawn from fine-grained but fixed tiers, or adapts at runtime to update or link conditions rather than to the device's measured resources.
-\par\noindent (c)~\textit{No:} the ratio is fixed, or coarse tiers are assigned in advance.
+\par\noindent (a)~\textit{Demonstrated:} the ratio is adjusted at runtime from the live resource state of the device.
+\par\noindent (b)~\textit{Partially demonstrated:} the ratio is drawn from fine-grained but fixed tiers, or adapts at runtime to update or link conditions rather than to the device's measured resources.
+\par\noindent (c)~\textit{Not demonstrated/reported:} the ratio is fixed, or coarse tiers are assigned in advance.
 
 \textbf{Convergence-guaranteed aggregation (Column (B), RQ2).} This criterion records how client contributions are combined, where and when the combination takes place, and what convergence evidence supports it.
 
@@ -480,18 +480,18 @@ Study quality was checked separately from the capability ratings by the same two
 \par\noindent (c)~\textit{Formal analysis involving heterogeneous structures:} the analysis is stated for heterogeneous architectures or model granularities \cite{298_hao2025bio}.
 
 \textit{4. Capability score (b).} Screening question: when devices submit models of different sizes, does the study provide a convergence guarantee (a proof or formal bound) for the aggregation, or only empirical accuracy results?
-\par\noindent (a)~\textit{Yes:} a formal proof or bound covers aggregation across the mismatched model sizes.
-\par\noindent (b)~\textit{Partial:} the size mismatch is handled in the aggregation, but convergence is supported only empirically.
-\par\noindent (c)~\textit{No:} empirical results cover only equal-sized models, or all clients share one model size.
+\par\noindent (a)~\textit{Demonstrated:} a formal proof or bound covers aggregation across the mismatched model sizes.
+\par\noindent (b)~\textit{Partially demonstrated:} the size mismatch is handled in the aggregation, but convergence is supported only empirically.
+\par\noindent (c)~\textit{Not demonstrated/reported:} empirical results cover only equal-sized models, or all clients share one model size.
 
-\textbf{Metadata-forgery threat model (Column (C), RQ3).} This criterion records which adversarial behaviors a study considers, which mechanisms it uses against them, and how the security claims are supported.
+\textbf{Contribution-integrity verification (Column (C), RQ3).} This criterion records which contribution property a study checks, the adversarial behavior or false claim addressed, the verification mechanism, and the reported evidence.
 
 \textit{1. Threat type.} The adversarial behavior in the threat model.
 \par\noindent (a)~\textit{Poisoning:} manipulated data or model updates, including label flipping, backdoors, and weight poisoning \cite{148_dong2024defending}.
 \par\noindent (b)~\textit{Tampering and Byzantine message faults:} modification of updates in transit or storage, or equivocation among consensus participants \cite{67_usama2026blockchain}.
 \par\noindent (c)~\textit{Identity attacks:} Sybil identities, impersonation, and device spoofing \cite{74_kamran2026blockchain,90_ji2023lafed}.
 \par\noindent (d)~\textit{Free-riding and lazy participation:} obtaining rewards or the global model without genuine training, including fabricated or plagiarized updates \cite{315_duan2025exploiting,94_lin2024refiner,212_li2026pofel,246_zhao2024context}.
-\par\noindent (e)~\textit{Contribution-metadata forgery:} false claims about a contribution rather than manipulation of its weights, such as misreported accuracy or loss \cite{37_jin2023blockchain} and falsified update metadata \cite{301_elmahallawy2025decentralized}. UNITE checks quality-assessment calculations with Pedersen commitments~\cite{100_he2023unite}.
+\par\noindent (e)~\textit{Contribution-integrity verification:} checks of specified claims about a participant or contribution, including misreported accuracy or loss \cite{37_jin2023blockchain}, falsified update metadata \cite{301_elmahallawy2025decentralized}, and quality-assessment calculations checked with Pedersen commitments in UNITE~\cite{100_he2023unite}.
 \par\noindent (f)~\textit{Inference and privacy attacks:} recovery of private information from shared updates or aggregates \cite{35_feng2026bfls}.
 \par\noindent (g)~\textit{Aggregator misbehavior:} omitting, replacing or inserting updates or deviating from the agreed rule~\cite{121_xu2023zkfl,57_zhou2024vdfchain,203_ahmadi2024zkfdl,247_roy2023blockchain}, checked with homomorphic authenticators, hashing, dual-key aggregation or vector hashes~\cite{167_bottoni2025verifiability,192_lei2025lpv,221_zhang2025dual,258_wang2025privacy}, collusion-resistant verification with dispute arbitration~\cite{222_cai2026pflva}, or public auditing in a conference scheme and its journal extension, whose overlapping evidence must be checked before counting~\cite{285_zeng2024enabling,293_zeng2026publicly}
 
@@ -508,12 +508,12 @@ Study quality was checked separately from the capability ratings by the same two
 \par\noindent (b)~\textit{Formal analysis:} cryptographic security proofs and soundness analyses \cite{265_wang2026dvfl,97_yang2023trustdfl,27_yang2025lightweight}, game-theoretic equilibrium analysis \cite{34_he2023game,127_han2025repeated}, incentive compatibility, truthfulness, and individual rationality \cite{110_ouyang2023towards,267_wang2025blockchain}, and automated ProVerif protocol verification \cite{208_khor2026blockchain}.
 \par\noindent (c)~\textit{Attack experiments:} model accuracy under label-poisoning attacks \cite{147_chen2024blockchain}, robustness against random-gradient and Byzantine sign-flipping attacks \cite{8_qin2025improved,154_du2023credit}, resilience to targeted attacks on local clients \cite{53_wan2024research}, and detection, localization, and classification of malicious network nodes \cite{124_gebremariam2023blockchain}.
 
-\textit{4. Capability score (c).} Screening question: does the threat model include an attacker who falsifies metadata about what it did, for example by misreporting its compression ratio or mask, as distinct from sending bad model values?
-\par\noindent (a)~\textit{Yes:} the threat model explicitly covers metadata or compression misreporting, and the study defends against it.
-\par\noindent (b)~\textit{Partial:} metadata falsification is mentioned but not defended against.
-\par\noindent (c)~\textit{No:} only generic Byzantine threats are considered, in which the attacker manipulates the model weights.
+\textit{4. Capability score (c).} Screening question: does the study identify and verify a specific contribution property---identity, provenance, artifact integrity, execution correctness, contribution quality, or a resource/compression claim---against an explicit acceptance rule?
+\par\noindent (a)~\textit{Demonstrated:} the exact contribution property, verification rule, and supporting formal or experimental evidence are reported.
+\par\noindent (b)~\textit{Partially demonstrated:} the study authenticates, records, or binds a contribution claim, but does not establish the truth of the claimed property or provides incomplete evidence.
+\par\noindent (c)~\textit{Not demonstrated/reported:} the study provides only generic Byzantine or poisoning defenses, passive logging, or no check of a specified contribution property.
 
-\textbf{On-chain verification and overhead (Column (D), RQ4).} This criterion records the role the blockchain plays, the ledger and consensus used, what is verified on chain, and how the cost of verification is reported.
+\textbf{Operation-specific verification cost (Column (D), RQ4).} This criterion records the role the blockchain plays, the ledger and consensus used, the exact verification operation, its scaling variable, and how per-operation and total-workflow costs are reported.
 
 \textit{1. Blockchain role.} The ledger's function, following the distinction in Section~\ref{sec:blockchain_verification}. A study may combine several roles.
 \par\noindent (a)~\textit{Coordination:} the ledger or its smart contracts manage participation, submission, acceptance, or aggregation \cite{55_yang2024blockchain,5_saidi2025privacy,297_yin2026ebfl}. Coordination covers organizing participation, as in consortium grouping and collaborative FL architectures, and distributing work, as in sharding designs that divide ledger responsibilities and may add layered incentives and knowledge distillation~\cite{79_yin2024trusted,92_putra2024purefed,170_madill2022scalesfl,252_ma2026fedshard}. A platform for asynchronous training and inference of large models is a further architectural comparison~\cite{263_park2024brain}. These roles are recorded separately from numerical aggregation and verification.
@@ -545,10 +545,10 @@ Study quality was checked separately from the capability ratings by the same two
 \par\noindent (c)~\textit{Storage and memory} \cite{290_chen2026lifechain, 96_ma2023torr}.
 \par\noindent (d)~\textit{Complexity claim with a stated scaling variable:} record the operation, scaling variable and assumptions, for example a claimed batch-signature reduction \cite{71_ma2026dynamic}, Merkle inclusion checks \cite{77_alruwaili2026robust}, or constant per-update checks within a growing total workload \cite{70_salim2025lightweight}. The allocation of verification work also affects the reported cost. For example, Fantastyc uses dedicated validation servers, off-chain storage, and availability and integrity proofs to reduce blockchain interaction~\cite{242_boitier2024fantastyc}. Its design illustrates why on-chain costs should be reported alongside the work assigned to off-chain components.
 
-\textit{6. Capability score (d).} Screening question: does at least one on-chain verification operation have a cost that stays constant with respect to a stated scaling variable, such as clients, transactions, rounds, model size or circuit size, with gas, latency or memory reported?
-\par\noindent (a)~\textit{Yes:} the per-operation on-chain check is constant with respect to a stated variable and supported by measured overhead; total verification cost per round is reported separately.
-\par\noindent (b)~\textit{Partial:} the verification is described as lightweight, but no constant-cost evidence with a stated variable is given.
-\par\noindent (c)~\textit{No:} transactions are only logged, or every reported verification cost grows with the scale of the system.
+\textit{6. Capability score (d).} Screening question: does the study identify the verification operation and scaling variable and report measured overhead across the relevant workflow stages?
+\par\noindent (a)~\textit{Demonstrated:} the operation, scaling variable, and measured overhead are reported, with per-operation cost distinguished from total verification or round cost.
+\par\noindent (b)~\textit{Partially demonstrated:} verification overhead is reported or described as lightweight, but the scaling variable or full-workflow boundary is incomplete.
+\par\noindent (c)~\textit{Not demonstrated/reported:} the ledger only records transactions, or the study reports no operation-specific verification-cost evidence.
 
 \textbf{Heterogeneous multi-tier evaluation (Column (E), RQ5).} This criterion records the evaluation testbed, device roles, application data, and heterogeneity dimensions actually varied.
 
@@ -585,15 +585,15 @@ Study quality was checked separately from the capability ratings by the same two
 \par\noindent (c)~\textit{Model heterogeneity:} clients train models of different architecture or size \cite{3_abdulredha2026blockchain}.
 
 \textit{6. Capability score (e).} Screening question: is the system evaluated on physical devices spanning at least two genuinely different hardware tiers (e.g., Jetson, Raspberry Pi, and microcontroller), or only in simulation or on a single device class?
-\par\noindent (a)~\textit{Yes:} physical hardware evaluation across at least two tiers.
-\par\noindent (b)~\textit{Partial:} simulated or emulated tiers using realistic profiles.
-\par\noindent (c)~\textit{No:} a single device class or pure simulation.
+\par\noindent (a)~\textit{Demonstrated:} physical hardware evaluation across at least two tiers.
+\par\noindent (b)~\textit{Partially demonstrated:} simulated or emulated tiers using realistic profiles.
+\par\noindent (c)~\textit{Not demonstrated/reported:} a single device class or pure simulation.
 
 Reviewers first scored the five capabilities independently. Each rating difference was then discussed, and the senior arbiter decided when the two reviewers could not agree. The synthesis combines descriptive capability counts with a qualitative comparison of the methods, assumptions, threat models, reported metrics, and evaluation practices behind the ratings, organized by the five extraction criteria.
 
 \section{Results of the Systematic Literature Review}
 \label{sec:results}
-The synthesis covers 291 primary studies. Across the five extraction criteria, the metadata-forgery threat model received the most Yes ratings (39 studies, 13.4\%), followed by heterogeneous multi-tier evaluation (22 studies, 7.6\%). By contrast, live-resource-driven compression received no Yes ratings (0 studies, with only 1 Partial), while convergence-guaranteed aggregation received a Yes rating in only 5 studies (1.7\%). The 64 survey and review papers recorded separately in the workbook were excluded from the primary-study synthesis.
+The synthesis covers 291 primary studies. The five capability classifications were uneven, and the detailed B--E totals require the criterion-specific evidence checks reported below. Live-resource-driven compression was not Demonstrated in any included study and was Partially demonstrated in one. The 64 survey and review papers recorded separately were excluded from the primary-study synthesis.
 
 \subsection{Study-selection flow}
 \label{subsec:flow}
@@ -822,30 +822,23 @@ Reconciliation of the full-text records identified 323 entries. Comparison with 
 % 
 % \textit{Each row totals 291 studies. “Agreed” indicates identical valid ratings from both reviewers. Disagreements and incomplete pairs are not assigned to Yes, Partial, or No.}
 
-Fig.~\ref{fig:capability_coverage} shows uneven capability coverage across the included studies. Metadata-forgery protection and heterogeneous multi-tier evaluation received Demonstrated classifications more frequently than convergence-guaranteed aggregation and live-resource-driven compression. Verification showed substantial partial coverage, highlighting the distinction between reported lightweight mechanisms and evidence satisfying the full criterion. Overall, the distribution indicates limited demonstrated support for several capabilities within the review's scope.
-
-\begin{figure}[!t]
-  \centering
-  \includegraphics[width=\columnwidth]{figures/Figure_7_Capability_Coverage_Upgraded.pdf}
-  \caption{Distribution of capability classifications across the included studies.}
-  \label{fig:capability_coverage}
-\end{figure}
+The capability distribution must be regenerated from the corrected study-level matrix. The earlier coverage figure is omitted because its B--E totals depend on classifications that do not yet satisfy the revised operational rules.
 
 \subsubsection*{1) RQ1: Live-Resource-Driven Compression}
 
-No study was classified as Yes for live-resource-driven compression; one was classified as Partial (Fig.~\ref{fig:capability_coverage}). The criterion examines whether compression settings respond to current CPU, memory, or battery conditions, distinguishing this adaptation from fixed settings, predefined device classes, and settings based on model characteristics. The only Partial rating went to FederatedChain-SCF~\cite{174_zhai2025blockchain}, a blockchain-based FL framework for smart supply-chain finance. Its compression adapts at runtime to gradient magnitude and available bandwidth, which meets the Partial criterion, but it does not use measured CPU, memory or battery conditions, so it does not meet the Yes criterion. A different compression mechanism appears in \textit{Decentralized Communication-assisted Sensing based on Federated Learning Framework for IIoT} \cite{175_jin2023decentralized}. The study uses magnitude-based adaptive masks and client-specific sparsity, with global model sparsity configured at 50\%. The extraction records report communication reduction, but the compression mechanism is not selected from live CPU, memory, or battery measurements. Both reviewers consequently assigned No for this criterion.
+No study was classified as Demonstrated for live-resource-driven compression; one was classified as Partially demonstrated. The criterion examines whether compression settings respond to current CPU, memory, or battery conditions, distinguishing this adaptation from fixed settings, predefined device classes, and settings based on model characteristics. The only Partially demonstrated rating went to FederatedChain-SCF~\cite{174_zhai2025blockchain}, a blockchain-based FL framework for smart supply-chain finance. Its compression adapts at runtime to gradient magnitude and available bandwidth, but it does not use measured CPU, memory, or battery conditions. A different compression mechanism appears in \textit{Decentralized Communication-assisted Sensing based on Federated Learning Framework for IIoT} \cite{175_jin2023decentralized}. The study uses magnitude-based adaptive masks and client-specific sparsity, with global model sparsity configured at 50\%. The extraction records report communication reduction, but the compression mechanism is not selected from live CPU, memory, or battery measurements. Both reviewers consequently assigned Not demonstrated/reported for this criterion.
 
 \subsubsection*{2) RQ2: Aggregation Across Mismatched Model Sizes With Convergence Guarantees}
 % The evidence was therefore concentrated in partial or absent support, although the final classifications identified five positive cases.
 
-Five studies were classified as Yes, 53 as Partial, and 233 as No for convergence-guaranteed aggregation. Convergence results differ in what they cover: asynchronous updates, a common model, or heterogeneous architectures. GP-MGFL~\cite{179_dai2024multi} gives a non-convex theorem with cross-granularity guidance, and Bio-IL~\cite{298_hao2025bio} analyzes heterogeneous local architectures. In contrast, SEPP-FLBC~\cite{64_feng2025sepp} gives a formal bound for a common model, and the communication-assisted sensing framework~\cite{175_jin2023decentralized} gives only empirical evidence, so both were rated Partial for different reasons.
+One study was classified as Demonstrated for convergence-guaranteed aggregation, 57 as Partially demonstrated, and 233 as Not demonstrated/reported. Convergence results differ in what they cover: asynchronous updates, a common model, or heterogeneous architectures. GP-MGFL~\cite{179_dai2024multi} gives a non-convex theorem that explicitly covers its coarse and fine model granularities and was therefore Demonstrated. Bio-IL~\cite{298_hao2025bio} analyzes heterogeneous local architectures, but its extracted bounds do not establish coverage of its fusion mapping. SEPP-FLBC~\cite{64_feng2025sepp} gives a formal bound for a common model, and the communication-assisted sensing framework~\cite{175_jin2023decentralized} gives only empirical evidence; these forms of incomplete criterion coverage were classified as Partially demonstrated.
 
 % \textit{Multi-Granularity Federated Learning by Graph-Partitioning} represents a disputed assessment \cite{179_dai2024multi}. Its extraction describes cross-granularity guidance and distillation, together with a non-convex convergence theorem under stated assumptions. One reviewer assigned Partial and the other Yes. The unresolved question is whether the theorem covers the precise model-size mismatch required by the operational definition.
 
 
 % iffa's feedback
 
-Table~\ref{tab:rq2-evidence-check} lists the five studies that received a Yes rating for convergence-guaranteed aggregation in the recorded assessments (1.72\% of the 291 included studies). All five provide some form of convergence analysis, but its scope differs. FRAIN~\cite{172_park2026frain} bounds the difference between its global model and that of BRAIN, BRAIN~\cite{263_park2024brain} analyzes asynchronous updates under a common parameter space and bounded staleness, FedShard~\cite{252_ma2026fedshard} bounds the gradient norm of a global update, GP-MGFL~\cite{179_dai2024multi} gives an expected decrease in a personalized objective, and Bio-IL~\cite{298_hao2025bio} derives model-specific bounds and a global error recurrence. For FRAIN, FedShard, and Bio-IL, the extraction records state that the bound does not explicitly cover unequal model dimensions, and BRAIN's analysis assumes a shared parameter space. The Yes ratings should therefore be read together with this scope rather than as evidence of a guarantee across mismatched model sizes. 
+Table~\ref{tab:rq2-evidence-check} audits the five studies previously recorded as candidate Demonstrated cases for convergence-guaranteed aggregation. All five provide some form of convergence analysis, but its scope differs. FRAIN~\cite{172_park2026frain} bounds the difference between its global model and that of BRAIN, BRAIN~\cite{263_park2024brain} analyzes asynchronous updates under a common parameter space and bounded staleness, FedShard~\cite{252_ma2026fedshard} bounds the gradient norm of a global update, GP-MGFL~\cite{179_dai2024multi} gives an expected decrease in a personalized objective, and Bio-IL~\cite{298_hao2025bio} derives model-specific bounds and a global error recurrence. Only GP-MGFL explicitly connects the theorem to the implemented model granularity; the other four candidate cases were reclassified as Partially demonstrated.
 
 % \begin{table*}[!t]
 % The computation columns show a similar gap: standalone aggregation time is not reported for four of the five studies, and only GP-MGFL reports edge hardware, whereas the others use a GPU workstation or server, or simulated nodes.
@@ -917,7 +910,7 @@ Table~\ref{tab:rq2-evidence-check} lists the five studies that received a Yes ra
     \textbf{Mapping} &
     \textbf{Aggregation} &
     \shortstack[l]{\textbf{Theorem}\\\textbf{coverage}} &
-    \textbf{Check} \\
+    \textbf{Class.} \\
     \midrule
 
     \cite{172_park2026frain} &
@@ -925,7 +918,7 @@ Table~\ref{tab:rq2-evidence-check} lists the five studies that received a Yes ra
     No size mapping &
     Window weighting; SLERP &
     Update-scheme difference bound &
-    NE \\
+    P \\
 
     \addlinespace[3pt]
 
@@ -934,7 +927,7 @@ Table~\ref{tab:rq2-evidence-check} lists the five studies that received a Yes ra
     Logit guidance &
     Separate group models &
     Theorem~1 covers different model granularities &
-    S \\
+    D \\
 
     \addlinespace[3pt]
 
@@ -943,7 +936,7 @@ Table~\ref{tab:rq2-evidence-check} lists the five studies that received a Yes ra
     Private distillation &
     Shard-level aggregation &
     Mismatch-specific coverage not established &
-    NE \\
+    P \\
 
     \addlinespace[3pt]
 
@@ -952,7 +945,7 @@ Table~\ref{tab:rq2-evidence-check} lists the five studies that received a Yes ra
     No size mapping &
     Score-weighted updates &
     FedAsync-based argument &
-    NE \\
+    P \\
 
     \addlinespace[3pt]
 
@@ -962,7 +955,7 @@ Table~\ref{tab:rq2-evidence-check} lists the five studies that received a Yes ra
     Data and quality weighting &
     Learning-objective bounds; fusion-mapping
     coverage not established &
-    NE \\
+    P \\
 
     \bottomrule
   \end{tabularx}
@@ -970,25 +963,23 @@ Table~\ref{tab:rq2-evidence-check} lists the five studies that received a Yes ra
   \par\smallskip
   \begin{minipage}{\columnwidth}
     \scriptsize
-    \textbf{Check codes:}
-    S: the full-text extraction explicitly connects
-    the convergence result to the implemented
-    model mismatch;
-    NE: this connection is not established
-    in the extraction.
-    Codes describe the extracted evidence.
+    \textbf{Classification codes:}
+    D: Demonstrated; P: Partially demonstrated.
+    D requires the full-text extraction to connect
+    the convergence result explicitly to the implemented
+    model mismatch.
   \end{minipage}
 \end{table}
 
 
 % end iffa's feedback
 
-\subsubsection*{3) RQ3: Contribution-Metadata Forgery}
+\subsubsection*{3) RQ3: Contribution-Integrity Verification}
 
 % Thirty-nine studies were classified as Yes for contribution-metadata forgery, seven as Partial, and 245 as No (Table~\ref{tab:capability-assessments}). The positive classifications covered different verification targets and mechanisms. These distinctions remain relevant because verification of local execution, contribution information, and peer discovery claims does not necessarily establish protection against false compression ratio reporting. BFLP was classified as Yes \cite{330_li2026bflp}. The extraction records describe dual contribution proofs addressing data quality and training correctness. These proofs bind committed data, prescribed training, and submitted updates, making the validity of contribution claims part of the verification process. The recorded mechanism therefore extends beyond storing a hash of an uploaded model.
 % 
 % \textit{Trust-free Personalized Decentralized Learning} also received matching Yes ratings \cite{295_li2026trustfree}. Its threat model includes forged locality-sensitive hashing codes and impersonation. Commit-then-reveal procedures and logits-consistency checks are used to examine peer information. This verification target differs from BFLP’s training-correctness proofs: it concerns peer-discovery and similarity claims. Neither assessment should automatically be interpreted as evidence of protection against false compression-ratio reporting. The extraction records also contain cases where the boundary between authenticated metadata and verified execution remains disputed. Leash-FL combines signed training-effort metadata, update screening, authentication, and rollback mechanisms \cite{70_salim2025lightweight}. However, the recorded limitations distinguish these integrity mechanisms from evaluated client-execution or compression-metadata attestation. The positive classification should therefore not be presented as evidence that every form of contribution forgery was addressed.
-Fig.~\ref{fig:verification_targets} summarizes the verification targets documented in the available evidence for the 39 studies classified as Yes for capability C. The supported assignments were concentrated in artifact integrity and execution correctness, with fewer addressing identity, provenance or contribution quality. These targets represent distinct assurances: authenticating a participant or protecting an update against alteration does not establish correct training, useful contributions or trustworthy data sources. Evidence concerning resource and compression metadata remained limited; the single documented case checked auxiliary execution time rather than a declared compression configuration.
+Thirty-four studies were classified as Demonstrated for contribution-integrity verification, 12 as Partially demonstrated, and 245 as Not demonstrated/reported. Figure~\ref{fig:verification_targets} summarizes the verification targets documented in the 39-study candidate set. The assignments were concentrated in artifact integrity and execution correctness, with fewer addressing identity, provenance, or contribution quality. These targets represent distinct assurances: authenticating a participant or protecting an update against alteration does not establish correct training, useful contributions, or trustworthy data sources. Evidence concerning resource and compression claims remained limited; the single documented case checked auxiliary execution time rather than a declared compression configuration.
 
 \begin{figure}[!t]
   \centering
@@ -999,7 +990,7 @@ Fig.~\ref{fig:verification_targets} summarizes the verification targets document
 
 %iffa's feedback and~\ref{tab:rq3-yes-b}
 
-Table~\ref{tab:rq3-yes-a} lists the 39 studies (13.4\% of the 291 included studies) that received a Yes rating for contribution-metadata forgery in the recorded assessments. The checks address five of the six verification targets defined in Section~II-C: identity, provenance, artifact integrity, execution correctness and contribution quality. None verifies reported compression settings. They also rely on different mechanisms, such as zero-knowledge proofs (e.g., TrustDFL~\cite{97_yang2023trustdfl}, VerifBFL~\cite{98_bellachia2025verifbfl}, and BFLP~\cite{330_li2026bflp}), trusted-execution attestation~\cite{38_kalapaaking2022blockchain,84_kalapaaking2023blockchain,88_zhu2023enhancing}, signatures and commitments, and reputation or incentive schemes. The reported evidence is not directly comparable, because each study reports its own metrics, such as verification time, gas, accuracy under attack, or round latency, on its own workload and measurement scope. Several rows also state limits on the evidence, including a simulated model checker~\cite{34_he2023game}, majority and non-collusion assumptions~\cite{37_jin2023blockchain}, a trusted certificate authority~\cite{273_lee2024end}, or the absence of a direct forgery-detection rate~\cite{246_zhao2024context}.
+Table~\ref{tab:rq3-yes-a} lists the 39 reassessed candidate studies for contribution-integrity verification. The checks address five of the six verification targets defined in Section~II-C: identity, provenance, artifact integrity, execution correctness, and contribution quality. None verifies reported compression settings. Five candidates were reclassified as Partially demonstrated: incentive-only execution checking with a simulated checker~\cite{34_he2023game}; commitment and majority-based auditing that does not establish claim truth~\cite{37_jin2023blockchain}; signed feedback that authenticates but does not verify its truth~\cite{51_veerapaneni2026trustless}; reputation and hashing supported only by a relative system comparison~\cite{96_ma2023torr}; and contribution scoring without a direct falsification-detection test~\cite{246_zhao2024context}. The remaining 34 report a specified claim, verification rule, and formal or experimental evidence and were classified as Demonstrated. None of these classifications establishes verification of reported compression settings.
 % 
 % \begin{table*}[!t]
 % \caption{Studies rated Yes for contribution-metadata forgery (capability c) in the recorded assessments}
@@ -1798,9 +1789,9 @@ Table~\ref{tab:rq3-yes-a} lists the 39 studies (13.4\% of the 291 included studi
 
 %iffa's feedback end 
 
-\subsubsection*{4) RQ4: O(1) Verification and Reported Overhead}
+\subsubsection*{4) RQ4: Operation-Specific Verification Cost}
 
-Eight studies were classified as Yes for on-chain verification, 74 as Partial, and 209 as No. The verification measurements in 
+Three studies were classified as Demonstrated for operation-specific verification-cost evidence, 79 as Partially demonstrated, and 209 as Not demonstrated/reported. The five downgraded candidates report a useful cost property, but not a complete operation-and-scaling-variable claim with matching overhead evidence. Table~\ref{tab:rq4-yes} distinguishes these claims rather than treating them as evidence of constant total cost.
 
 % Table~\ref{tab:verification-measurements} present three selected examples BFLP, VerifBFL, and TrustDFL rather than all eight positively classified studies. Their measurements distinguish proof verification from proof generation and, where available, complete federated-round execution.
 % 
@@ -1834,7 +1825,7 @@ Eight studies were classified as Yes for on-chain verification, 74 as Partial, a
 % \end{table*}
 
 %iffa's feedback
-Table~\ref{tab:rq4-yes} lists the eight studies (2.75\% of the 291 included studies) that received a Yes rating for O(1) on-chain verification in the recorded assessments. The scaling statement differs across rows. VerifBFL~\cite{98_bellachia2025verifbfl} claims constant verification cost for one proof relative to circuit size, zkFL~\cite{121_xu2023zkfl} claims O(1) on-chain storage with respect to model size through a fixed-size aggregate hash, and BFLP~\cite{330_li2026bflp} reports approximately constant gas per submission across node counts. In the other rows, the constant-cost property holds for a narrower operation or variable: TrustDFL uses a fixed number of pairings per proof, although total verification time grows with local training epochs~\cite{97_yang2023trustdfl}; PH-BFL-Coord's reputation lookup is O(1) per client, although overall computation is O(dNN)~\cite{296_chakraborty2026beyond}; the scheme in~\cite{293_zeng2026publicly} needs three contract calls regardless of the number of training rounds, although formation and settlement gas grows with member count; and the scheme in~\cite{299_javed2025trustworthy} batches reputation updates into one end-of-round transaction whose measured gas stays stable across rounds, although no formal O(1) bound is given. The overhead evidence is also uneven: gas is not reported for TrustDFL, VerifBFL, or PH-BFL-Coord, and standalone on-chain verifier latency and memory are not reported for~\cite{293_zeng2026publicly} or PH-BFL-Coord. Because the gas figures cover different operations, such as storing a hash, verifying an inference proof, or submitting an update, they should not be compared directly across rows.
+Table~\ref{tab:rq4-yes} states the verified operation and scaling variable for each of the eight reassessed studies. TrustDFL~\cite{97_yang2023trustdfl}, VerifBFL~\cite{98_bellachia2025verifbfl}, and BFLP~\cite{330_li2026bflp} retain Demonstrated classifications for their stated per-proof or per-submission operations; none establishes constant total round cost. The other five were reclassified as Partially demonstrated: zkFL~\cite{121_xu2023zkfl} establishes fixed-size hash storage rather than proof-checking cost; the recursive-proof study~\cite{188_alipanahloo2025rzkfl} does not specify the relationship to the number of folded steps; the scheme in~\cite{293_zeng2026publicly} fixes contract-call count across rounds while formation and settlement gas grows with member count; PH-BFL-Coord's lookup is $O(1)$ per client while overall computation is $O(dNN)$~\cite{296_chakraborty2026beyond}; and the batched update in~\cite{299_javed2025trustworthy} has stable measured gas but no formal $O(1)$ bound. These measurements cover different operations and cannot support a common constant-total-cost claim.
 
 % \begin{table*}[!t]
 % \caption{Studies rated Yes for O(1) on-chain verification (capability d) in the recorded assessments, with verification scope, reported overhead, and timing and storage evidence}
@@ -1981,21 +1972,21 @@ Table~\ref{tab:rq4-yes} lists the eight studies (2.75\% of the 291 included stud
     \cite{97_yang2023trustdfl} &
     Groth16 proof check &
     Proof count; local epochs &
-    Yes\textsuperscript{a} \\
+    D\textsuperscript{a} \\
 
     \addlinespace[3pt]
 
     \cite{98_bellachia2025verifbfl} &
     Accuracy and aggregation proofs &
     Circuit size per proof &
-    Yes\textsuperscript{a} \\
+    D\textsuperscript{a} \\
 
     \addlinespace[3pt]
 
     \cite{121_xu2023zkfl} &
     Aggregation proof; hash storage &
     Model size for storage claim &
-    Disputed \\
+    P \\
 
     \addlinespace[3pt]
 
@@ -2003,35 +1994,35 @@ Table~\ref{tab:rq4-yes} lists the eight studies (2.75\% of the 291 included stud
     Recursive inference proof &
     Folded inference steps;
     relationship unspecified &
-    Disputed \\
+    P \\
 
     \addlinespace[3pt]
 
     \cite{293_zeng2026publicly} &
     Federation formation; settlement &
     Training rounds; member count &
-    Disputed \\
+    P \\
 
     \addlinespace[3pt]
 
     \cite{296_chakraborty2026beyond} &
     Reputation lookup &
     Client count; model dimension &
-    Disputed \\
+    P \\
 
     \addlinespace[3pt]
 
     \cite{299_javed2025trustworthy} &
     Batched reputation update; selection &
     Unspecified; no formal $O(1)$ bound &
-    Disputed \\
+    P \\
 
     \addlinespace[3pt]
 
     \cite{330_li2026bflp} &
     Contribution-proof check &
     Node count per submission &
-    Yes\textsuperscript{a} \\
+    D\textsuperscript{a} \\
 
     \bottomrule
   \end{tabularx}
@@ -2039,10 +2030,10 @@ Table~\ref{tab:rq4-yes} lists the eight studies (2.75\% of the 291 included stud
   \par\smallskip
   \begin{minipage}{\columnwidth}
     \scriptsize
-    \textsuperscript{a}$^{a}$Both reviewers independently rated Yes. Disputed: the reviewers' initial ratings differed. All eight studies received a final Yes rating after adjudication. Constant-cost claims apply only to the stated operation and scaling variable.
+    D: Demonstrated; P: Partially demonstrated. \textsuperscript{a}Both reviewers independently assigned Demonstrated. A classification applies only to the stated operation and scaling variable.
   \end{minipage}
 \end{table}
-Figure~\ref{fig:verification_evidence_heatmap} shows which cost categories each of the eight studies in Table~\ref{tab:rq4-yes} reports: proof-checking time excludes proof generation, ledger interaction and full-round cost, and only BFLP reports both proving and full-round time. At 100 nodes, BFLP's proof generation took 480.3 $\pm$ 12.56 s within a 714.8 $\pm$ 16.1 s round~\cite{330_li2026bflp}, while VerifBFL~\cite{98_bellachia2025verifbfl} and TrustDFL~\cite{97_yang2023trustdfl} repeat a constant-cost check for every proof or epoch. Leash-FL, rated Partial, shows the same distinction: its individual signature checks are constant-cost, but batch verification and consensus costs scale with the system~\cite{70_salim2025lightweight}.
+Figure~\ref{fig:verification_evidence_heatmap} shows which cost categories each candidate study in Table~\ref{tab:rq4-yes} reports: proof-checking time excludes proof generation, ledger interaction, and full-round cost, and only BFLP reports both proving and full-round time. At 100 nodes, BFLP's proof generation took 480.3 $\pm$ 12.56 s within a 714.8 $\pm$ 16.1 s round~\cite{330_li2026bflp}, while VerifBFL~\cite{98_bellachia2025verifbfl} and TrustDFL~\cite{97_yang2023trustdfl} repeat a fixed-form check for every proof or epoch. Leash-FL, classified as Partially demonstrated, shows the same distinction: its individual signature checks are constant-cost, but batch verification and consensus costs scale with the system~\cite{70_salim2025lightweight}.
 
 \begin{figure}[!t]
   \centering
@@ -2057,7 +2048,7 @@ Figure~\ref{fig:verification_evidence_heatmap} shows which cost categories each 
 % \subsubsection*{5) RQ5: Heterogenity Hardware and capability combination.}
 \subsubsection*{5) RQ5: Heterogeneous Multi-Tier Physical Evaluation}
 
-Twenty-two studies were classified as Yes for heterogeneous multi-tier evaluation, 38 as Partial and 231 as No. Physical evidence often covers only part of the reported system: the federated-distillation study measured seven physical devices (five Raspberry Pi 4B and two Jetson Nano) and emulated larger populations~\cite{10_chai2026blockchain}; GP-MGFL used two Jetson Xavier NX devices and one Jetson AGX Xavier plus simulated participants~\cite{179_dai2024multi}; Leash-FL paired a Raspberry Pi 4 with a workstation server~\cite{70_salim2025lightweight}; and BFL-DIAS spans Raspberry Pi, smartphone and virtual-server platforms without establishing full physical FL deployment~\cite{66_he2026bfl}.
+Six studies were classified as Demonstrated for heterogeneous multi-tier physical evaluation, 46 as Partially demonstrated, and 239 as Not demonstrated/reported. The six Demonstrated studies used physical devices from at least two distinct tiers: Raspberry Pi and Jetson~\cite{10_chai2026blockchain,173_gupta2025edge}, server/laptop/Raspberry Pi~\cite{85_kr2025blockchain}, Jetson Orin and H100~\cite{71_ma2026dynamic}, ESP32-S3 and Jetson Xavier NX~\cite{240_qu2025edge}, or Raspberry Pi workers and an HPC aggregator~\cite{283_xu2022dfl}. Physical evidence often covers only part of the reported system, so emulated participants and measurements from unconfirmed device placement are not treated as Demonstrated.
 
 % Complete agreement across all five criteria was recorded for 86 studies. Seventy-four of these received matching No ratings on every criterion. The remaining 12 had at least one jointly assigned Partial or Yes rating. A further 188 studies contained at least one capability disagreement, and 17 had incomplete rating pairs.Across the complete set of 291 records, 17 studies had at least one jointly assigned Yes rating. Sixteen had exactly one such capability. BFLP had two, corresponding to contribution-metadata forgery and O(1) verification \cite{330_li2026bflp}. No record contained matching Yes ratings for three or more capabilities.
 
@@ -2073,7 +2064,7 @@ Fig.~\ref{fig:hardware_tiers_roles} maps representative hardware platforms to th
 \end{figure}
 
 
-Table~\ref{tab:rq5-yes} provides a comparative summary of the hardware platforms, evaluation scope, compression methods, and reported outcomes of the 22 Yes-rated studies. Across these studies, compression is predominantly absent or implemented through fixed configurations. A limited subset combines quantization, sparsification, or delta encoding with device-level evaluation \cite{113_mishra2026blockchain,85_kr2025blockchain}, while none establishes compression adjustment driven by measured runtime device resources. This highlights the limited integration of heterogeneous hardware evaluation with live-resource-driven compression.
+Table~\ref{tab:rq5-yes} audits the hardware platforms, evaluation scope, compression methods, and reported outcomes of the 22 reassessed candidates. Eight were Partially demonstrated because their tiers were simulated, virtual, or incompletely placed~\cite{30_zhu2025privacy,51_veerapaneni2026trustless,70_salim2025lightweight,75_liu2024lightweight,107_alhamrani2026trustworthy,113_mishra2026blockchain,198_prity2026blockflow,300_prakash2025quantum}; eight were Not demonstrated/reported because only one physical tier or no confirmed multi-tier deployment was established~\cite{66_he2026bfl,67_usama2026blockchain,101_zhu2024trustworthy,177_rahman2025trust,179_dai2024multi,302_jiang2025lightweight,309_gyamfi2024adaptive,311_shaikh2025federated}. Across the candidates, compression is predominantly absent or fixed, and none establishes compression adjustment driven by measured runtime device resources.
 
 
 % \begin{table*}[!t]
@@ -2254,8 +2245,7 @@ Table~\ref{tab:rq5-yes} provides a comparative summary of the hardware platforms
 % \end{table*}
 
 \begin{table}[!t]
-\caption{Deployment scope and hardware roles in studies
-recorded as Yes for capability (e).}
+\caption{Deployment scope and hardware roles in the recorded candidate studies for capability (e).}
 \label{tab:rq5-yes}
 \centering
 \scriptsize
@@ -2514,7 +2504,7 @@ not the number allocated to FL.
 \end{table}
 
 \subsubsection*{6) RQ6: Capability Co-occurrence}
-Of the 291 studies, 65 received at least one Yes rating: 56 for exactly one capability and nine for exactly two (Fig.~\ref{fig:observed_capability_overlaps}). Five combine metadata-forgery protection with on-chain verification~\cite{330_li2026bflp,98_bellachia2025verifbfl,121_xu2023zkfl,188_alipanahloo2025rzkfl,97_yang2023trustdfl}, as BFLP does through contribution proofs and succinct on-chain checks~\cite{330_li2026bflp}; three combine metadata-forgery protection with multi-tier evaluation~\cite{51_veerapaneni2026trustless,67_usama2026blockchain,70_salim2025lightweight}; and one combines convergence-guaranteed aggregation with multi-tier evaluation~\cite{179_dai2024multi}. No study received three or more Yes ratings, and none received Yes for capability (a). Leash-FL and GP-MGFL also received Partial for on-chain verification~\cite{179_dai2024multi,70_salim2025lightweight}. Capability (a), adaptive compression from live resources, is not rated Yes in any of the nine studies.
+After rescoring capabilities (b)--(e), 41 of the 291 studies received at least one Demonstrated classification: 38 for exactly one capability and three for exactly two. The three two-capability studies combine contribution-integrity verification with operation-specific verification-cost evidence~\cite{97_yang2023trustdfl,98_bellachia2025verifbfl,330_li2026bflp}. No study received Demonstrated classifications for three or more capabilities, and none demonstrated all five because capability (a) had no Demonstrated case.
 
 % \begin{table}[!t]
   % \caption{Studies rated Yes on two capabilities, grouped by capability pair}
@@ -2561,20 +2551,11 @@ Of the 291 studies, 65 received at least one Yes rating: 56 for exactly one capa
   % \end{minipage}
 % \end{table}
 
-Fig.~\ref{fig:observed_capability_overlaps} shows the three capability pairs assigned Yes-Yes classifications in the recorded assessments. Five studies combine the metadata-forgery threat model with $O(1)$ on-chain verification, three combine the metadata-forgery threat model with heterogeneous multi-tier evaluation, and one combines convergence-guaranteed aggregation with heterogeneous multi-tier evaluation. Partial classifications are excluded from these counts.
-
-\begin{figure}[!t]
-  \centering
-  \includegraphics[width=\columnwidth]{figures/Figure_12_Observed_Capability_Overlaps_Upgraded.pdf}
-  \caption{Observed capability overlaps based on Yes--Yes classifications in the recorded assessments.}
-  \label{fig:observed_capability_overlaps}
-\end{figure}
-%iffa's feedback 
-BFLP provides an example of the first combination through contribution proofs and succinct on-chain verification \cite{330_li2026bflp}. These co-occurrence counts include only Yes classifications; Partial classifications represent incomplete coverage and are excluded from counts of fully satisfied capabilities.
+The corrected pairwise overlap is therefore confined to capabilities (c) and (d). Partially demonstrated classifications are reported separately and are not counted as fully satisfied capabilities.
 
 % This distribution describes the overlap of independent reviewer ratings. It does not establish the final number of studies satisfying three or more capabilities, or the complete five-capability set, because disputed and incomplete assessments remain unresolved.Moreover, Pairwise analysis identified nine studies with matching Yes or Partial ratings on two criteria. Metadata forgery and O(1) verification co-occurred in one study with Yes ratings on both and one with Partial ratings on both. Verification and physical hardware evaluation co-occurred in five studies with Partial and Yes ratings, respectively. Mismatch convergence and physical hardware evaluation co-occurred in two studies with Partial ratings on both. These counts describe matching independent assessments rather than adjudicated capability coverage.
 
-Counting Partial as well, 17 studies (5.84\%) addressed at least three capabilities: 16 had three and one had four. That study, by Vummaneni and Bobba~\cite{310_vummaneni2026breaking}, was Partial for capabilities (b)--(e): its aggregation was evaluated only empirically, its zero-knowledge proofs checked gradients rather than compression metadata, its sub-10 ms verification had no scaling evidence, and its heterogeneity was simulated. Leash-FL~\cite{70_salim2025lightweight} and GP-MGFL~\cite{179_dai2024multi} had the broadest Yes coverage: Leash-FL combines authentication, update screening, audit records and recovery for IIoT and was rated Yes for (c) and (e), while GP-MGFL addresses heterogeneous learning and was rated Yes for (b) and (e); neither is a complete integrated solution.
+The earlier total of 17 studies covering at least three capabilities is not retained because it combined non-equivalent Partially demonstrated classifications and depended on the superseded B--E ratings. Higher-order coverage is reported only for Demonstrated classifications under the corrected rules.
 
 \subsection {Publication-Year Distribution}
 
@@ -2623,7 +2604,7 @@ Fig.~\ref{fig:publication_year_distribution} presents the publication-year distr
 %& Disagreements & 6& 54& 98& 79& 44
 % Table~\ref{tab:coding_agreement} reports agreement between the reviewers' recorded capability assessments. Valid paired ratings were available for 281 studies for each criterion; 10 studies contained missing or placeholder ratings in one reviewer's assessment and were excluded from the paired calculations. Exact agreement ranged from 65.12\% for contribution-metadata forgery to 97.86\% for live-resource-driven compression. Unweighted Cohen's $\kappa$ ranged from 0.131 to 0.541. These statistics describe consistency between the recorded reviewer assessments.
 
-Table~\ref{tab:coding_agreement} reports agreement on the 281 studies with complete paired ratings; 10 studies with missing or placeholder ratings were excluded. Exact agreement ranged from 65.12\% (contribution-metadata forgery) to 97.86\% (live-resource-driven compression), and unweighted Cohen's $\kappa$ from 0.131 to 0.541. High agreement on live-resource-driven compression reflects 274 matching No ratings, whereas 58 of the 98 disagreements on metadata forgery were Partial versus No, so consistency was lowest when separating partial from complete support. Figure~\ref{fig:kappa} summarizes reviewer agreement during study selection Section~\ref{sec:screening}
+Table~\ref{tab:coding_agreement} reports agreement on the 281 studies with complete paired ratings; 10 studies with missing or placeholder ratings were excluded. Exact agreement ranged from 65.12\% (contribution-integrity verification) to 97.86\% (live-resource-driven compression), and unweighted Cohen's $\kappa$ from 0.131 to 0.541. High agreement on live-resource-driven compression reflects 274 matching Not demonstrated/reported ratings, whereas 58 of the 98 disagreements on contribution integrity were Partially demonstrated versus Not demonstrated/reported; consistency was therefore lowest when separating partial from complete support. Figure~\ref{fig:kappa} summarizes reviewer agreement during study selection (Section~\ref{sec:screening}).
 
 
 % \begin{table*}[!t]
@@ -2671,11 +2652,11 @@ Table~\ref{tab:coding_agreement} reports agreement on the 281 studies with compl
     281 & 10 & 80.78 & 0.157  \\
     \addlinespace[3pt]
 
-    Contribution-metadata forgery &
+    Contribution-integrity verification &
     281 & 10 & 65.12 & 0.131  \\
     \addlinespace[3pt]
 
-    $O(1)$ verification &
+    Operation-specific verification cost &
     281 & 10 & 71.89 & 0.225  \\
     \addlinespace[3pt]
 
@@ -2698,7 +2679,7 @@ Table~\ref{tab:coding_agreement} reports agreement on the 281 studies with compl
     \smallskip
     \textit{Interpretation:}
     Exact agreement was highest for live-resource-driven
-    compression and lowest for contribution-metadata forgery.
+    compression and lowest for contribution-integrity verification.
     Unweighted kappa was highest for heterogeneous
     multi-tier evaluation.
   \end{minipage}
@@ -2964,7 +2945,7 @@ Fig.~\ref{fig:integrated_system_loop} illustrates the dependencies underlying th
 \end{table}
 \subsection{Guidance for researchers}
 
-The matrix is a guide to the evidence a claim needs. A No rating concerns only the criterion examined here, and Partial ratings need case-level reading because they arise from different gaps. Researchers should begin with one falsifiable claim and a comparison able to test it: adaptive compression needs changing resource conditions, mismatched-model aggregation needs real representation differences, and metadata integrity needs an attacker who falsifies the specified claim. Table~\ref{tab:design_choice_tradeoffs} links representative design choices to the six issues. Reports should state the claimed capability and its evidence, assumptions and verification boundaries, physical versus simulated participants, measurement units and scaling variables, and baselines, repeated runs, failures and missing measurements.
+The matrix is a guide to the evidence a claim needs. A Not demonstrated/reported classification concerns only the criterion examined here, and Partially demonstrated classifications need case-level reading because they arise from different gaps. Researchers should begin with one falsifiable claim and a comparison able to test it: adaptive compression needs changing resource conditions, mismatched-model aggregation needs real representation differences, and contribution integrity needs an attacker who falsifies the specified claim. Table~\ref{tab:design_choice_tradeoffs} links representative design choices to the six issues. Reports should state the claimed capability and its evidence, assumptions and verification boundaries, physical versus simulated participants, measurement units and scaling variables, and baselines, repeated runs, failures, and missing measurements.
 
 
 % Table~\ref{tab:design_choice_tradeoffs} summarizes the contributions and limitations of selected design choices in the reviewed systems. It distinguishes the properties supported by the extracted evidence from broader claims that require additional justification. Across these evaluations, studies should preserve comparable data partitions and resource traces, disclose failed or excluded runs, and report variation over repeated trials. Missing measurements should remain identifiable rather than being inferred from hardware specifications or analytical models. Where possible, releasing decision traces, configuration files, and measurement procedures would allow later researchers to distinguish algorithmic improvements from differences in implementation. These practices would make claims easier to test and provide clearer foundations for subsequent technical work.
@@ -2976,7 +2957,7 @@ The matrix is a guide to the evidence a claim needs. A No rating concerns only t
 \subsection{Review-process limitations}
 Coverage depends on the five information sources, the search strings in Table~\ref{tab:search-terms}, and the search period: all searches were run from 1~July to 1~September 2026, and studies published from January 2022 to 1~September 2026 were eligible. Studies that use different terminology, or that fall outside the eligibility boundaries, may have been missed, so the findings describe the studies retrieved and assessed here rather than all work on compression, federated learning and blockchain verification. Only peer-reviewed, English-language studies were eligible; industrial work reported in other languages, in company or standards venues, or only as preprints is not represented, and the 2026 count covers January to August only. Google Scholar results cannot be reproduced exactly, because the engine limits query length and ranks results without a documented order.
 
-Applying the eligibility rules and capability rubrics required judgement, and borderline application settings outside industrial IoT were decided with the rule in Section~\ref{subsec:eligibility}. Before consensus, reviewer agreement on capability scoring was slight to moderate (Cohen's $\kappa$ = 0.131--0.541; Table~\ref{tab:coding_agreement}), lowest for contribution-metadata forgery ($\kappa$ = 0.131) and convergence-guaranteed aggregation ($\kappa$ = 0.157). These values were computed on the 281 studies with complete paired ratings; 10 studies with missing or placeholder ratings were excluded from the calculation. Disagreements were resolved by discussion, with the senior arbiter deciding unresolved cases, so the reported counts are adjudicated judgements under the stated rubrics rather than independent measurements.
+Applying the eligibility rules and capability rubrics required judgement, and borderline application settings outside industrial IoT were decided with the rule in Section~\ref{subsec:eligibility}. Before consensus, reviewer agreement on capability scoring was slight to moderate (Cohen's $\kappa$ = 0.131--0.541; Table~\ref{tab:coding_agreement}), lowest for contribution-integrity verification ($\kappa$ = 0.131) and convergence-guaranteed aggregation ($\kappa$ = 0.157). These values were computed on the 281 studies with complete paired ratings; 10 studies with missing or placeholder ratings were excluded from the calculation. Disagreements were resolved by discussion, with the senior arbiter deciding unresolved cases, so the reported classifications are adjudicated judgements under the stated rubrics rather than independent measurements.
 
 Study quality was checked with seven descriptive reporting items Section~\ref{sec:extraction} rather than a validated risk-of-bias instrument, and the check did not change capability ratings or inclusion decisions. One included study~\cite{190_amadi2024lightweight} was co-authored by two of the present authors; it was screened, extracted and scored by reviewers who were not its authors, under the same rubric as all other included studies.
 
@@ -2984,16 +2965,16 @@ Study quality was checked with seven descriptive reporting items Section~\ref{se
 The synthesis depends on what the full texts report. Many studies omit resource measurements, aggregation assumptions, verification operations or device roles, and an unreported measurement is treated as evidence of neither satisfactory nor unsatisfactory performance. Differences in datasets, model architectures, hardware and experimental settings prevent direct comparison of reported accuracy, latency, energy and verification overhead. Most evaluations use general image benchmarks and simulated client populations, which limits what the evidence shows about industrial workloads at deployment scale.
 
 \subsection{Interpretation boundaries}
-The capability scores answer the specific questions defined in this review. A No rating is not an overall judgement of a study's technical quality or practical value, since a method may advance communication efficiency, privacy or decentralized coordination without meeting the requirements for live-resource-driven compression, mismatch-specific convergence or contribution-metadata verification. Partial scores may reflect different forms of incomplete support and should not be read as equivalent technical achievements. The absence of Yes ratings for a capability does not establish that the capability is absent from all research. Likewise, a constant-cost proof check does not establish constant total verification cost as clients increase, verification of a committed artifact does not establish truthful resource reporting, and physical experiments support only the configurations tested. The review therefore identifies limits in demonstrated support under its criteria, not the infeasibility of integrated solutions.
+The capability scores answer the specific questions defined in this review. A Not demonstrated/reported classification is not an overall judgement of a study's technical quality or practical value, since a method may advance communication efficiency, privacy, or decentralized coordination without meeting the requirements for live-resource-driven compression, mismatch-specific convergence, or contribution-integrity verification. Partially demonstrated classifications may reflect different forms of incomplete support and should not be read as equivalent technical achievements. The absence of Demonstrated classifications for a capability does not establish that the capability is absent from all research. Likewise, a constant per-proof check does not establish constant total verification cost as clients increase, constant storage does not establish constant checking cost, verification of a committed artifact does not establish truthful resource reporting, and physical experiments support only the configurations tested. The review therefore identifies limits in demonstrated support under its criteria, not the infeasibility of integrated solutions.
 
 \section{Conclusions and Future Work}
 \label{sec:conclusions}
 
-This review examined whether studies of blockchain-enabled federated learning demonstrate five capabilities needed for resource-constrained industrial IoT: compression driven by the device's current resource state, convergence-guaranteed aggregation across mismatched models, protection against forged contribution metadata, constant-cost on-chain verification, and evaluation across heterogeneous physical hardware tiers. Following PRISMA 2020, it identified 4,475 records and screened 3,117 unique records from five sources, assessed 323 full texts and included 291 primary studies, each rated by two reviewers with disagreements adjudicated.
+This review examined five evidence dimensions for blockchain-enabled federated learning in resource-constrained industrial IoT: compression driven by the device's current resource state, convergence-guaranteed aggregation across mismatched models, contribution-integrity verification, operation-specific verification cost, and evaluation across heterogeneous physical hardware tiers. Following PRISMA 2020, it identified 4,475 records, screened 3,117 unique records from five sources, assessed 323 full texts, and included 291 primary studies, each rated by two reviewers with disagreements adjudicated.
 
-Demonstrated support was limited and uneven (Fig.~\ref{fig:capability_coverage}). No study was rated Yes for live-resource-driven compression (0.0\%), and only 5 studies (1.7\%) were rated Yes for convergence-guaranteed aggregation, 39 (13.4\%) for metadata-forgery protection, 8 (2.7\%) for constant-cost on-chain verification and 22 (7.6\%) for multi-tier hardware evaluation. The metadata checks target identity, provenance, artifact integrity, execution correctness or contribution quality; none verifies reported compression settings. Of the 65 studies with at least one Yes rating, 56 had one and 9 had two, and none had three or more. When Partial ratings are also counted, 17 studies (5.84\%) addressed three or more capabilities, one of them four, and none addressed all five. The gap is therefore not a missing all-in-one system but missing evidence on how these capabilities work together on resource-constrained hardware, and the scoring rules in Section~\ref{sec:extraction} provide a reusable way to assess that evidence.
+Demonstrated support was limited and uneven. The corrected counts were 0 studies for live-resource-driven compression, 1 for convergence-guaranteed aggregation across model mismatch, 34 for contribution-integrity verification, 3 for operation-specific verification-cost evidence, and 6 for heterogeneous multi-tier physical evaluation. Forty-one studies had at least one Demonstrated classification: 38 had one and three had two, all combining contribution integrity with verification-cost evidence. None had three or more, and none demonstrated all five. The central gap is the lack of jointly evaluated evidence connecting resource adaptation, heterogeneous aggregation, contribution integrity, verification cost, and physical deployment; the scoring rules in Section~\ref{sec:extraction} provide a reusable way to assess that evidence.
 
-Future work should follow the six open issues in Section~\ref{sec:open-issues} and the minimum evidence set out in Fig.~\ref{fig:research_agenda}: (1) compression controlled by measured device resources, compared with fixed and tier-based baselines under matched resource traces; (2) convergence analysis that covers the model mismatch actually used, including changes across rounds; (3) verification of what contribution metadata means, tested with falsified, replayed and inconsistent claims; (4) verification efficiency measured across clients and the full workflow, from proof generation to ledger confirmation; (5) validation on heterogeneous physical hardware running industrial workloads; and (6) joint design of adaptation, aggregation and verification, evaluated with component ablations. For the review itself, the search should be updated as the field grows and extended to non-English and industrial sources.
+Future work should follow the six open issues in Section~\ref{sec:open-issues} and the minimum evidence set out in Fig.~\ref{fig:research_agenda}: (1) compression controlled by measured device resources, compared with fixed and tier-based baselines under matched resource traces; (2) convergence analysis that covers the model mismatch actually used, including changes across rounds; (3) contribution-integrity verification tested with falsified, replayed, and inconsistent claims; (4) verification cost measured for named operations and scaling variables across the full workflow, from proof generation to ledger confirmation; (5) validation on heterogeneous physical hardware running industrial workloads; and (6) joint design of adaptation, aggregation, and verification, evaluated with component ablations. For the review itself, the search should be updated as the field grows and extended to non-English and industrial sources.
 
 \section*{Acknowledgment}
 This work was partly supported by IITP Innovative Human Resource Development for Local Intellectualization Program (MSIT) (IITP-2026-RS-2020-II201612, 34\%), IITP ITRC Program (MSIT) (IITP-2026-RS-2024-00438430, 33\%), NRF Basic Science Research Program (MOE) (2018R1A6A1A03024003, 33\%), and RISE (Regional Growth Innovation LAB) Program through Gyeongbuk RISE Center funded by MOE and Gyeongsangbuk-do, Republic of Korea (2026-rise-15-105).
