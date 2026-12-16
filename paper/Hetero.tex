@@ -412,7 +412,7 @@ Two reviewers independently screened records in Rayyan with blind mode enabled. 
 \subsubsection{Study selection and reviewer agreement}
 \label{sec:screening}
 
-For full-text inclusion, 297 of 323 decisions agreed (91.95\% raw agreement), with Cohen's $\kappa=0.613$. Table~\ref{tab:selection-agreement} reports the paired-decision values.
+For full-text inclusion, 297 of 323 decisions agreed (91.95\% raw agreement), with Cohen's $\kappa=0.613$. Figure~\ref{fig:kappa} reports the paired-decision values.
 
 \subsubsection{Data extraction, scoring, and quality assessment}
 \label{sec:extraction}
@@ -740,24 +740,12 @@ Reconciliation of the full-text records identified 323 entries. Comparison with 
   \end{minipage}
 \end{table}
 
-\begin{table}[!t]
-  \caption{Reviewer agreement during full-text study selection.}
-  \label{tab:selection-agreement}
+\begin{figure}[!t]
   \centering
-  \footnotesize
-  \setlength{\tabcolsep}{3.5pt}
-  \begin{tabular}{@{}lc@{}}
-    \toprule
-    \textbf{Metric} & \textbf{Full text} \\
-    \midrule
-    Paired decisions & 323 \\
-    Agreed include / exclude & 272 / 25 \\
-    Reviewer 1 / 2 only include & 16 / 10 \\
-    Raw agreement & 297/323 (91.95\%) \\
-    Cohen's $\kappa$ & 0.613 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+  \includegraphics[width=\columnwidth]{figures/Figure_6_Inter_Assessor_Reliability_Updated.png}
+  \caption{Full-text screening agreement: 297 of 323 paired decisions (91.95\%; $\kappa=0.613$), including 272 agreed inclusions and 25 agreed exclusions; 26 disagreements were reconciled.}
+  \label{fig:kappa}
+\end{figure}
 % ASHRAFUL PART STARTS HERE
 % \section*{IV. RESULTS OF THE SYSTEMATIC LITERATURE REVIEW -DRAFT}
 
@@ -2621,7 +2609,7 @@ Fig.~\ref{fig:publication_year_distribution} presents the publication-year distr
 %& Disagreements & 6& 54& 98& 79& 44
 % Table~\ref{tab:coding_agreement} reports agreement between the reviewers' recorded capability assessments. Valid paired ratings were available for 281 studies for each criterion; 10 studies contained missing or placeholder ratings in one reviewer's assessment and were excluded from the paired calculations. Exact agreement ranged from 65.12\% for contribution-metadata forgery to 97.86\% for live-resource-driven compression. Unweighted Cohen's $\kappa$ ranged from 0.131 to 0.541. These statistics describe consistency between the recorded reviewer assessments.
 
-Table~\ref{tab:coding_agreement} reports agreement on the 281 studies with complete paired ratings; 10 studies with missing or placeholder ratings were excluded. Exact agreement ranged from 65.12\% (contribution-integrity verification) to 97.86\% (live-resource-driven compression), and unweighted Cohen's $\kappa$ from 0.131 to 0.541. High agreement on live-resource-driven compression reflects 274 matching Not demonstrated/reported ratings, whereas 58 of the 98 disagreements on contribution integrity were Partially demonstrated versus Not demonstrated/reported; consistency was therefore lowest when separating partial from complete support. Table~\ref{tab:selection-agreement} summarizes reviewer agreement during study selection (Section~\ref{sec:screening}).
+Table~\ref{tab:coding_agreement} reports agreement on the 281 studies with complete paired ratings; 10 studies with missing or placeholder ratings were excluded. Exact agreement ranged from 65.12\% (contribution-integrity verification) to 97.86\% (live-resource-driven compression), and unweighted Cohen's $\kappa$ from 0.131 to 0.541. High agreement on live-resource-driven compression reflects 274 matching Not demonstrated/reported ratings, whereas 58 of the 98 disagreements on contribution integrity were Partially demonstrated versus Not demonstrated/reported; consistency was therefore lowest when separating partial from complete support. Figure~\ref{fig:kappa} summarizes reviewer agreement during study selection (Section~\ref{sec:screening}).
 
 
 % \begin{table*}[!t]
