@@ -37,7 +37,7 @@ Federated learning, industrial Internet of Things, model compression, heterogene
 
 Industrial Internet of Things (IIoT) systems connect sensors, controllers, and edge devices in industrial environments such as manufacturing and process monitoring, where they generate data and perform computation. These devices are not uniform in their hardware. Device-resource heterogeneity means that participants differ in processing capability, memory, energy supply, and network connectivity, and it is the heterogeneity on which this review focuses. It matters for collaborative learning because computation determines how long a device needs to train~\cite{54_xiao2025db}, memory limits the model it can hold~\cite{26_soufiane2025fl}, energy budgets limit sustained participation~\cite{103_rahmati2025energy}, and communication capacity determines how quickly its update reaches the server~\cite{323_cui2022fast}. Two other kinds of heterogeneity are distinguished from it. Statistical heterogeneity means that participants hold data with different distributions, quantities, or features. It affects convergence even on identical hardware, so it is not evidence of device-resource diversity~\cite{31r_mengistu2024survey}. Model heterogeneity means that participants use models of different sizes or architectures, so their updates share no common representation for direct averaging. It often arises as a response to device-resource differences, but it is a property of the models and not of the devices.
 
-Federated learning (FL)~\cite{mcmahan2017communication} provides a way for participants to train models locally and share updates without pooling their raw data. However, local training alone does not resolve the differences among devices in computation, memory, energy, and communication capacity. Reviews of FL in IoT and its resource-optimization challenges establish this as an active area of study~\cite{hosseinzadeh2022iot,ferreira2023resource}. The question addressed here is how the relevant system capabilities are combined and evaluated for resource-constrained IIoT. The application domain alone neither qualified nor excluded a study. A study from an adjacent domain, such as healthcare, finance, energy, vehicular networks, UAVs, or smart grids, was retained when it combined FL with blockchain-based verification, presented a clear compression or verification contribution, and either addressed a named industrial or critical-infrastructure use case or evaluated FL under a reported device-level resource limit or on named constrained hardware.
+Federated learning (FL)~\cite{mcmahan2017communication} provides a way for participants to train models locally and share updates without pooling their raw data. However, local training alone does not resolve the differences among devices in computation, memory, energy, and communication capacity. Reviews of FL in IoT and its resource-optimization challenges establish this as an active area of study~\cite{hosseinzadeh2022iot,ferreira2023resource}. The question addressed here is how the relevant system capabilities are combined and evaluated for resource-constrained IIoT. The application domain alone neither qualified nor excluded a study. An adjacent-domain study was eligible only when it (i) combined FL with blockchain-based verification, (ii) presented a clear compression or verification contribution, and (iii) either addressed a named industrial or critical-infrastructure use case or evaluated a reported device-level resource limit on named constrained hardware. This rule was applied to finance, healthcare, smart-grid, UAV, vehicular, metaverse, and general-IoT studies: papers were retained when all three conditions were confirmed and excluded when the domain label was the only connection to the review scope. Accordingly, Table~\ref{tab:full_text_exclusions} records failure of the operational rule rather than blanket exclusion of an adjacent domain.
 
 \subsection{Technical problem}
 
@@ -55,7 +55,7 @@ The review focuses on five related technical concerns in blockchain-enabled fede
 
 \subsection{Previous reviews}
 
-Table~\ref{tab:related_reviews} compares ten representative reviews with this one. They cover FL in IoT and its resource optimization~\cite{hosseinzadeh2022iot,ferreira2023resource}, blockchain-based FL for IoT security~\cite{42r_issa2023blockchain}, fog--blockchain--FL integration~\cite{solis2024synergy}, blockchain-enabled FL defenses~\cite{11r_dib2026blockchain}, device, data and model heterogeneity~\cite{24r_pei2024review,25r_fan2024survey}, and communication efficiency, decentralized FL with TinyML and TinyFL~\cite{37r_10856890,38r_fragkou2024joint,45r_da2025tiny}. None assesses the five capabilities of the present study jointly in primary studies of blockchain-enabled FL for resource-constrained IIoT, so a systematic literature review (SLR) offers a structured, reproducible way to identify, evaluate and synthesize this evidence~\cite{kitchenham2007guidelines}.
+Table~\ref{tab:related_reviews} positions ten representative reviews by publication year, setting, and principal emphasis. They cover FL in IoT and its resource optimization~\cite{hosseinzadeh2022iot,ferreira2023resource}, blockchain-based FL for IoT security~\cite{42r_issa2023blockchain}, fog--blockchain--FL integration~\cite{solis2024synergy}, blockchain-enabled FL defenses~\cite{11r_dib2026blockchain}, device, data, and model heterogeneity~\cite{24r_pei2024review,25r_fan2024survey}, and communication efficiency, decentralized FL with TinyML, and TinyFL~\cite{37r_10856890,38r_fragkou2024joint,45r_da2025tiny}. The present SLR uses a capability-specific evidence framework to identify, evaluate, and synthesize primary-study evidence~\cite{kitchenham2007guidelines}; Table~\ref{tab:related_reviews} is descriptive and is not used to claim exhaustive novelty.
 
 \subsection{Review objective and questions}
 \label{sec:rqs}
@@ -64,9 +64,9 @@ This review examines how the included primary studies address five capabilities:
 \begin{enumerate}
   \item How are compression settings selected for clients with different or changing resource profiles?
   \item How are differently sized or represented client updates aggregated, and what convergence analysis is provided?
-  \item Which contribution claims are verified, by what mechanisms, and with what evidence?
-  \item Which verification operations and scaling variables are evaluated, and what overhead is reported?
-  \item How are the included studies evaluated on heterogeneous physical hardware, and across how many device tiers?
+  \item Which specified contribution properties---identity, provenance, artifact integrity, execution correctness, contribution quality, or resource/compression truth---are checked against explicit rules, by what mechanisms, and with what evidence?
+  \item For each verification operation, how does per-operation cost scale with its stated variable, and what proof-generation, ledger-interaction, and total-workflow overhead is reported?
+  \item Which studies evaluate FL on at least two distinct physical hardware tiers, with the device roles and physical placement established?
   \item Which combinations of the five capabilities co-occur within the same study, and which combinations are not represented?
 \end{enumerate}
 Each capability is rated independently for each study, so RQ1 to RQ5 address one capability each and RQ6 addresses their joint occurrence. Conclusions are restricted to the search, the eligibility criteria, and the included studies, and a capability not demonstrated in these studies is not claimed to be absent from all research.
@@ -76,12 +76,12 @@ Each capability is rated independently for each study, so RQ1 to RQ5 address one
 The contributions of this review are:
 \begin{itemize}
   \item An operationalized five-capability framework with an explicit rating scale (Demonstrated, Partially demonstrated, and Not demonstrated/reported) for each included study;
-  \item A final adjudicated evidence matrix for 291 included studies, in which disagreements between the reviewers' ordinal scores were resolved by discussion, with the senior arbiter deciding when they could not agree;
+  \item An evidence matrix covering 291 included studies, with capability ratings, reported metrics, hardware/testbed details, and study-level limitations;
   \item An assessment, limited to the included studies, of individual capability coverage and the evidence needed to compute co-occurrence consistently; and
   \item Researcher-oriented priorities for reporting and evaluating resource adaptation, aggregation guarantees, contribution integrity, verification cost, and hardware heterogeneity.
 \end{itemize}
 
- Section~\ref{sec:background} defines the concepts and positions the review against prior work. Section~\ref{sec:methods} describes the method. Section~\ref{sec:results-main} reports the results, Section~\ref{sec:discussion} discusses them, Section~\ref{sec:limitations} gives limitations, and Section~\ref{sec:conclusions} concludes. Figure~\ref{fig:paper-structure} summarizes this organization.
+Section~\ref{sec:background} defines the concepts and positions the review against prior work. Section~\ref{sec:methods} describes the method. Section~\ref{sec:results} reports the results, Section~\ref{sec:discussion} discusses them, Section~\ref{sec:limitations} gives limitations, and Section~\ref{sec:conclusions} concludes. Figure~\ref{fig:paper-structure} summarizes this organization.
 
 \begin{figure*}[!t]
   \centering
@@ -190,10 +190,10 @@ An $O(1)$ claim must name the verification operation and the variable against wh
 
 Broad reviews establish the FL--IoT setting: the review in~\cite{hosseinzadeh2022iot} examines FL-based IoT, and~\cite{ferreira2023resource} examines its resource optimization, while a recent survey links heterogeneity, cost, communication, client selection, aggregation and privacy~\cite{35r_computers15030155}. Heterogeneity reviews distinguish device, data and model differences~\cite{31r_mengistu2024survey,24r_pei2024review} or focus on model-heterogeneous collaboration~\cite{25r_fan2024survey}, and communication surveys organize transmission reduction and scheduling~\cite{37r_10856890,39r_nariman2025communication}. Constrained-device reviews cover TinyFL frameworks and hardware~\cite{45r_da2025tiny}, decentralized FL with TinyML~\cite{38r_fragkou2024joint} and anomaly detection in heterogeneous FL~\cite{33r_11535270}.
 
-Security-oriented reviews address blockchain-based FL architectures, trust and IoT security~\cite{42r_issa2023blockchain,15r_liu2024enhancing}, blockchain-enabled defenses including verification and auditing~\cite{11r_dib2026blockchain}, and robust FL~\cite{43r_10.1145/3727643}; recent systematic reviews examine blockchain-enabled FL frameworks for IoT and edge computing~\cite{57r_lakshmi2025systematic} and their attacks, privacy and system integration~\cite{54r_manthu2025blockchain}. Solis et al.~\cite{solis2024synergy} give the closest integration perspective across fog computing and blockchain-enabled FL. The present review is narrower: it assesses evidence for specific capabilities within primary studies.
+Security-oriented reviews address blockchain-based FL architectures, trust, and IoT security~\cite{42r_issa2023blockchain,15r_liu2024enhancing}, blockchain-enabled defenses including verification and auditing~\cite{11r_dib2026blockchain}, and robust FL~\cite{43r_10.1145/3727643}; recent systematic reviews examine blockchain-enabled FL frameworks for IoT and edge computing~\cite{57r_lakshmi2025systematic} and their attacks, privacy, and system integration~\cite{54r_manthu2025blockchain}. Solis et al.~\cite{solis2024synergy} examine integration across fog computing and blockchain-enabled FL. The present review has a different unit of analysis: it applies explicit capability-specific evidence rules to primary studies rather than constructing a general taxonomy of the field.
 
 
-Table~\ref{tab:related_reviews} summarizes representative reviews by publication year, setting and principal emphasis. The reviews fall into two groups that do not overlap. Compression- and heterogeneity-oriented reviews~\cite{ferreira2023resource,37r_10856890,24r_pei2024review,25r_fan2024survey,38r_fragkou2024joint,45r_da2025tiny} address resource adaptation, model mismatch and constrained hardware, whereas blockchain-oriented reviews~\cite{42r_issa2023blockchain,solis2024synergy,11r_dib2026blockchain} address verification, trust and security. No review in Table~\ref{tab:related_reviews} examines compression and verification together, and none assesses whether primary studies meet a specific evidence threshold for either. The combination left uncovered is compression set from measured device state (a), a convergence proof for the resulting model mismatch (b), verification of claims about the contribution and its compression (c), and explicit accounting of the relevant verification operation and scaling variable (d), evaluated on distinct physical hardware tiers (e).
+Table~\ref{tab:related_reviews} summarizes representative reviews by publication year, setting, and principal emphasis. Compression- and heterogeneity-oriented reviews~\cite{ferreira2023resource,37r_10856890,24r_pei2024review,25r_fan2024survey,38r_fragkou2024joint,45r_da2025tiny} emphasize resource adaptation, model mismatch, or constrained hardware, whereas the selected blockchain-oriented reviews~\cite{42r_issa2023blockchain,solis2024synergy,11r_dib2026blockchain} emphasize verification, trust, or security. The present review evaluates a defined combination of evidence dimensions: compression set from measured device state (a), a convergence proof for the implemented model mismatch (b), verification of specified contribution properties (c), operation- and scaling-variable-specific verification cost (d), and evaluation on distinct physical hardware tiers (e). This statement defines the review's scope; it is not an exhaustive claim about all prior reviews.
 
 \begin{table*}[t]
 \centering
@@ -392,7 +392,7 @@ Scopus         & 111 & 49  & 182 & 135   & 244   & \textbf{721} \\
 \subsubsection{Eligibility criteria}
 \label{subsec:eligibility}
 
-English-language primary studies published in peer-reviewed journals or conference proceedings from 2022 through September~1, 2026, with an accessible full text, were eligible. At title and abstract screening, a study advanced when the abstract established a meaningful connection between federated learning (FL) and blockchain technology and indicated relevance to at least one of the five capabilities: resource-driven compression, aggregation across mismatched model sizes, contribution-integrity verification or Byzantine threats, operation-specific verification cost, or heterogeneous multi-tier evaluation in industrial Internet of Things (IIoT) or edge environments. Studies from adjacent domains, including healthcare, finance, energy, vehicular networks, unmanned aerial vehicles, metaverse applications, 6G spectrum, digital twins, and smart grids, advanced when they linked FL and blockchain and presented a clear compression or verification contribution. At full text, reviewers checked each study's technical contribution and quantitative outcomes; whether it addressed a named industrial or critical-infrastructure use case or a device-level resource limit on named hardware, with non-IID data on identical hardware not counting; and which role blockchain played and whether its checks affected update acceptance, rejection or weighting.
+English-language primary studies published in peer-reviewed journals or conference proceedings from 2022 through September~1, 2026, with an accessible full text, were eligible. An adjacent-domain study was eligible only when it (i) combined FL with blockchain-based verification, (ii) presented a clear compression or verification contribution, and (iii) either addressed a named industrial or critical-infrastructure use case or evaluated a reported device-level resource limit on named constrained hardware. This rule applied equally to finance, healthcare, smart-grid, UAV, vehicular, metaverse, and general-IoT studies. At title and abstract screening, uncertain cases advanced for full-text checking; inclusion required confirmation of all three conditions. Non-IID data on otherwise identical hardware did not establish a device-level resource limit, and passive blockchain recording without an implemented verification rule did not establish blockchain-based verification.
 
 Studies were excluded when statistical data heterogeneity was their only relevant feature, when they focused solely on blockchain ledger operations, when they were consumer-IoT studies without relevant edge, resource, or industrial framing, or when their application was unrelated. Surveys, reviews, and taxonomies were retained separately as related work. Each included study was rated Demonstrated, Partially demonstrated, or Not demonstrated/reported for each capability; a Demonstrated rating was not required for inclusion.
 
@@ -597,8 +597,6 @@ The synthesis covers 291 primary studies. The five capability classifications we
 
 \subsection{Study-selection flow}
 \label{subsec:flow}
-\label{sec:results-main}
-
  Figure~\ref{fig:prisma} summarizes the selection flow: 4,475 $-$ 1,346 $-$ 12 = 3,117 records screened; 715 + 2,071 + 8 = 2,794 excluded before full text; 323 full-text entries assessed; and 323 $-$ 2 $-$ 30 = 291 studies included. Citation searching added no eligible studies.
 
 \begin{figure}[!t]
@@ -665,7 +663,7 @@ Reconciliation of the full-text records identified 323 entries. Comparison with 
 %new table
 
 \begin{table}[!t]
-  \caption{Full-text reports excluded entries}
+  \caption{Full-text exclusions and recorded decision codes}
   \label{tab:full_text_exclusions}
   \centering
   \footnotesize
@@ -681,35 +679,35 @@ Reconciliation of the full-text records identified 323 entries. Comparison with 
     \textbf{ID} & \textbf{Study (short name)} & \textbf{Code} \\
     \midrule
     17  & Byzantine-Fault-Tolerant FL for IoV   & P \\
-    24  & Hierarchical Secure Aggregation for IoV & AV \\
+    24  & Hierarchical Secure Aggregation for IoV & AD \\
     33  & Agent Trust Verification Architecture & EV \\
     39  & Trust-Aware Federated IDS for SDN    & P \\
-    41  & ZK Defense Against FL Poisoning     & AV \\
+    41  & ZK Defense Against FL Poisoning     & AD \\
     66  & Blockchain for FL Model Integrity   & EV \\
     97  & Blockchain-Enabled IDPS for CPS     & EV \\
-    103 & Blockchain Hierarchical FL for IoV  & AV \\
-    104 & Metaverse Cyber-Attack Detection    & AV \\
-    111 & BOppCL                             & AV \\
-    114 & BRFL                               & AV \\
-    119 & Carchain                           & AV \\
-    122 & CMBA-FL                            & AV \\
-    130 & DAG-CTFL                           & AV \\
-    158 & Reputation Management for IoV      & AV \\
-    168 & Binius ZKPs for Autonomous Vehicles & AV \\
-    183 & Resilient UAV Communication        & AV \\
+    103 & Blockchain Hierarchical FL for IoV  & AD \\
+    104 & Metaverse Cyber-Attack Detection    & AD \\
+    111 & BOppCL                             & AD \\
+    114 & BRFL                               & AD \\
+    119 & Carchain                           & AD \\
+    122 & CMBA-FL                            & AD \\
+    130 & DAG-CTFL                           & AD \\
+    158 & Reputation Management for IoV      & AD \\
+    168 & Binius ZKPs for Autonomous Vehicles & AD \\
+    183 & Resilient UAV Communication        & AD \\
     186 & Federated Multi-Zone Blockchain IDS & EV \\
     200 & FreeFL                             & TS \\
     208 & ZK Proofs and ML for FL Privacy     & EV \\
-    217 & Lightweight IDS for ITS            & AV \\
+    217 & Lightweight IDS for ITS            & AD \\
     222 & MetaCIDS                           & P \\
-    251 & UAV Data Integrity Using MAVLink   & AV \\
-    271 & PureChain-Based FL for ITS         & AV \\
-    275 & Hierarchical Asynchronous FL for IoV & AV \\
-    277 & Blockchain-FL Traffic Prediction   & AV \\
+    251 & UAV Data Integrity Using MAVLink   & AD \\
+    271 & PureChain-Based FL for ITS         & AD \\
+    275 & Hierarchical Asynchronous FL for IoV & AD \\
+    277 & Blockchain-FL Traffic Prediction   & AD \\
     281 & Secure FL in Distributed Environments & EV \\
     300 & Trustless FL with zk-SNARKs        & OS \\
     304 & Authenticated ZKPs in Mobile Edge  & P \\
-    308 & UAV Reputation-Based FL            & AV \\
+    308 & UAV Reputation-Based FL            & AD \\
     \midrule
     \multicolumn{3}{@{}l}{\textbf{Duplicate entries}} \\
     \addlinespace[2pt]
@@ -722,7 +720,7 @@ Reconciliation of the full-text records identified 323 entries. Comparison with 
   \begin{minipage}{\columnwidth}
     \scriptsize
     \textbf{Codes:}
-    AV: application outside scope;
+    AD: adjacent-domain eligibility rule not met;
     EV: no completed empirical implementation or
     quantitative evaluation;
     TS: outside technical scope;
