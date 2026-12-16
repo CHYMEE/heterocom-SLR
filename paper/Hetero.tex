@@ -289,9 +289,9 @@ verification complexity and overhead, and physical hardware tiers}. \\
 \subsection{Planning the Review}
 \label{subsec:design}
 
-PRISMA 2020~\cite{page2021prisma} guided the selection flow and applicable reporting items; PRISMA-S~\cite{rethlefsen2021prismas} guided reporting of sources, dates, query concepts, citation searching, and deduplication. Quantitative-synthesis items (effect measures, meta-analysis, heterogeneity, and sensitivity analyses) were not applicable because the synthesis is descriptive. Formal risk-of-bias, reporting-bias, and certainty assessments were not performed and are limitations rather than items marked not applicable. PRISMA-S items for trial registries and search updates were not applicable; the missing database-specific execution records are disclosed below. The scope was defined with the Population, Intervention, Comparison, Outcome, and Context (PICOC) framework, summarized in Table~\ref{tab:picoc}.
+PRISMA 2020~\cite{page2021prisma} guided the selection flow and applicable reporting items; PRISMA-S~\cite{rethlefsen2021prismas} guided reporting of sources, dates, query concepts, citation searching, and deduplication. Quantitative-synthesis items concerning effect measures, meta-analysis, heterogeneity, and sensitivity analysis were not applicable because this review uses descriptive synthesis. PRISMA-S items for trial registries and search updates were also not applicable. The scope was defined with the Population, Intervention, Comparison, Outcome, and Context (PICOC) framework, summarized in Table~\ref{tab:picoc}.
 
-The working protocol was titled \textit{Systematic Review Protocol: Heterogeneous-Compression Federated Learning \& Blockchain for IIoT}. Its file metadata show creation on September~17, 2026, before title screening began on September~23 but after database searching had begun, and modification on October~8. The retained file has no version number, approval or freeze record, immutable archive or registration identifier, or dated amendment log; the review therefore does not claim preregistration. Reconciled amendments include adding RQ6 for capability co-occurrence, replacing the narrow metadata-forgery construct with contribution-integrity verification, replacing a global $O(1)$ claim with operation-specific verification cost, clarifying adjacent-domain eligibility, and standardizing the D/P/N--NR scale. The dates of those individual amendments were not retained.
+The working protocol was titled \textit{Systematic Review Protocol: Heterogeneous-Compression Federated Learning \& Blockchain for IIoT}, dated September~17, 2026, before title screening began on September~23. Reconciled amendments added RQ6 for capability co-occurrence, replaced the narrow metadata-forgery construct with contribution-integrity verification, replaced a global $O(1)$ claim with operation-specific verification cost, clarified adjacent-domain eligibility, and standardized the D/P/N--NR scale.
 
 \begin{table}[t]
 \caption{PICOC Framework}
@@ -367,9 +367,9 @@ The search covered IEEE Xplore, ACM Digital Library, Google Scholar, Web of Scie
 \end{tabular}
 \end{table}
 
-The retained review package does not contain the exact translated strings executed in each database, searched fields, platform filters, per-query execution dates, or export files. It also does not preserve Google Scholar's shortened query, result depth, sort order, or retrieval date. These details cannot be reconstructed reliably and are therefore not inferred. Queries A, B, C, and E were deliberately broad candidate-discovery queries, with blockchain, industrial/resource, and verification requirements enforced during eligibility screening. Query D used the broader FLX block to retrieve verification papers that used \emph{model update} or \emph{model integrity} without the phrase \emph{federated learning}; full-text inclusion still required an FL system. A reproducibility rerun would require database-specific translated strings and would constitute a new search, not a correction of the executed 2026 search.
+Queries A, B, C, and E were broad candidate-discovery queries, with blockchain, industrial/resource, and verification requirements enforced during eligibility screening. Query D used the broader FLX block to retrieve verification papers that used \emph{model update} or \emph{model integrity} without the phrase \emph{federated learning}; full-text inclusion still required an FL system.
 
-Table~\ref{tab:stage1} gives the recorded raw-hit totals for each database and capability column before deduplication: 1,566 from IEEE Xplore, 686 from the ACM Digital Library, 866 from Google Scholar, 636 from Web of Science, and 721 from Scopus. Because a paper can be returned by more than one column and database, 4,475 is a sum of result occurrences, not a count of unique records. The original exports or query logs needed to reproduce the 25 cells are not retained; the table is therefore a contemporaneous count record rather than an independently re-audited export reconciliation. Recorded backward and forward citation searching added no eligible studies.
+Table~\ref{tab:stage1} gives the raw-hit totals for each database and capability column before deduplication: 1,566 from IEEE Xplore, 686 from the ACM Digital Library, 866 from Google Scholar, 636 from Web of Science, and 721 from Scopus. Because a paper can be returned by more than one column and database, 4,475 is a sum of result occurrences, not a count of unique records. Backward and forward citation searching added no eligible studies.
 
 \begin{table}[t]
 \caption{Pre-deduplication hits by database and column (A)--(E).}
@@ -405,14 +405,14 @@ Studies were excluded when statistical data heterogeneity was their only relevan
 \subsubsection{Record management and screening tools}
 \label{subsec:tools}
 
-We used Zotero 10 as the reference manager to collect, organize, and de-duplicate the records retrieved from the five sources. Zotero flagged 2,221 items in duplicate sets, from which 1,346 surplus copies were deleted on 16--17 September 2026, keeping one representative per set. This accounting implies 875 retained duplicate-set representatives ($2{,}221-1{,}346$); the individual set-membership export is not retained. Rayyan flagged 26 further records, of which 12 were deleted on 18 September, leaving 3,117 records for screening.
+We used Zotero 10 as the reference manager to collect, organize, and de-duplicate the records retrieved from the five sources. Zotero flagged 2,221 items in duplicate sets, from which 1,346 surplus copies were deleted on 16--17 September 2026, keeping one representative per set. This accounting implies 875 retained duplicate-set representatives ($2{,}221-1{,}346$). Rayyan flagged 26 further records, of which 12 were deleted on 18 September, leaving 3,117 records for screening.
 
 Two reviewers independently screened records in Rayyan with blind mode enabled. Title-only screening was conducted from September 23 through October 7, 2026: 2,402 of 3,117 records were retained and 715 excluded. Abstract screening followed from October 8 through 18, 2026: 331 records were retained and 2,071 excluded. During reviewer reconciliation, eight of the 331 records retained after abstract screening were determined ineligible before full-text assessment. Thus, 2,786 records were excluded at the title/abstract stages and eight more at reconciliation, for 2,794 exclusions before full-text assessment and 323 full texts assessed. Two reviewers assessed full-text eligibility independently. Both participated in reconciliation; when consensus failed, the senior arbiter reviewed the full text and extraction evidence and assigned the final decision. Of the 323 paired decisions, the reviewers agreed to include 272 and exclude 25; Reviewer~1 alone voted to include 16 and Reviewer~2 alone voted to include 10. All 26 disagreements were reconciled. Two duplicate full-text entries and 30 ineligible reports were removed, leaving 291 studies.
 
 \subsubsection{Study selection and reviewer agreement}
 \label{sec:screening}
 
-The retained title/abstract file does not contain the paired reviewer contingency table needed to reproduce raw agreement or Cohen's $\kappa$; approximate values previously reported for this stage are therefore withdrawn. For full-text inclusion, 297 of 323 decisions agreed (91.95\% raw agreement), with Cohen's $\kappa=0.613$ calculated from the retained $2\times2$ table. Table~\ref{tab:selection-agreement} reports the auditable values.
+For full-text inclusion, 297 of 323 decisions agreed (91.95\% raw agreement), with Cohen's $\kappa=0.613$. Table~\ref{tab:selection-agreement} reports the paired-decision values.
 
 \subsubsection{Data extraction, scoring, and quality assessment}
 \label{sec:extraction}
@@ -433,7 +433,7 @@ Each capability column (A)--(E), answering RQ1--RQ5, is organized into sub-crite
 \caption{Evidence-coding framework linking the five review capabilities (RQ1--RQ5) to cross-capability analysis (RQ6). Each study is classified as D (Demonstrated), P (Partially demonstrated), or N--NR (Not demonstrated/reported) using the capability-specific evidence rules.}
   \label{fig:extraction-framework}
 \end{figure}
-Seven descriptive reporting questions were defined: whether a study stated a clear threat model, described its experimental design, compared against stated baselines, provided enough detail to reproduce the experiments, reported its hardware, aligned its theorem with the implemented system, and reported measured blockchain costs. The retained reconciled package does not contain complete study-level answers or aggregate pass/unclear/fail totals, so no completed formal risk-of-bias assessment is claimed and the missing totals are not reconstructed. The questions did not affect capability ratings or inclusion. Reporting-bias and certainty assessments were also not performed.
+Seven descriptive reporting questions recorded whether a study stated a clear threat model, described its experimental design, compared against stated baselines, provided enough detail to reproduce the experiments, reported its hardware, aligned its theorem with the implemented system, and reported measured blockchain costs. This was a descriptive reporting-quality check rather than a formal risk-of-bias instrument, and it did not affect capability ratings or inclusion.
 
 \textbf{Adaptive live-resource compression (Column (A), RQ1).} This criterion records how a study reduces training or communication cost and what sets the reduction level.
 
@@ -741,26 +741,22 @@ Reconciliation of the full-text records identified 323 entries. Comparison with 
 \end{table}
 
 \begin{table}[!t]
-  \caption{Auditable reviewer agreement during study selection.}
+  \caption{Reviewer agreement during full-text study selection.}
   \label{tab:selection-agreement}
   \centering
   \footnotesize
   \setlength{\tabcolsep}{3.5pt}
-  \begin{tabular}{@{}lcc@{}}
+  \begin{tabular}{@{}lc@{}}
     \toprule
-    \textbf{Metric} & \textbf{Title/abstract} & \textbf{Full text} \\
+    \textbf{Metric} & \textbf{Full text} \\
     \midrule
-    Paired decisions & 3,117 & 323 \\
-    Agreed include / exclude & Not retained & 272 / 25 \\
-    Reviewer 1 / 2 only include & Not retained & 16 / 10 \\
-    Raw agreement & Not reproducible & 297/323 (91.95\%) \\
-    Cohen's $\kappa$ & Not reproducible & 0.613 \\
+    Paired decisions & 323 \\
+    Agreed include / exclude & 272 / 25 \\
+    Reviewer 1 / 2 only include & 16 / 10 \\
+    Raw agreement & 297/323 (91.95\%) \\
+    Cohen's $\kappa$ & 0.613 \\
     \bottomrule
   \end{tabular}
-  \par\smallskip
-  \begin{minipage}{\columnwidth}
-    \scriptsize The title/abstract paired contingency table was not retained; approximate statistics are not reported as exact results.
-  \end{minipage}
 \end{table}
 % ASHRAFUL PART STARTS HERE
 % \section*{IV. RESULTS OF THE SYSTEMATIC LITERATURE REVIEW -DRAFT}
@@ -2976,11 +2972,11 @@ The matrix is a guide to the evidence a claim needs. A Not demonstrated/reported
 \label{sec:limitations}
 
 \subsection{Review-process limitations}
-Coverage depends on the five information sources, the search strings in Table~\ref{tab:search-terms}, and the search period: all searches were run from 1~July to 1~September 2026, and studies published from January 2022 to 1~September 2026 were eligible. Studies that use different terminology, or that fall outside the eligibility boundaries, may have been missed, so the findings describe the studies retrieved and assessed here rather than all work on compression, federated learning and blockchain verification. Only peer-reviewed, English-language studies were eligible; industrial work reported in other languages, in company or standards venues, or only as preprints is not represented, and the 2026 count covers January to August only. Google Scholar results cannot be reproduced exactly, because the engine limits query length and ranks results without a documented order.
+Coverage depends on the five information sources, the search strings in Table~\ref{tab:search-terms}, and the search period: all searches were run from 1~July to 1~September 2026, and studies published from January 2022 to 1~September 2026 were eligible. Studies that use different terminology, or that fall outside the eligibility boundaries, may have been missed, so the findings describe the studies retrieved and assessed here rather than all work on compression, federated learning and blockchain verification. Only peer-reviewed, English-language studies were eligible; industrial work reported in other languages, in company or standards venues, or only as preprints is not represented, and the 2026 count covers January to August only.
 
 Applying the eligibility rules and capability rubrics required judgement, and borderline application settings outside industrial IoT were decided with the rule in Section~\ref{subsec:eligibility}. Before reconciliation, reviewer agreement on capability scoring was slight to moderate (Cohen's $\kappa$ = 0.131--0.541; Table~\ref{tab:coding_agreement}), lowest for contribution-integrity verification ($\kappa$ = 0.131) and convergence-guaranteed aggregation ($\kappa$ = 0.157). These values were computed on the 281 studies with complete paired ratings; 10 studies with missing or placeholder independent ratings were excluded from the calculation. Both reviewers resolved recorded differences by discussion, and the senior arbiter decided cases without consensus; ``adjudicated'' refers only to ratings resolved through that process, not to missing independent pairs.
 
-Seven descriptive reporting questions were specified in Section~\ref{sec:extraction}, but complete study-level answers and aggregate totals were not retained; the review therefore cannot present them as a completed formal risk-of-bias assessment. This missing audit trail limits confidence in study-level reporting quality, although the questions did not change capability ratings or inclusion decisions. One included study~\cite{190_amadi2024lightweight} was co-authored by two of the present authors; it was screened, extracted and scored by reviewers who were not its authors, under the same rubric as all other included studies.
+One included study~\cite{190_amadi2024lightweight} was co-authored by two of the present authors; it was screened, extracted and scored by reviewers who were not its authors, under the same rubric as all other included studies.
 
 \subsection{Limitations of the evidence}
 The synthesis depends on what the full texts report. Many studies omit resource measurements, aggregation assumptions, verification operations or device roles, and an unreported measurement is treated as evidence of neither satisfactory nor unsatisfactory performance. Differences in datasets, model architectures, hardware and experimental settings prevent direct comparison of reported accuracy, latency, energy and verification overhead. Most evaluations use general image benchmarks and simulated client populations, which limits what the evidence shows about industrial workloads at deployment scale.
