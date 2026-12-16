@@ -53,14 +53,11 @@ The review focuses on five related technical concerns in blockchain-enabled fede
 
 \textbf{Hardware evaluation}. Figure~\ref{fig:Architecture} shows how these concerns chain within one training round. Establishing this chain requires testing across at least two physical hardware tiers, such as microcontrollers, Raspberry Pi, and Jetson devices.
 
-Figure~\ref{fig:keyword-cloud} provides a compact visual summary of the terminology spanning the review scope.
-
-\begin{figure}[!t]
+\begin{center}
   \centering
   \includegraphics[width=\columnwidth]{figures/Figure_Keyword_Cloud_Review_Scope.png}
-  \caption{Thematic keyword landscape of the review scope, spanning federated learning, blockchain verification, model compression, contribution integrity, resource heterogeneity, and physical evaluation.}
-  \label{fig:keyword-cloud}
-\end{figure}
+  \par\vspace{1pt}{\footnotesize\itshape Thematic keyword landscape spanning federated learning, blockchain verification, model compression, contribution integrity, resource heterogeneity, and physical evaluation.}
+\end{center}
 
 \subsection{Previous reviews}
 
@@ -605,7 +602,7 @@ This broadened construct is not reported as a count of metadata-forgery defenses
 \par\noindent (b)~\textit{Partially demonstrated:} simulated or emulated tiers use realistic profiles, without two physical tiers in the relevant roles.
 \par\noindent (c)~\textit{Not demonstrated/reported:} the evidence is pure simulation, virtual cloud instances, a single physical tier, inference-only or microbenchmark use, or unclear physical placement.
 
-Reviewers first scored the five capabilities independently. Each rating difference was then discussed, and the senior arbiter decided when the two reviewers could not agree. The synthesis combines descriptive capability counts with a qualitative comparison of the methods, assumptions, threat models, reported metrics, and evaluation practices behind the ratings, organized by the five extraction criteria.
+Paired independent capability ratings were retained for 281 studies; rating differences were discussed, and the senior arbiter decided cases without reviewer consensus. The synthesis combines descriptive capability counts with a qualitative comparison of methods, assumptions, threat models, metrics, and evaluation practices.
 
 \section{Results of the Systematic Literature Review}
 \label{sec:results}
@@ -613,12 +610,12 @@ The synthesis covers 291 primary studies. The five capability classifications we
 
 \subsection{Study-selection flow}
 \label{subsec:flow}
- Figure~\ref{fig:prisma} summarizes the selection flow: 4,475 $-$ 1,346 $-$ 12 = 3,117 records screened; 715 + 2,071 + 8 = 2,794 excluded before full text; 323 full-text entries assessed; and 323 $-$ 2 $-$ 30 = 291 studies included. Citation searching added no eligible studies.
+Figure~\ref{fig:prisma} summarizes the selection flow: 4,475 $-$ 1,346 $-$ 12 = 3,117 records screened; 715 + 2,071 + 8 = 2,794 excluded before full text; 323 full-text entries assessed; and 323 $-$ 2 $-$ 30 = 291 studies included. The two duplicate entries were removed before the 30 substantive eligibility exclusions. Citation searching added no eligible studies.
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/Figure_5_PRISMA_Study_Selection_Upgraded.pdf}
-  \caption{PRISMA-style flow of study identification, screening, eligibility assessment, and inclusion.}
+  \includegraphics[width=\columnwidth]{figures/Figure_5_PRISMA_Study_Selection_Corrected.png}
+  \caption{PRISMA-style selection flow. The 323 full-text entries comprised 321 distinct reports after two duplicates were removed; 30 reports were then excluded (22 adjacent-domain, 7 without completed empirical or quantitative evaluation, and 1 outside technical scope).}
   \label{fig:prisma}
 \end{figure}
 
@@ -627,7 +624,7 @@ The synthesis covers 291 primary studies. The five capability classifications we
 \subsection{Full-text exclusions and agreement}
 \label{subsec:agreement}
 
-Reconciliation of the full-text records identified 323 entries. Comparison with the final included-study set identified 32 entries that were not retained: 2 duplicates and 30 excluded reports, leaving 291 studies for synthesis. Reasons were recorded for 26 of the 30 exclusions, as shown in Table~\ref{tab:full_text_exclusions}: 18 had an application outside scope, mainly vehicular and UAV settings; 6 lacked a completed empirical implementation or quantitative evaluation; 1 was outside the technical scope; and 1 was out of scope without a specific reason. Final reasons for the remaining 4 await confirmation.
+Reconciliation identified 323 full-text entries. Two entries duplicated retained reports, leaving 321 distinct reports assessed for eligibility. Thirty reports were excluded and 291 studies retained. Table~\ref{tab:full_text_exclusions} records the final reasons: 22 failed the adjacent-domain rule, 7 lacked completed empirical implementation or quantitative evaluation, and 1 was outside the technical scope.
 
 % \begin{table*}[!t]
   % \caption{Reports not retained after full-text assessment and recorded reasons}
@@ -679,7 +676,7 @@ Reconciliation of the full-text records identified 323 entries. Comparison with 
 %new table
 
 \begin{table}[!t]
-  \caption{Full-text exclusions and recorded decision codes}
+  \caption{Full-text entries not retained and final decision codes}
   \label{tab:full_text_exclusions}
   \centering
   \footnotesize
@@ -694,10 +691,10 @@ Reconciliation of the full-text records identified 323 entries. Comparison with 
     \toprule
     \textbf{ID} & \textbf{Study (short name)} & \textbf{Code} \\
     \midrule
-    17  & Byzantine-Fault-Tolerant FL for IoV   & P \\
+    17  & Byzantine-Fault-Tolerant FL for IoV   & AD \\
     24  & Hierarchical Secure Aggregation for IoV & AD \\
     33  & Agent Trust Verification Architecture & EV \\
-    39  & Trust-Aware Federated IDS for SDN    & P \\
+    39  & Trust-Aware Federated IDS for SDN    & AD \\
     41  & ZK Defense Against FL Poisoning     & AD \\
     66  & Blockchain for FL Model Integrity   & EV \\
     97  & Blockchain-Enabled IDPS for CPS     & EV \\
@@ -715,14 +712,14 @@ Reconciliation of the full-text records identified 323 entries. Comparison with 
     200 & FreeFL                             & TS \\
     208 & ZK Proofs and ML for FL Privacy     & EV \\
     217 & Lightweight IDS for ITS            & AD \\
-    222 & MetaCIDS                           & P \\
+    222 & MetaCIDS                           & AD \\
     251 & UAV Data Integrity Using MAVLink   & AD \\
     271 & PureChain-Based FL for ITS         & AD \\
     275 & Hierarchical Asynchronous FL for IoV & AD \\
     277 & Blockchain-FL Traffic Prediction   & AD \\
     281 & Secure FL in Distributed Environments & EV \\
-    300 & Trustless FL with zk-SNARKs        & OS \\
-    304 & Authenticated ZKPs in Mobile Edge  & P \\
+    300 & Trustless FL with zk-SNARKs        & EV \\
+    304 & Authenticated ZKPs in Mobile Edge  & AD \\
     308 & UAV Reputation-Based FL            & AD \\
     \midrule
     \multicolumn{3}{@{}l}{\textbf{Duplicate entries}} \\
@@ -740,9 +737,7 @@ Reconciliation of the full-text records identified 323 entries. Comparison with 
     EV: no completed empirical implementation or
     quantitative evaluation;
     TS: outside technical scope;
-    OS: outside scope, specific reason unspecified;
-    DU: duplicate;
-    P: final reason awaiting confirmation.
+    DU: duplicate.
     IDs follow the full-text screening records.
     Entries 125 and 322 duplicate retained entries
     124 and 323, respectively.
@@ -836,7 +831,14 @@ Reconciliation of the full-text records identified 323 entries. Comparison with 
 % 
 % \textit{Each row totals 291 studies. “Agreed” indicates identical valid ratings from both reviewers. Disagreements and incomplete pairs are not assigned to Yes, Partial, or No.}
 
-The capability distribution must be regenerated from the corrected study-level matrix. The earlier coverage figure is omitted because its B--E totals depend on classifications that do not yet satisfy the revised operational rules.
+Figure~\ref{fig:capability-coverage} reports the corrected capability distribution. Each row totals 291 studies and uses the D/P/N--NR vocabulary defined in Section~\ref{sec:extraction}.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/Figure_7_Capability_Coverage_Corrected.pdf}
+  \caption{Corrected capability coverage across 291 included studies. Percentages use 291 as the denominator and are rounded to one decimal place.}
+  \label{fig:capability-coverage}
+\end{figure}
 
 \subsubsection*{1) RQ1: Live-Resource-Driven Compression}
 
@@ -993,18 +995,18 @@ Table~\ref{tab:rq2-evidence-check} audits the five studies previously recorded a
 % Thirty-nine studies were classified as Yes for contribution-metadata forgery, seven as Partial, and 245 as No (Table~\ref{tab:capability-assessments}). The positive classifications covered different verification targets and mechanisms. These distinctions remain relevant because verification of local execution, contribution information, and peer discovery claims does not necessarily establish protection against false compression ratio reporting. BFLP was classified as Yes \cite{330_li2026bflp}. The extraction records describe dual contribution proofs addressing data quality and training correctness. These proofs bind committed data, prescribed training, and submitted updates, making the validity of contribution claims part of the verification process. The recorded mechanism therefore extends beyond storing a hash of an uploaded model.
 % 
 % \textit{Trust-free Personalized Decentralized Learning} also received matching Yes ratings \cite{295_li2026trustfree}. Its threat model includes forged locality-sensitive hashing codes and impersonation. Commit-then-reveal procedures and logits-consistency checks are used to examine peer information. This verification target differs from BFLP’s training-correctness proofs: it concerns peer-discovery and similarity claims. Neither assessment should automatically be interpreted as evidence of protection against false compression-ratio reporting. The extraction records also contain cases where the boundary between authenticated metadata and verified execution remains disputed. Leash-FL combines signed training-effort metadata, update screening, authentication, and rollback mechanisms \cite{70_salim2025lightweight}. However, the recorded limitations distinguish these integrity mechanisms from evaluated client-execution or compression-metadata attestation. The positive classification should therefore not be presented as evidence that every form of contribution forgery was addressed.
-Thirty-four studies were classified as Demonstrated for contribution-integrity verification, 12 as Partially demonstrated, and 245 as Not demonstrated/reported. Figure~\ref{fig:verification_targets} summarizes the six verification targets documented in the 39-study candidate set. A study can address more than one target, so the bars count target assignments rather than unique studies or Demonstrated classifications. The assignments were concentrated in artifact integrity and execution correctness, with fewer addressing identity, provenance, or contribution quality. These targets represent distinct assurances: authenticating a participant or protecting an update against alteration does not establish correct training, useful contributions, or trustworthy data sources. Evidence concerning resource and compression claims remained limited; the single documented case concerned participant type and effort rather than a declared compression configuration.
+Thirty-four studies were classified as Demonstrated for contribution-integrity verification, 12 as Partially demonstrated, and 245 as Not demonstrated/reported. Figure~\ref{fig:verification_targets} is regenerated directly from the codes in Table~\ref{tab:rq3-yes-a}: identity 6, provenance 5, artifact integrity 22, execution correctness 20, contribution quality 12, and one resource/effort claim. Targets are non-exclusive across the 39 candidate studies. The single resource/effort assignment is the truthfulness analysis in~\cite{267_wang2025blockchain}; it does not concern a declared compression configuration.
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/Figure_8_Contribution_Integrity_Targets_v4_No_Icons.png}
-  \caption{Distribution of the six contribution-integrity verification targets documented across the 39 candidate studies. Studies may address multiple targets; counts are target assignments and do not imply a Demonstrated classification.}
+  \includegraphics[width=\columnwidth]{figures/Figure_8_Contribution_Integrity_Targets_Corrected.pdf}
+  \caption{Contribution-integrity targets in the 39 candidate studies. Targets are non-exclusive; counts are assignments, not numbers of Demonstrated studies.}
   \label{fig:verification_targets}
 \end{figure}
 
 %iffa's feedback and~\ref{tab:rq3-yes-b}
 
-Table~\ref{tab:rq3-yes-a} lists the 39 reassessed candidate studies for contribution-integrity verification and codes their checks using the same six targets defined in Section~II-C. The single resource/compression-claim assignment concerns participant type and effort rather than a declared compression setting. Five candidates were reclassified as Partially demonstrated: incentive-only execution checking with a simulated checker~\cite{34_he2023game}; commitment and majority-based auditing that does not establish claim truth~\cite{37_jin2023blockchain}; signed feedback that authenticates but does not verify its truth~\cite{51_veerapaneni2026trustless}; reputation and hashing supported only by a relative system comparison~\cite{96_ma2023torr}; and contribution scoring without a direct falsification-detection test~\cite{246_zhao2024context}. The remaining 34 report a specified claim, verification rule, and formal or experimental evidence and were classified as Demonstrated. None of these classifications establishes verification of reported compression settings.
+Table~\ref{tab:rq3-yes-a} lists the 39 reassessed candidates using the six targets defined in Section~\ref{sec:blockchain_verification}. Five were reclassified as Partially demonstrated: incentive-only checking with a simulated checker~\cite{34_he2023game}; majority-based auditing that does not establish claim truth~\cite{37_jin2023blockchain}; signed feedback that authenticates but does not verify its truth~\cite{51_veerapaneni2026trustless}; reputation and hashing supported only by relative comparison~\cite{96_ma2023torr}; and contribution scoring without a direct falsification test~\cite{246_zhao2024context}. The remaining 34 report a specified claim, rule, and formal or experimental evidence. The numerical truthfulness analysis in~\cite{267_wang2025blockchain} supplies quantitative evidence without a trained FL model; it is not counted as physical deployment evidence.
 % 
 % \begin{table*}[!t]
 % \caption{Studies rated Yes for contribution-metadata forgery (capability c) in the recorded assessments}
@@ -1980,7 +1982,7 @@ Table~\ref{tab:rq4-yes} states the verified operation and scaling variable for e
     \textbf{Ref} &
     \shortstack[l]{\textbf{Verified}\\\textbf{operation}} &
     \shortstack[l]{\textbf{Scaling}\\\textbf{variable}} &
-    \textbf{Assessment} \\
+    \shortstack{\textbf{Final}\\\textbf{class.}} \\
     \midrule
 
     \cite{97_yang2023trustdfl} &
@@ -2044,15 +2046,15 @@ Table~\ref{tab:rq4-yes} states the verified operation and scaling variable for e
   \par\smallskip
   \begin{minipage}{\columnwidth}
     \scriptsize
-    D: Demonstrated; P: Partially demonstrated. \textsuperscript{a}Both reviewers independently assigned Demonstrated. A classification applies only to the stated operation and scaling variable.
+    D: Demonstrated; P: Partially demonstrated. \textsuperscript{a} Both reviewers independently assigned Demonstrated. A classification applies only to the stated operation and scaling variable.
   \end{minipage}
 \end{table}
-Figure~\ref{fig:verification_evidence_heatmap} shows which cost categories each candidate study in Table~\ref{tab:rq4-yes} reports: proof-checking time excludes proof generation, ledger interaction, and full-round cost, and only BFLP reports both proving and full-round time. At 100 nodes, BFLP's proof generation took 480.3 $\pm$ 12.56 s within a 714.8 $\pm$ 16.1 s round~\cite{330_li2026bflp}, while VerifBFL~\cite{98_bellachia2025verifbfl} and TrustDFL~\cite{97_yang2023trustdfl} repeat a fixed-form check for every proof or epoch. Leash-FL, classified as Partially demonstrated, shows the same distinction: its individual signature checks are constant-cost, but batch verification and consensus costs scale with the system~\cite{70_salim2025lightweight}.
+Figure~\ref{fig:verification_evidence_heatmap} regenerates the D/P/NR cells from Table~\ref{tab:rq4-yes}. The row IDs map respectively to TrustDFL~\cite{97_yang2023trustdfl}, VerifBFL~\cite{98_bellachia2025verifbfl}, zkFL~\cite{121_xu2023zkfl}, the recursive-proof study~\cite{188_alipanahloo2025rzkfl}, the publicly verifiable scheme~\cite{293_zeng2026publicly}, PH-BFL-Coord~\cite{296_chakraborty2026beyond}, the batched-reputation scheme~\cite{299_javed2025trustworthy}, and BFLP~\cite{330_li2026bflp}. Proof-checking time excludes proof generation, ledger interaction, and total-round cost.
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/Figure_9_Verification_Evidence_Heat_Map_Balanced.pdf}
-  \caption{Verification and cost evidence reported for the eight studies}
+  \includegraphics[width=\columnwidth]{figures/Figure_9_Verification_Evidence_Heat_Map_Corrected.pdf}
+  \caption{Reconciled operation-specific verification and cost evidence for the eight candidate studies. D, P, and NR denote Demonstrated evidence, Partial evidence, and Not reported, respectively.}
   \label{fig:verification_evidence_heatmap}
 \end{figure}
 
@@ -2285,36 +2287,36 @@ Table~\ref{tab:rq5-yes} audits the hardware platforms, evaluation scope, compres
 \toprule
 \textbf{Ref} &
 \shortstack[l]{\textbf{Phys.}\\\textbf{count}} &
-\shortstack[l]{\textbf{Sim.}\\\textbf{count}} &
+\shortstack[l]{\textbf{Phys.}\\\textbf{tiers}} &
 \shortstack[l]{\textbf{Device}\\\textbf{role}} &
-\textbf{Train.} &
+\shortstack[l]{\textbf{Eval.}\\\textbf{role}} &
 \shortstack[l]{\textbf{Blockchain}\\\textbf{role}} &
 \shortstack[l]{\textbf{Key}\\\textbf{measurement}} \\
 \midrule
 
 \cite{10_chai2026blockchain} &
 7 &
-20--50 &
+2 &
 Pi/Nano: edge FL &
-Y &
+PT &
 Digests; rewards &
 88.7\%; 0.09 Wh/task \\
 \addlinespace[3pt]
 
 \cite{30_zhu2025privacy} &
 NR &
-10 LC &
+NR &
 Phone: endpoint; workstation: host &
-E &
+UNC &
 Similarity; aggregation &
 17.22M gas/submission \\
 \addlinespace[3pt]
 
 \cite{51_veerapaneni2026trustless} &
 NR &
-20--50 &
+NR &
 Phone: inference; Nano: peer &
-E &
+INF &
 Aggregation; audit &
 32 ms; 9 MB \\
 \addlinespace[3pt]
@@ -2323,7 +2325,7 @@ Aggregation; audit &
 NR &
 NR &
 Pi/phone/VM: authentication &
-E &
+AUTH &
 Identity records &
 15.4 ms authentication \\
 \addlinespace[3pt]
@@ -2332,43 +2334,43 @@ Identity records &
 NR &
 NR &
 Edge: proof checking &
-NR &
+CRY &
 Registration; ZK checks &
 142 ms verification \\
 \addlinespace[3pt]
 
 \cite{70_salim2025lightweight} &
 NR &
-10--500 &
+NR &
 Pi: benchmark; workstation: host &
-E &
+CRY &
 Audit; checkpoints &
 1.9 ms verification \\
 \addlinespace[3pt]
 
 \cite{71_ma2026dynamic} &
 5 &
-NR &
+2 &
 Orin: features; H100: fusion &
-E &
+PT &
 Contribution checks &
 93.2\% accuracy \\
 \addlinespace[3pt]
 
 \cite{75_liu2024lightweight} &
 NR &
-100 &
+NR &
 Pi/server: authentication &
-S &
+AUTH &
 Fabric/Raft &
 2.411 ms authentication \\
 \addlinespace[3pt]
 
 \cite{85_kr2025blockchain} &
 3 &
-NR &
+3 &
 Server/laptop/Pi: learners &
-Y &
+PT &
 Validation; consensus &
 18/32/59 s per epoch \\
 \addlinespace[3pt]
@@ -2377,16 +2379,16 @@ Validation; consensus &
 NR &
 NR &
 RTX 4090/2060S: FL hosts &
-Y &
+PT &
 Reputation PoW &
 56.12\% relative accuracy gain \\
 \addlinespace[3pt]
 
 \cite{107_alhamrani2026trustworthy} &
 NR &
-NR &
+0 &
 HPC CPU/GPU: client hosts &
-S &
+SIM &
 PoS/PoW &
 1.12 s aggregation \\
 \addlinespace[3pt]
@@ -2395,70 +2397,70 @@ PoS/PoW &
 NR &
 NR &
 Nano: training; ESP32: inference &
-Nano &
+MIX &
 Aggregation; provenance &
 60.4\% payload reduction \\
 \addlinespace[3pt]
 
 \cite{173_gupta2025edge} &
 20 &
-NR &
+2 &
 Pi/Nano: FL workers &
-Y &
+PT &
 Validation; consensus &
 64.7 s/round \\
 \addlinespace[3pt]
 
 \cite{177_rahman2025trust} &
 5 &
-NR &
+1 &
 Pi 3/4/5: FL clients &
-1 round &
+PT &
 ABAC; audit &
 7.5--17.2 ms access control \\
 \addlinespace[3pt]
 
 \cite{179_dai2024multi} &
 3 &
-NR &
+1 &
 NX/AGX Xavier: learners &
-Y &
+PT &
 Credit; consensus &
 5.6\% higher accuracy \\
 \addlinespace[3pt]
 
 \cite{198_prity2026blockflow} &
 100 Pi &
-NR &
+1 &
 Pi: edge; AWS: server &
-E &
+MIX &
 Consensus; audit &
 235 ms at 5,000 LC \\
 \addlinespace[3pt]
 
 \cite{240_qu2025edge} &
 115 &
-NR &
+2 &
 ESP32-S3: edge; NX: fog &
-E &
+PT &
 ZK-rollup audit &
 50 mWh/device/round \\
 \addlinespace[3pt]
 
 \cite{283_xu2022dfl} &
 12 W; 20 C &
-NR &
+2 &
 Pi: training; HPC: aggregation &
-Pi &
+PT &
 Microchains; anchoring &
 FL cycle $<2$ s \\
 \addlinespace[3pt]
 
 \cite{300_prakash2025quantum} &
 NR &
-$\leq100$ &
+NR &
 Pi/Nano: inference/offloading &
-E &
+INF &
 Audit logging &
 79 ms task latency \\
 \addlinespace[3pt]
@@ -2467,7 +2469,7 @@ Audit logging &
 NR &
 NR &
 Xavier: inference; cloud: aggregation &
-NR &
+INF &
 Baseline only &
 28 ms inference \\
 \addlinespace[3pt]
@@ -2476,7 +2478,7 @@ Baseline only &
 NR &
 NR &
 Pi: sensing; MEC: security &
-NR &
+UNC &
 Consensus; validation &
 93.24\% request validation \\
 \addlinespace[3pt]
@@ -2485,7 +2487,7 @@ Consensus; validation &
 NR &
 NR &
 ESP32: inference; gateway: relay &
-NR &
+INF &
 Fabric: 3 O; 4 P &
 85 ms inference \\
 \bottomrule
@@ -2494,21 +2496,22 @@ Fabric: 3 O; 4 P &
 \par\smallskip
 \begin{minipage}{\columnwidth}
 \scriptsize
-Phys.: physical; Sim.: simulated/emulated;
-LC: logical clients; NR: not established in the
-extraction, not zero.
-Training: Y = reported on physical hardware;
-S = simulated/logical clients;
-E = FL evaluated, physical placement unclear.
+Phys.: physical; tiers count distinct confirmed hardware classes;
+NR: not established in the extraction, not zero.
+Evaluation roles: PT = physical FL training, aggregation, or
+verification; SIM = simulated FL; INF = inference only;
+AUTH = authentication only; CRY = cryptographic benchmark;
+MIX = mixed physical/virtual or training/inference roles;
+UNC = physical placement unclear.
 Pi: Raspberry Pi; Nano: Jetson Nano;
 NX: Xavier NX; VM: virtual machine.
 W/C/M: workers/chain nodes/miners;
 O/P: orderers/peers.
 
 \smallskip
-Counts are devices, not hardware types.
-AWS instances are virtual; the BlockFlow setup
-also includes 20 AWS instances.
+Raspberry Pi 3/4/5 count as one single-board-computer tier;
+Jetson NX/AGX variants count as one embedded-GPU tier.
+AWS instances and cloud VMs do not establish physical tiers.
 The $\mu$DFL role counts are not summed because
 hardware overlap is unestablished; its HPC
 aggregator is additional.
@@ -2518,7 +2521,7 @@ not the number allocated to FL.
 \end{table}
 
 \subsubsection*{6) RQ6: Capability Co-occurrence}
-After rescoring capabilities (b)--(e), 41 of the 291 studies received at least one Demonstrated classification: 38 for exactly one capability and three for exactly two. The three two-capability studies combine contribution-integrity verification with operation-specific verification-cost evidence~\cite{97_yang2023trustdfl,98_bellachia2025verifbfl,330_li2026bflp}. No study received Demonstrated classifications for three or more capabilities, and none demonstrated all five because capability (a) had no Demonstrated case.
+After rescoring capabilities (b)--(e), 41 of the 291 studies received at least one Demonstrated classification: 38 for exactly one capability and three for exactly two. All three Demonstrated--Demonstrated overlaps combine contribution-integrity verification with operation-specific verification-cost evidence~\cite{97_yang2023trustdfl,98_bellachia2025verifbfl,330_li2026bflp}, as summarized in Fig.~\ref{fig:ratings_cooccurrence}. No study received three or more Demonstrated classifications, and none demonstrated all five because capability (a) had no Demonstrated case. Partially demonstrated classifications are not counted as fully satisfied capabilities.
 
 % \begin{table}[!t]
   % \caption{Studies rated Yes on two capabilities, grouped by capability pair}
@@ -2565,11 +2568,7 @@ After rescoring capabilities (b)--(e), 41 of the 291 studies received at least o
   % \end{minipage}
 % \end{table}
 
-The corrected pairwise overlap is therefore confined to capabilities (c) and (d). Partially demonstrated classifications are reported separately and are not counted as fully satisfied capabilities.
-
 % This distribution describes the overlap of independent reviewer ratings. It does not establish the final number of studies satisfying three or more capabilities, or the complete five-capability set, because disputed and incomplete assessments remain unresolved.Moreover, Pairwise analysis identified nine studies with matching Yes or Partial ratings on two criteria. Metadata forgery and O(1) verification co-occurred in one study with Yes ratings on both and one with Partial ratings on both. Verification and physical hardware evaluation co-occurred in five studies with Partial and Yes ratings, respectively. Mismatch convergence and physical hardware evaluation co-occurred in two studies with Partial ratings on both. These counts describe matching independent assessments rather than adjudicated capability coverage.
-
-The earlier total of 17 studies covering at least three capabilities is not retained because it combined non-equivalent Partially demonstrated classifications and depended on the superseded B--E ratings. Higher-order coverage is reported only for Demonstrated classifications under the corrected rules.
 
 \subsection {Publication-Year Distribution}
 
@@ -2580,6 +2579,13 @@ Fig.~\ref{fig:publication_year_distribution} presents the publication-year distr
   \includegraphics[width=\columnwidth]{figures/Figure_11_Publication_Year_Distribution_Upgraded.pdf}
   \caption{Publication-year distribution of the 291 included studies. The 2026 count covers the period up to the review's search cutoff.}
   \label{fig:publication_year_distribution}
+\end{figure}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/Figure_12_Observed_Capability_Overlaps_Corrected.pdf}
+  \caption{Observed Demonstrated--Demonstrated capability overlap after rescoring. The only pair is contribution-integrity verification with operation-specific verification-cost evidence, represented by three studies.}
+  \label{fig:ratings_cooccurrence}
 \end{figure}
 
 % The included studies were published from 2022 to 2026 (Table~\ref{tab:publication-year-distribution}). The largest group was published in 2025. Together, 2025 and 2026 account for 192 studies, or 65.98\% of the included set.
@@ -2687,8 +2693,7 @@ Table~\ref{tab:coding_agreement} reports agreement on the 281 studies with compl
     Paired $n$: studies rated by both reviewers;
     missing pairs: relative to 291 studies;
     Exact: exact agreement;
-    Unw.: unweighted Cohen's kappa;
-    Wtd.: weighted kappa.
+    Unw.: unweighted Cohen's kappa.
 
     \smallskip
     \textit{Interpretation:}
@@ -2969,7 +2974,7 @@ The matrix is a guide to the evidence a claim needs. A Not demonstrated/reported
 \label{sec:limitations}
 
 \subsection{Review-process limitations}
-Coverage depends on the five information sources, the search strings in Table~\ref{tab:search-terms}, and the search period: all searches were run from 1~July to 1~September 2026, and studies published from January 2022 to 1~September 2026 were eligible. Studies that use different terminology, or that fall outside the eligibility boundaries, may have been missed, so the findings describe the studies retrieved and assessed here rather than all work on compression, federated learning and blockchain verification. Only peer-reviewed, English-language studies were eligible; industrial work reported in other languages, in company or standards venues, or only as preprints is not represented, and the 2026 count covers January to August only.
+Coverage depends on the five information sources, the search strings in Table~\ref{tab:search-terms}, and the search period: all searches were run from 1~July to 1~September 2026, and studies published from January 2022 through 1~September 2026 were eligible. Studies that use different terminology, or that fall outside the eligibility boundaries, may have been missed, so the findings describe the studies retrieved and assessed here rather than all work on compression, federated learning and blockchain verification. Only peer-reviewed, English-language studies were eligible; industrial work reported in other languages, in company or standards venues, or only as preprints is not represented.
 
 Applying the eligibility rules and capability rubrics required judgement, and borderline application settings outside industrial IoT were decided with the rule in Section~\ref{subsec:eligibility}. Before reconciliation, reviewer agreement on capability scoring was slight to moderate (Cohen's $\kappa$ = 0.131--0.541; Table~\ref{tab:coding_agreement}), lowest for contribution-integrity verification ($\kappa$ = 0.131) and convergence-guaranteed aggregation ($\kappa$ = 0.157). These values were computed on the 281 studies with complete paired ratings; 10 studies with missing or placeholder independent ratings were excluded from the calculation. Both reviewers resolved recorded differences by discussion, and the senior arbiter decided cases without consensus; ``adjudicated'' refers only to ratings resolved through that process, not to missing independent pairs.
 
