@@ -95,7 +95,7 @@ Section~\ref{sec:background} defines the concepts and positions the review again
 \subsection{IIoT and Federated-Learning Context}
 \label{sec:iiot_fl}
 
-IIoT environments combine sensors, industrial equipment, embedded controllers and edge platforms that operate under different processing, memory, energy and communication constraints. Reviews of industrial signal processing and fault diagnosis~\cite{53r_Lu2023EdgeComputing}, TinyML for eddy current testing~\cite{52r_11488232} and edge AI~\cite{7r_GAUTTAM2026104375} show the demand for compact, low-power learning close to the data source. In industrial settings, FL has been combined with blockchain for data sharing, traceability, trust management and device authentication, often with fixed lightweight models chosen to respect device limits~\cite{29_chen2023privacy,211_prathiba2024fortifying,304_li2023federated,190_amadi2024lightweight}.
+IIoT environments combine sensors, industrial equipment, embedded controllers and edge platforms that operate under different processing, memory, energy and communication constraints. Reviews of industrial signal processing and fault diagnosis~\cite{53r_Lu2023EdgeComputing}, TinyML for eddy current testing~\cite{52r_11488232} and edge AI~\cite{7r_GAUTTAM2026104375} show the demand for compact, low-power learning close to the data source. Included studies report architectures in which blockchain supports data exchange, traceability, trust management, or device authentication alongside FL~\cite{29_chen2023privacy,211_prathiba2024fortifying,304_li2023federated,190_amadi2024lightweight}. These citations identify the extracted system role only and do not establish a Demonstrated capability classification.
 
 In the standard server-coordinated arrangement exemplified by FedAvg~\cite{mcmahan2017communication}, clients update the current global model on local data and return their updates for aggregation. FL surveys describe this process for IoT, from healthcare to industry~\cite{46r_11465303}, but avoiding raw-data transfer does not remove the costs of local optimization, communication and coordination, nor does it guarantee privacy on its own~\cite{14r_10677499}. The heterogeneity relevant to this review comprises three distinct dimensions:
 
@@ -174,9 +174,11 @@ Recording does not verify: preserving a claim does not make it true, and matchin
 
 Reviews describe verification and auditing as processes with evidence, verifiers and acceptance decisions~\cite{11r_dib2026blockchain}, and in the included studies smart contracts take on coordination, update-checking, validation and incentive roles in varying combinations~\cite{116_mehta2024blockchain,227_singh2025blockchain,199_meenakshisundaram2025blockchain}; such roles still require the specific relation checked and its implementation evidence. Other security objectives remain distinct. Authentication establishes who sent a contribution~\cite{18r_s25247619}, for example through policy-based access control, submission permissions or post-quantum signatures~\cite{95_kalapaaking2023smart,196_gupta2025blockchain,183_commey2025post}, not whether the contribution is valid. Secure aggregation protects individual updates while computing their aggregate~\cite{26r_fi17070308,28r_9830997}, and robustness concerns the effect of malicious updates, which trades off against concealing them~\cite{19r_Xia2024PrivacyPreserving,12r_JIMENEZGUTIERREZ2026104155}. LPBFL~\cite{223_fan2023lightweight} and a later comment identifying a signature-forgery weakness in it~\cite{184_sui2024comments} show why each security claim must be assessed separately.
 
-Contribution-integrity verification concerns whether a system checks a specified claim about a participant or its contribution, rather than merely recording submitted values. The six targets above include identity and provenance, submitted-artifact integrity, execution correctness, contribution quality, resource or compression claims, and policy compliance. Assessing this capability requires identifying the manipulable claim, adversary capabilities, verifier-accessible information, and checked property; a general poisoning threat model or immutable update log does not necessarily supply this evidence.
+Contribution-integrity verification concerns whether a system checks a specified claim about a participant or its contribution, rather than merely recording submitted values. The six targets above are identity, provenance, artifact integrity, execution correctness, contribution quality, and resource or compression claims. Assessing this capability requires identifying the manipulable claim, adversary capabilities, verifier-accessible information, and checked property; a general poisoning threat model or immutable update log does not necessarily supply this evidence.
 
 An $O(1)$ claim must name the verification operation and the variable against which its cost is constant; a constant-cost check repeated for every client does not give constant total cost per round. Overhead is therefore recorded as proof generation, proof checking, transaction submission, gas, storage, finality, and total round cost, with on-chain and off-chain costs kept separate. Criterion (d) is Demonstrated only when the verified operation, scaling variable, complexity relationship, and measured overhead are stated; constant storage, fixed contract-call count, constant per-proof checking, and constant total round cost are recorded as different claims. Reviews linking resource-limited training with decentralized coordination~\cite{38r_fragkou2024joint} and examining blockchain-based FL attacks, privacy, scalability and resource allocation~\cite{54r_manthu2025blockchain,57r_lakshmi2025systematic} motivate evaluating verification together with heterogeneous compression and aggregation.
+
+Throughout this section, primary-study citations identify only the object, operation, device role, or mismatch recorded in the reconciled extraction. A citation is not treated as evidence that a capability is Demonstrated unless the corresponding study-level row also satisfies that capability's operational rule.
 
 \begin{figure}[!htb]
   \centering
@@ -977,18 +979,18 @@ Table~\ref{tab:rq2-evidence-check} audits the five studies previously recorded a
 % Thirty-nine studies were classified as Yes for contribution-metadata forgery, seven as Partial, and 245 as No (Table~\ref{tab:capability-assessments}). The positive classifications covered different verification targets and mechanisms. These distinctions remain relevant because verification of local execution, contribution information, and peer discovery claims does not necessarily establish protection against false compression ratio reporting. BFLP was classified as Yes \cite{330_li2026bflp}. The extraction records describe dual contribution proofs addressing data quality and training correctness. These proofs bind committed data, prescribed training, and submitted updates, making the validity of contribution claims part of the verification process. The recorded mechanism therefore extends beyond storing a hash of an uploaded model.
 % 
 % \textit{Trust-free Personalized Decentralized Learning} also received matching Yes ratings \cite{295_li2026trustfree}. Its threat model includes forged locality-sensitive hashing codes and impersonation. Commit-then-reveal procedures and logits-consistency checks are used to examine peer information. This verification target differs from BFLP’s training-correctness proofs: it concerns peer-discovery and similarity claims. Neither assessment should automatically be interpreted as evidence of protection against false compression-ratio reporting. The extraction records also contain cases where the boundary between authenticated metadata and verified execution remains disputed. Leash-FL combines signed training-effort metadata, update screening, authentication, and rollback mechanisms \cite{70_salim2025lightweight}. However, the recorded limitations distinguish these integrity mechanisms from evaluated client-execution or compression-metadata attestation. The positive classification should therefore not be presented as evidence that every form of contribution forgery was addressed.
-Thirty-four studies were classified as Demonstrated for contribution-integrity verification, 12 as Partially demonstrated, and 245 as Not demonstrated/reported. Figure~\ref{fig:verification_targets} summarizes the verification targets documented in the 39-study candidate set. The assignments were concentrated in artifact integrity and execution correctness, with fewer addressing identity, provenance, or contribution quality. These targets represent distinct assurances: authenticating a participant or protecting an update against alteration does not establish correct training, useful contributions, or trustworthy data sources. Evidence concerning resource and compression claims remained limited; the single documented case checked auxiliary execution time rather than a declared compression configuration.
+Thirty-four studies were classified as Demonstrated for contribution-integrity verification, 12 as Partially demonstrated, and 245 as Not demonstrated/reported. Figure~\ref{fig:verification_targets} summarizes the six verification targets documented in the 39-study candidate set. A study can address more than one target, so the bars count target assignments rather than unique studies or Demonstrated classifications. The assignments were concentrated in artifact integrity and execution correctness, with fewer addressing identity, provenance, or contribution quality. These targets represent distinct assurances: authenticating a participant or protecting an update against alteration does not establish correct training, useful contributions, or trustworthy data sources. Evidence concerning resource and compression claims remained limited; the single documented case concerned participant type and effort rather than a declared compression configuration.
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/Figure_8_Compact_Icons_Upgraded.pdf}
-  \caption{Verified Contribution Claims}
+  \includegraphics[width=\columnwidth]{figures/Figure_8_Contribution_Integrity_Targets_v3.png}
+  \caption{Distribution of the six contribution-integrity verification targets documented across the 39 candidate studies. Studies may address multiple targets; counts are target assignments and do not imply a Demonstrated classification.}
   \label{fig:verification_targets}
 \end{figure}
 
 %iffa's feedback and~\ref{tab:rq3-yes-b}
 
-Table~\ref{tab:rq3-yes-a} lists the 39 reassessed candidate studies for contribution-integrity verification. The checks address five of the six verification targets defined in Section~II-C: identity, provenance, artifact integrity, execution correctness, and contribution quality. None verifies reported compression settings. Five candidates were reclassified as Partially demonstrated: incentive-only execution checking with a simulated checker~\cite{34_he2023game}; commitment and majority-based auditing that does not establish claim truth~\cite{37_jin2023blockchain}; signed feedback that authenticates but does not verify its truth~\cite{51_veerapaneni2026trustless}; reputation and hashing supported only by a relative system comparison~\cite{96_ma2023torr}; and contribution scoring without a direct falsification-detection test~\cite{246_zhao2024context}. The remaining 34 report a specified claim, verification rule, and formal or experimental evidence and were classified as Demonstrated. None of these classifications establishes verification of reported compression settings.
+Table~\ref{tab:rq3-yes-a} lists the 39 reassessed candidate studies for contribution-integrity verification and codes their checks using the same six targets defined in Section~II-C. The single resource/compression-claim assignment concerns participant type and effort rather than a declared compression setting. Five candidates were reclassified as Partially demonstrated: incentive-only execution checking with a simulated checker~\cite{34_he2023game}; commitment and majority-based auditing that does not establish claim truth~\cite{37_jin2023blockchain}; signed feedback that authenticates but does not verify its truth~\cite{51_veerapaneni2026trustless}; reputation and hashing supported only by a relative system comparison~\cite{96_ma2023torr}; and contribution scoring without a direct falsification-detection test~\cite{246_zhao2024context}. The remaining 34 report a specified claim, verification rule, and formal or experimental evidence and were classified as Demonstrated. None of these classifications establishes verification of reported compression settings.
 % 
 % \begin{table*}[!t]
 % \caption{Studies rated Yes for contribution-metadata forgery (capability c) in the recorded assessments}
@@ -1354,7 +1356,7 @@ Table~\ref{tab:rq3-yes-a} lists the 39 reassessed candidate studies for contribu
     AR: model/update/aggregation integrity;
     EX: execution or training effort;
     QU: accuracy, quality, or reliability scores;
-    ST: stored-chunk integrity.
+    ST: stored-chunk integrity, coded under artifact integrity.
 
     \smallskip
     \textbf{Mechanism codes:}
@@ -1672,7 +1674,7 @@ Table~\ref{tab:rq3-yes-a} lists the 39 reassessed candidate studies for contribu
     \addlinespace[3pt]
 
     \cite{267_wang2025blockchain} &
-    TY; EX &
+    RS; EX &
     INC; SIG; AUD &
     BENCH: numerical analysis of truthful
     participant selection and training effort;
@@ -1761,7 +1763,7 @@ Table~\ref{tab:rq3-yes-a} lists the 39 reassessed candidate studies for contribu
     \smallskip
     \textbf{Additional claim codes:}
     PR: provenance, source, or record history;
-    TY: participant-type disclosure.
+    RS: resource/compression claims, including participant-type or effort reporting.
 
     \smallskip
     \textbf{Additional mechanism codes:}
