@@ -42,7 +42,7 @@ All four requested items were addressed. The six contribution-integrity targets 
 
 ## Image audit result
 
-The original Figure 8 displayed 10, 5, 19, 17, 11, and 1. Those values did not match the active table codes. The corrected version, `paper/figures/Figure_8_Contribution_Integrity_Targets_v3.png`, displays 6, 5, 23, 20, 12, and 1 and uses the same six target definitions as the text and table.
+The original Figure 8 displayed 10, 5, 19, 17, 11, and 1. Those values did not match the active table codes. The corrected version, `paper/figures/Figure_8_Contribution_Integrity_Targets_v4_No_Icons.png`, displays 6, 5, 23, 20, 12, and 1 and uses the same six target definitions as the text and table. All decorative icons on the left were removed at the author's request; the labels are now aligned in a clean text column.
 
 The image-editing skill was used only to update the Figure 8 labels, values, bar lengths, and axis; the category order and visual structure were preserved.
 
