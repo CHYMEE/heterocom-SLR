@@ -56,7 +56,7 @@ Against this context, the review focuses on five related technical concerns in b
 
 \textbf{Verification cost}. A verification claim must also report its overhead, such as gas~\cite{330_li2026bflp} or on-chain latency~\cite{98_bellachia2025verifbfl}, and an O(1) claim must name its scaling variable: constant storage in model size~\cite{121_xu2023zkfl}, constant time per proof in circuit size~\cite{98_bellachia2025verifbfl} and approximately constant gas per submission across node counts~\cite{330_li2026bflp} are different properties, none of which implies constant total cost as participants grow.
 
-\textbf{Hardware evaluation}. Figure~\ref{fig:Architecture} shows how these concerns chain within one training round. Establishing this chain requires testing across at least two physical hardware tiers, such as microcontrollers, Raspberry Pi, and Jetson devices.
+\textbf{Hardware evaluation}. Establishing that an integrated design works under genuine device-resource heterogeneity requires testing across at least two physical hardware tiers, such as microcontrollers, Raspberry Pi, and Jetson devices, with each device's role and physical placement reported.
 
 Together, these concepts define the thematic scope of the review, visually summarized in Fig.~\ref{fig:keyword-landscape}. The relative prominence of terms in the figure provides an orientation to the review vocabulary rather than a quantitative frequency analysis.
 
@@ -84,10 +84,10 @@ Each capability is rated independently for each study, so RQ1 to RQ5 address one
 
 Accordingly, the contributions of this review are:
 \begin{itemize}
-  \item An operationalized five-capability framework with an explicit rating scale (Demonstrated, Partially demonstrated, and Not demonstrated/reported) for each included study;
-  \item An evidence synthesis covering 290 included studies, with capability ratings, reported metrics, hardware/testbed details, and study-level evidence boundaries;
-  \item An assessment, limited to the included studies, of individual capability coverage and the evidence needed to compute co-occurrence consistently; and
-  \item Researcher-oriented priorities for reporting and evaluating resource adaptation, aggregation guarantees, contribution integrity, verification cost, and hardware heterogeneity.
+  \item A five-capability assessment framework that translates the review's evidence dimensions---live resource-aware compression, aggregation under model mismatch, contribution-integrity verification, operation-specific verification cost, and heterogeneous physical validation---into explicit, reproducible Demonstrated, Partially demonstrated, and Not demonstrated/reported rules;
+  \item A structured synthesis of 290 peer-reviewed studies that distinguishes proposed mechanisms from demonstrated evidence and links each classification to the reported metric, verified object, scaling variable, and physical hardware role;
+  \item A quantified capability and co-occurrence gap map showing that no included study demonstrates live-resource-driven compression and none integrates three or more of the five capabilities, thereby locating the missing connections among adaptation, aggregation, verification, efficiency, and deployment; and
+  \item An evidence-based research agenda that converts the identified gaps into actionable requirements for measured resource profiling, convergence analysis tied to the implemented model mismatch, explicit verification of contribution claims, end-to-end cost accounting, and validation on heterogeneous physical testbeds.
 \end{itemize}
 
 Section~\ref{sec:background} defines the concepts and positions the review against prior work. Section~\ref{sec:methods} describes the method. Section~\ref{sec:results} reports the results, Section~\ref{sec:discussion} discusses them, Section~\ref{sec:limitations} gives limitations, and Section~\ref{sec:conclusions} concludes. Figure~\ref{fig:paper-structure} summarizes this organization.
