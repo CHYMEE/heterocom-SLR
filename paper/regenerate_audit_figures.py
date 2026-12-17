@@ -3,6 +3,8 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 import numpy as np
+import fitz
+from PIL import Image, ImageDraw, ImageFont, ImageChops
 
 OUT = Path(__file__).parent / "figures"
 mpl.rcParams.update({
@@ -100,20 +102,63 @@ def figure5():
     plt.close(fig)
 
 
+def preserve_pdf_as_tight_png(source, destination, zoom=6):
+    """Preserve the original artwork exactly while embedding no PDF fonts."""
+    doc = fitz.open(OUT / source)
+    pix = doc[0].get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
+    im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+    bg = Image.new("RGB", im.size, "white")
+    bbox = ImageChops.difference(im, bg).getbbox()
+    if bbox:
+        pad = 18
+        bbox = (max(0,bbox[0]-pad), max(0,bbox[1]-pad),
+                min(im.width,bbox[2]+pad), min(im.height,bbox[3]+pad))
+        im = im.crop(bbox)
+    im.save(OUT / destination, optimize=True)
+
+
+def figure5_preserve_icons():
+    """Change only the reconciled numbers; retain every original PRISMA pictogram."""
+    im = Image.open(OUT / "Figure_5_PRISMA_Study_Selection_Corrected.png").convert("RGB")
+    d = ImageDraw.Draw(im)
+    serif_bold = "C:/Windows/Fonts/timesbd.ttf"
+    serif = "C:/Windows/Fonts/times.ttf"
+    fb = lambda n: ImageFont.truetype(serif_bold, n)
+    fr = lambda n: ImageFont.truetype(serif, n)
+
+    # Rewrite only the text area of the full-text-exclusion box, retaining its left icon.
+    exclusion_fill = (254, 238, 215)
+    d.rectangle((1040, 700, 1450, 820), fill=exclusion_fill)
+    lines=[("Full-text exclusions",fb(30)),("n = 31",fb(39)),("AD 22 · EV 7 · TS 1 · NP 1",fr(24))]
+    ys=[704,744,794]
+    for (txt,font),y in zip(lines,ys):
+        bb=d.textbbox((0,0),txt,font=font); d.text((1245-(bb[2]-bb[0])/2,y),txt,font=font,fill="#111827")
+
+    # Change only the old 291 count; preserve the original heading and pictograms.
+    for y in range(955, 1002):
+        d.line((485, y, 725, y), fill=im.getpixel((820, y)))
+    txt="n = 290"; font=fb(39); bb=d.textbbox((0,0),txt,font=font)
+    d.text((605-(bb[2]-bb[0])/2,955),txt,font=font,fill="#111827")
+    im.save(OUT / "Figure_5_PRISMA_Study_Selection_290_Preserved_Icons.png", optimize=True)
+
+
 def stacked_bar():
     labels=["A: Live-resource compression","B: Mismatch convergence","C: Contribution integrity","D: Verification cost","E: Physical multi-tier evaluation"]
     D=np.array([0,1,34,3,5]); P=np.array([1,57,12,79,46]); N=np.array([289,232,244,208,239])
     y=np.arange(5)
-    fig,ax=plt.subplots(figsize=(7.0,3.35))
-    ax.barh(y,D,color="#1b9e77",label="D")
-    ax.barh(y,P,left=D,color="#e6ab02",label="P")
-    ax.barh(y,N,left=D+P,color="#bdbdbd",label="N–NR")
+    fig,ax=plt.subplots(figsize=(7.0,3.7))
+    ax.barh(y,D/290*100,color="#234f6d",label="Demonstrated",edgecolor="#234f6d")
+    ax.barh(y,P/290*100,left=D/290*100,color="#efb84f",label="Partially demonstrated",edgecolor="#d5a23f")
+    ax.barh(y,N/290*100,left=(D+P)/290*100,color="#dce6ed",label="Not demonstrated/reported",edgecolor="#517491")
     for i in range(5):
         for val,left in [(D[i],0),(P[i],D[i]),(N[i],D[i]+P[i])]:
-            if val>=10: ax.text(left+val/2,i,str(val),ha="center",va="center",fontsize=8)
-        if D[i] and D[i]<10: ax.text(D[i]+1.5,i-0.27,f"D={D[i]}",fontsize=7,color="#075d45")
-    ax.set_yticks(y,labels); ax.invert_yaxis(); ax.set_xlim(0,290); ax.set_xlabel("Studies (n = 290)")
-    ax.legend(ncol=3,loc="lower center",bbox_to_anchor=(.5,1.0),frameon=False)
+            pct=val/290*100
+            if pct>=7: ax.text((left+val/2)/290*100,i,f"{val} ({pct:.1f}%)",ha="center",va="center",fontsize=7.5,weight='bold',color="#17354a")
+            elif val: ax.text((left+val/2)/290*100,i-.31,f"{val} ({pct:.1f}%)",ha='center',fontsize=7.0,weight='bold',color="#17354a")
+    ax.set_yticks(y,labels); ax.invert_yaxis(); ax.set_xlim(0,100); ax.set_xlabel("Share of included studies (n = 290)")
+    ax.set_xticks(np.arange(0,101,20),[f"{v}%" for v in range(0,101,20)])
+    ax.legend(ncol=3,loc="lower center",bbox_to_anchor=(.5,1.0),frameon=False,fontsize=8)
+    ax.grid(axis='x',alpha=.25); ax.set_axisbelow(True)
     ax.spines[['top','right']].set_visible(False)
     fig.savefig(OUT/"Figure_7_Capability_Coverage_290.pdf")
     plt.close(fig)
@@ -125,6 +170,28 @@ def years():
     ax.bar_label(bars,padding=2,fontsize=9); ax.set_ylabel("Included studies"); ax.set_ylim(0,122); ax.set_xticks(years)
     ax.spines[['top','right']].set_visible(False); ax.grid(axis='y',alpha=.2)
     fig.savefig(OUT/"Figure_11_Publication_Year_Distribution_290.pdf"); plt.close(fig)
+
+
+def years_preserve_pictograms():
+    years=[2022,2023,2024,2025,2026]; vals=[9,27,63,110,81]
+    colors=["#8cb6d0","#dca43c","#2d8c89","#294c6e","#6c8ba8"]
+    fig,ax=plt.subplots(figsize=(7.2,4.1)); ax.axis('equal'); ax.axis('off')
+    ax.pie(vals,colors=colors,startangle=105,counterclock=False,wedgeprops=dict(width=.34,edgecolor='white'))
+    ax.text(0,0,"n = 290",ha='center',va='center',fontsize=18,weight='bold')
+    labels=[(2022,9,"3.10%",(-1.65,.82),LIGHT),(2023,27,"9.31%",(.88,.88),ORANGE),
+            (2024,63,"21.72%",(.88,.35),GREEN),(2025,110,"37.93%",(.88,-.83),LIGHT),
+            (2026,81,"27.93%",(-1.65,-.52),"#edf1f4")]
+    for yr,v,pct,(x,y),fc in labels:
+        ax.add_patch(FancyBboxPatch((x,y),.78,.34,boxstyle='round,pad=.025,rounding_size=.05',fc=fc,ec='none'))
+        # Calendar pictogram retained for each year label.
+        ax.add_patch(plt.Rectangle((x+.045,y+.205),.09,.085,fc='white',ec=BLUE,lw=1))
+        ax.plot([x+.045,x+.135],[y+.265,y+.265],color=BLUE,lw=1)
+        ax.plot([x+.065,x+.065],[y+.29,y+.31],color=BLUE,lw=1.2)
+        ax.plot([x+.115,x+.115],[y+.29,y+.31],color=BLUE,lw=1.2)
+        ax.text(x+.17,y+.245,f"{yr}" + (" (partial)" if yr==2026 else ""),ha='left',va='center',weight='bold',fontsize=9)
+        ax.text(x+.17,y+.105,f"{v} studies ({pct})",ha='left',va='center',fontsize=7.6)
+    ax.set_xlim(-1.8,1.8); ax.set_ylim(-1.25,1.3)
+    fig.savefig(OUT/"Figure_11_Publication_Year_Distribution_290_Preserved_Icons.pdf"); plt.close(fig)
 
 
 def overlap():
@@ -217,5 +284,13 @@ def hardware_roles():
 
 
 if __name__ == "__main__":
-    figure4(); figure5(); stacked_bar(); years(); overlap()
-    paper_structure(); architecture(); verification_heatmap(); hardware_roles()
+    # Figure 4 is the only figure for which pictogram removal was requested.
+    figure4()
+    stacked_bar()
+    preserve_pdf_as_tight_png("Figure_1_Paper_Structure_Upgraded.pdf", "Figure_1_Paper_Structure_Preserved_Icons.png")
+    preserve_pdf_as_tight_png("Figure_3_Architecture_Upgraded.pdf", "Figure_3_Architecture_Preserved_Icons.png")
+    preserve_pdf_as_tight_png("Figure_9_Verification_Evidence_Heat_Map_Corrected.pdf", "Figure_9_Verification_Evidence_Preserved.png")
+    preserve_pdf_as_tight_png("Figure_10_Hardware_Tiers_and_Roles_Upgraded.pdf", "Figure_10_Hardware_Tiers_and_Roles_Preserved_Icons.png")
+    preserve_pdf_as_tight_png("Figure_12_Observed_Capability_Overlaps_Corrected.pdf", "Figure_12_Observed_Capability_Overlaps_Preserved.png")
+    figure5_preserve_icons()
+    years_preserve_pictograms()
