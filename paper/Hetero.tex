@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 52751)
-Total output lines: 3050
-
 \documentclass[journal]{IEEEtran}
 \IEEEoverridecommandlockouts
 \usepackage{cite}
@@ -786,7 +783,7 @@ Reconciliation identified 323 full-text entries. Two entries duplicated retained
   % \par\smallskip
   % \begin{minipage}{\textwidth}
     % \footnotesize
-    % \textit{Each row totals 291 studies. â€œAgreedâ€ indicates identical valid ratings from both reviewers. Disagreements and incomplete pairs are not assigned to Yes, Partial, or No.}
+    % \textit{Each row totals 291 studies. “Agreed” indicates identical valid ratings from both reviewers. Disagreements and incomplete pairs are not assigned to Yes, Partial, or No.}
   % \end{minipage}
 % \end{table*}
 
@@ -839,7 +836,7 @@ Reconciliation identified 323 full-text entries. Two entries duplicated retained
   % \end{minipage}
 % \end{table*}
 % 
-% \textit{Each row totals 291 studies. â€œAgreedâ€ indicates identical valid ratings from both reviewers. Disagreements and incomplete pairs are not assigned to Yes, Partial, or No.}
+% \textit{Each row totals 291 studies. “Agreed” indicates identical valid ratings from both reviewers. Disagreements and incomplete pairs are not assigned to Yes, Partial, or No.}
 
 Figure~\ref{fig:capability-coverage} reports the corrected capability distribution. Each row totals 290 studies and uses the D/P/N--NR vocabulary defined in Section~\ref{sec:extraction}.
 
@@ -1000,7 +997,160 @@ Table~\ref{tab:rq2-evidence-check} audits the five studies previously recorded a
 
 % end iffa's feedback
 
-\subsubsection*{3) R…2751 tokens truncated…  }
+\subsubsection*{3) RQ3: Contribution-Integrity Verification}
+
+% Thirty-nine studies were classified as Yes for contribution-metadata forgery, seven as Partial, and 245 as No (Table~\ref{tab:capability-assessments}). The positive classifications covered different verification targets and mechanisms. These distinctions remain relevant because verification of local execution, contribution information, and peer discovery claims does not necessarily establish protection against false compression ratio reporting. BFLP was classified as Yes \cite{330_li2026bflp}. The extraction records describe dual contribution proofs addressing data quality and training correctness. These proofs bind committed data, prescribed training, and submitted updates, making the validity of contribution claims part of the verification process. The recorded mechanism therefore extends beyond storing a hash of an uploaded model.
+% 
+% \textit{Trust-free Personalized Decentralized Learning} also received matching Yes ratings \cite{295_li2026trustfree}. Its threat model includes forged locality-sensitive hashing codes and impersonation. Commit-then-reveal procedures and logits-consistency checks are used to examine peer information. This verification target differs from BFLP’s training-correctness proofs: it concerns peer-discovery and similarity claims. Neither assessment should automatically be interpreted as evidence of protection against false compression-ratio reporting. The extraction records also contain cases where the boundary between authenticated metadata and verified execution remains disputed. Leash-FL combines signed training-effort metadata, update screening, authentication, and rollback mechanisms \cite{70_salim2025lightweight}. However, the recorded limitations distinguish these integrity mechanisms from evaluated client-execution or compression-metadata attestation. The positive classification should therefore not be presented as evidence that every form of contribution forgery was addressed.
+Thirty-four studies were classified as Demonstrated for contribution-integrity verification, 12 as Partially demonstrated, and 244 as Not demonstrated/reported. Figure~\ref{fig:verification_targets} summarizes the six distinct checking targets: identity, provenance, artifact integrity, execution correctness, contribution quality, and resource/effort claims. Targets are non-exclusive across the 39 candidate studies. The single resource/effort assignment is the truthfulness analysis in~\cite{267_wang2025blockchain}; it does not concern a declared compression configuration.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/Figure_8_Contribution_Integrity_Targets_Corrected.pdf}
+  \caption{Contribution-integrity targets in the 39 candidate studies. Targets are non-exclusive; counts are assignments, not numbers of Demonstrated studies.}
+  \label{fig:verification_targets}
+\end{figure}
+
+%iffa's feedback and~\ref{tab:rq3-yes-b}
+
+Table~\ref{tab:rq3-yes-a} lists the 39 reassessed candidates using the six targets defined in Section~\ref{sec:blockchain_verification}. Five were reclassified as Partially demonstrated: incentive-only checking with a simulated checker~\cite{34_he2023game}; majority-based auditing that does not establish claim truth~\cite{37_jin2023blockchain}; signed feedback that authenticates but does not verify its truth~\cite{51_veerapaneni2026trustless}; reputation and hashing supported only by relative comparison~\cite{96_ma2023torr}; and contribution scoring without a direct falsification test~\cite{246_zhao2024context}. The remaining 34 report a specified claim, rule, and formal or experimental evidence. The numerical truthfulness analysis in~\cite{267_wang2025blockchain} supplies quantitative evidence without a trained FL model; it is not counted as physical deployment evidence.
+% 
+% \begin{table*}[!t]
+% \caption{Studies rated Yes for contribution-metadata forgery (capability c) in the recorded assessments}
+% \label{tab:rq3-yes-a}
+% \centering
+% \renewcommand{\arraystretch}{0.9}
+% \footnotesize
+% \setlength{\tabcolsep}{3.2pt}
+% \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{\dimexpr\textwidth-2.3cm-4.0cm-4.9cm-6\tabcolsep\relax}@{}}
+% \toprule
+% \textbf{Study} & \textbf{Threat or claim checked} & \textbf{Verification mechanism} & \textbf{Reported evidence and scope} \\
+% \midrule
+% \cite{34_he2023game} &
+% False claims that committee members checked a model &
+% Smart-contract deposits, fines, and rewards for checking &
+% 96.50\% final MNIST model accuracy at 20\% attack probability. The model checker is simulated. \\
+% \addlinespace[2pt]
+% \cite{37_jin2023blockchain} &
+% Requester misreporting accuracy or loss &
+% Committed test data, deposits, and post-hoc audits &
+% Signature verification averaged 8.51~ms. Auditing relies on majority and non-collusion assumptions. \\
+% \addlinespace[2pt]
+% \cite{38_kalapaaking2022blockchain} &
+% Tampering with aggregation or its output &
+% Intel SGX executes FedAvg; remote attestation and hash consensus certify output &
+% VGG16 aggregation for 40 clients took 21.8~s with SGX versus 19.1~s without. Attestation covers the aggregator. \\
+% \addlinespace[2pt]
+% ~\cite{49_taherpour2026zk} &
+% Invalid or stale claims about local-model inference &
+% ZK proofs check private inference. Committed hashes flag stale or duplicate submissions. &
+% Per-proof CPU verification took 21--108~ms across four tested models. Proving cost varied by model. \\
+% \addlinespace[2pt]
+% ~\cite{51_veerapaneni2026trustless} &
+% False quality scores or reputation claims &
+% Signed clinician feedback, model hashes, and ledger records &
+% 95\% accuracy with 20\% malicious nodes in the reported simulation. The signature authenticates feedback. \\
+% \addlinespace[2pt]
+% \cite{63_deng2025privacy} &
+% Forged gradient computations or poisoned submissions &
+% Historical-gradient checks, smart contracts, and an SGX trusted-time proof &
+% About 97\% MNIST accuracy under tested poisoning conditions. The trusted-time proof supports the computation check. \\
+% \addlinespace[2pt]
+% \cite{67_usama2026blockchain} &
+% Forged identity proofs, spoofing, or replay &
+% ZK registration, public-key commitments, liveness nonces, and validator checks &
+% ZK verification averaged 142~ms (SD 5~ms). Verification covers identity and liveness. Krum addresses poisoning separately. \\
+% \addlinespace[2pt]
+% ~\cite{70_salim2025lightweight} &
+% Tampered effort records, impersonation, and free-riding &
+% ECC-signed metadata, update screening, and signed rollback checkpoints &
+% 1.9~ms per signature verification on Raspberry Pi 4, with 68 bytes of metadata per update. Client execution attestation was not evaluated. \\
+% \addlinespace[2pt]
+% \cite{84_kalapaaking2023blockchain} &
+% Tampered local training or forged execution evidence &
+% SGX remote-attestation quotes and Schnorr multisignatures &
+% Fashion-MNIST enclave training took 10.2--13.3~s versus 7.8--10.8~s in regular training. \\
+% \addlinespace[2pt]
+% \cite{88_zhu2023enhancing} &
+% Untrusted local training or model uploads &
+% SGX training and attestation, encrypted weights, and Fabric verification &
+% Reported TEE time increment of about 1.6--1.7~s in local training and aggregation tests. \\
+% \addlinespace[2pt]
+% ~\cite{91_commey2026pqs} &
+% Forged signatures or modified client updates &
+% ML-DSA-65 signatures, update hashes, and smart-contract checks &
+% About 1.72 million gas per client update in the three-client PQC configurations. The signature authenticates the update sender. \\
+% \addlinespace[2pt]
+% ~\cite{96_ma2023torr} &
+% Fabricated reliability scores and incorrect stored chunks &
+% Leader checks, median reliability scoring, and chunk hashes &
+% Up to 62\% lower system execution time than the compared blockchain FL system. \\
+% \addlinespace[2pt]
+% ~\cite{97_yang2023trustdfl} &
+% Forged local or global model results &
+% Groth16 proofs cover local training and aggregation &
+% Mean verification time of 0.17~s per local-training epoch. Verification is repeated over the relevant proofs. \\
+% \addlinespace[2pt]
+% ~\cite{98_bellachia2025verifbfl} &
+% False accuracy claims and falsified aggregation &
+% Recursive Nova proofs for local accuracy and FedAvg aggregation &
+% Mean verification took 0.642~s for accuracy and 0.536~s for aggregation. \\
+% \addlinespace[2pt]
+% ~\cite{100_he2023unite} &
+% Biased requester assessments or fabricated quality claims &
+% Pedersen commitments and ledger-backed audit and arbitration &
+% About 542~ms for commitment-based assessment in the reported scenario. \\
+% \addlinespace[2pt]
+% ~\cite{102_qiao2024lbfl} &
+% Clients submitting fake model accuracy &
+% Proxy evaluation, evaluator voting, and Proof-of-Contribution weighting &
+% Evaluation latency 69.2\% lower than VBFL. Tests cover malicious noise, reversed votes, and refusal to recover. \\
+% \addlinespace[2pt]
+% ~\cite{105_xiao2024prsefl} &
+% Pseudonym theft, identity forgery, and invalid updates &
+% Signatures and accumulators authenticate users; ZK proofs check masked-update norms &
+% Registration, revocation, and aggregation were benchmarked. Stage-two cost grows with update size. \\
+% \addlinespace[2pt]
+% ~\cite{106_wang2025hierarchical} &
+% Fake transactions and malicious alteration of model parameters &
+% Reputation-based verification and accuracy-aware blockchain consensus &
+% Simulated MNIST accuracy 90.73\% with HBDFL-ADTM. The checks concern transactions and models. \\
+% \addlinespace[2pt]
+% ~\cite{121_xu2023zkfl} &
+% Aggregator omits, replaces, or inserts client updates &
+% Commitments and ZK proofs bind the aggregate to client updates &
+% 20,000 gas to store the 256-bit aggregate hash on Ethereum. This is the hash-storage cost. \\
+% \addlinespace[2pt]
+% ~\cite{185_zhang2025pro} &
+% Poisoned or noncompliant client updates &
+% Reputation-based sampling and Groth16 proofs for selected clients &
+% 2.14~s average round latency versus 12.01~s for zk-BcFed in the reported comparison. \\
+% \bottomrule
+% \end{tabular}
+% \end{table*}
+
+%new table 
+
+
+% Legacy 39-row draft table disabled; it is not part of the reconciled evidence or supplement.
+\iffalse
+% ---------- Table VIII: first part ----------
+\begin{table}[!t]
+  \caption{Contribution-integrity claims, mechanisms,
+  reported evidence, and limitations}
+  \label{tab:rq3-yes-a-archived}
+  \centering
+  \footnotesize
+  \renewcommand{\arraystretch}{1.12}
+  \setlength{\tabcolsep}{2pt}
+
+  \begin{tabularx}{\columnwidth}{
+    @{}>{\raggedright\arraybackslash}p{0.10\columnwidth}
+    >{\raggedright\arraybackslash}p{0.10\columnwidth}
+    >{\raggedright\arraybackslash}p{0.21\columnwidth}
+    >{\raggedright\arraybackslash}X
+    >{\centering\arraybackslash}p{0.09\columnwidth}@{}
+  }
     \toprule
     \textbf{Ref} &
     \textbf{Claim} &
@@ -1714,7 +1864,7 @@ Three studies were classified as Demonstrated for operation-specific verificatio
   % \end{tabularx}
   % \begin{minipage}{\textwidth}
     % \footnotesize
-    % \textit{Measurements are from the dedicated metric fields in the extraction workbook. VerifBFLâ€™s reviewer notes summarize verification as below 0.6 s, which conflicts with the 0.642 s accuracy-proof value in the latency field.}
+    % \textit{Measurements are from the dedicated metric fields in the extraction workbook. VerifBFL’s reviewer notes summarize verification as below 0.6 s, which conflicts with the 0.642 s accuracy-proof value in the latency field.}
   % \end{minipage}
 % \end{table*}
 
@@ -2509,7 +2659,7 @@ Fig.~\ref{fig:publication_year_distribution} presents the publication-year distr
   % \end{tabular}
 % \end{table}
 % 
-% These figures describe the selected studies within the reviewâ€™s search and eligibility boundaries. They are not annual publication totals for the broader field. Country-level distributions are not reported because the available extraction fields do not contain verified study-country information.
+% These figures describe the selected studies within the review’s search and eligibility boundaries. They are not annual publication totals for the broader field. Country-level distributions are not reported because the available extraction fields do not contain verified study-country information.
 
 \subsection{Agreement on capability coding}
 
