@@ -213,9 +213,12 @@ Table~\ref{tab:related_reviews} summarizes representative reviews by publication
 to the present study. Years indicate publication years, not search periods.}
 \label{tab:related_reviews}
 \small
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{p{0.20\textwidth} p{0.06\textwidth}
-                p{0.20\textwidth} p{0.43\textwidth}}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.055\textwidth}
+                >{\centering\arraybackslash}p{0.055\textwidth}
+                >{\raggedright\arraybackslash}p{0.25\textwidth}
+                >{\raggedright\arraybackslash}X@{}}
 \hline
 \textbf{Ref} & \textbf{Year} &
 \textbf{Setting and technologies} & \textbf{Principal emphasis} \\
@@ -224,73 +227,63 @@ to the present study. Years indicate publication years, not search periods.}
 ~\cite{hosseinzadeh2022iot}
 & 2022
 & FL in IoT
-& Systematic review of FL-based IoT research; establishes the broader
-application context. \\
+& FL applications and research directions in IoT. \\
 
 ~\cite{ferreira2023resource}
 & 2023
 & Resource optimization in FL--IoT
-& Resource-related challenges and optimization approaches for
-federated learning in IoT settings. \\
+& Resource challenges and optimization in FL--IoT. \\
 
 ~\cite{42r_issa2023blockchain}
 & 2023
 & Blockchain, FL, and IoT
-& Security and privacy challenges associated with integrating
-blockchain and FL for IoT applications. \\
+& Security and privacy in blockchain-enabled FL--IoT. \\
 
 ~\cite{solis2024synergy}
 & 2024
 & Fog computing, blockchain, and FL
-& Architectural and technical characteristics of integration
-across the three technologies. \\
+& Integration of fog computing, blockchain, and FL. \\
 
 ~\cite{24r_pei2024review}
 & 2024
 & Heterogeneous FL
-& Device, data, and model heterogeneity and their effects on
-federated learning. \\
+& Device, data, and model heterogeneity in FL. \\
 
 ~\cite{25r_fan2024survey}
 & 2024
 & Model-heterogeneous FL
-& Problems and methods associated with collaborative learning
-across models of different complexity. \\
+& Collaboration across models of different complexity. \\
 
 ~\cite{38r_fragkou2024joint}
 & 2024
 & Decentralized FL and TinyML
-& Resource-constrained collaborative learning and its relationship
-with swarm learning. \\
+& Resource-constrained decentralized and swarm learning. \\
 
 ~\cite{45r_da2025tiny}
 & 2025
 & TinyFL and constrained sensors
-& Local training, lightweight learning approaches, software
-frameworks, and device implementations. \\
+& TinyFL training, frameworks, and device implementations. \\
 
 ~\cite{37r_10856890}
 & 2025
 & FL in mobile-edge environments
-& Communication complexity, resource scheduling, and
-over-the-air computation. \\
+& Communication, scheduling, and over-the-air computation. \\
 
 ~\cite{11r_dib2026blockchain}
 & 2026
 & Blockchain-enabled FL defenses
-& Defense mechanisms including verification, auditing, reputation,
-privacy preservation, and secure aggregation. \\
+& Verification, auditing, reputation, privacy, and aggregation defenses. \\
 
 \textbf{This work}
 & ---
 & \textbf{Heterogeneous-compression FL and blockchain verification
 for constrained IIoT}
-& \textbf{Joint assessment of live-resource compression, convergence
- guarantees under model mismatch, contribution-integrity claims,
-verification complexity and overhead, and physical hardware tiers}. \\
+& \textbf{Five-capability assessment: live-resource compression,
+mismatch-aware convergence, contribution integrity, verification cost,
+and physical hardware evaluation}. \\
 
 \hline
-\end{tabular}
+\end{tabularx}
 \end{table*}
 
 \section{Systematic Literature Review Method}
