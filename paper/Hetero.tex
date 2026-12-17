@@ -42,15 +42,11 @@ Federated learning, industrial Internet of Things, model compression, heterogene
 \section{Introduction}
 \label{sec:introduction}
 
-\subsection{Context and terminology}
-
 Industrial Internet of Things (IIoT) systems connect sensors, controllers, and edge devices in industrial environments such as manufacturing and process monitoring, where they generate data and perform computation. These devices are not uniform in their hardware. Device-resource heterogeneity means that participants differ in processing capability, memory, energy supply, and network connectivity, and it is the heterogeneity on which this review focuses. It matters for collaborative learning because computation determines how long a device needs to train~\cite{54_xiao2025db}, memory limits the model it can hold~\cite{26_soufiane2025fl}, energy budgets limit sustained participation~\cite{103_rahmati2025energy}, and communication capacity determines how quickly its update reaches the server~\cite{323_cui2022fast}. Two other kinds of heterogeneity are distinguished from it. Statistical heterogeneity means that participants hold data with different distributions, quantities, or features. It affects convergence even on identical hardware, so it is not evidence of device-resource diversity~\cite{31r_mengistu2024survey}. Model heterogeneity means that participants use models of different sizes or architectures, so their updates share no common representation for direct averaging. It often arises as a response to device-resource differences, but it is a property of the models and not of the devices.
 
 Federated learning (FL)~\cite{mcmahan2017communication} provides a way for participants to train models locally and share updates without pooling their raw data. However, local training alone does not resolve the differences among devices in computation, memory, energy, and communication capacity. Reviews of FL in IoT and its resource-optimization challenges establish this as an active area of study~\cite{hosseinzadeh2022iot,ferreira2023resource}. The question addressed here is how the relevant system capabilities are combined and evaluated for resource-constrained IIoT. The application domain alone neither qualified nor excluded a study. An adjacent-domain study was eligible only when it (i) combined FL with blockchain-based verification, (ii) presented a clear compression or verification contribution, and (iii) either addressed a named industrial or critical-infrastructure use case or evaluated a reported device-level resource limit on named constrained hardware. This rule was applied to finance, healthcare, smart-grid, UAV, vehicular, metaverse, and general-IoT studies: papers were retained when all three conditions were confirmed and excluded when the domain label was the only connection to the review scope. Accordingly, Table~\ref{tab:full_text_exclusions} records failure of the operational rule rather than blanket exclusion of an adjacent domain.
 
-\subsection{Technical problem}
-
-The review focuses on five related technical concerns in blockchain-enabled federated learning (BFL), which correspond to its five capabilities.
+Against this context, the review focuses on five related technical concerns in blockchain-enabled federated learning (BFL), which correspond to its five capabilities.
 
 \textbf{Resource adaptation}. Model compression, such as pruning, quantization or submodel selection, reduces local training cost, whereas update compression reduces communication~\cite{323_cui2022fast,325_cui2020creat,71_ma2026dynamic}. Both differ from communication scheduling~\cite{37r_10856890}, client selection~\cite{35r_computers15030155} and resource allocation~\cite{ferreira2023resource}, and each can use a common setting, a predefined device-tier setting or one selected from current device resources~\cite{71_ma2026dynamic}.
 
@@ -62,20 +58,20 @@ The review focuses on five related technical concerns in blockchain-enabled fede
 
 \textbf{Hardware evaluation}. Figure~\ref{fig:Architecture} shows how these concerns chain within one training round. Establishing this chain requires testing across at least two physical hardware tiers, such as microcontrollers, Raspberry Pi, and Jetson devices.
 
-\begin{center}
+Together, these concepts define the thematic scope of the review, visually summarized in Fig.~\ref{fig:keyword-landscape}. The relative prominence of terms in the figure provides an orientation to the review vocabulary rather than a quantitative frequency analysis.
+
+\begin{figure}[!t]
   \centering
   \includegraphics[width=\columnwidth]{figures/Figure_Keyword_Cloud_Review_Scope.png}
-  \par\vspace{1pt}{\footnotesize\itshape Thematic keyword landscape spanning federated learning, blockchain verification, model compression, contribution integrity, resource heterogeneity, and physical evaluation.}
-\end{center}
+  \caption{Thematic keyword landscape spanning federated learning, blockchain verification, model compression, contribution integrity, resource heterogeneity, and physical evaluation.}
+  \label{fig:keyword-landscape}
+\end{figure}
 
-\subsection{Previous reviews}
+Previous reviews provide the context for this scope. Table~\ref{tab:related_reviews} positions ten representative reviews by publication year, setting, and principal emphasis. They cover FL in IoT and its resource optimization~\cite{hosseinzadeh2022iot,ferreira2023resource}, blockchain-based FL for IoT security~\cite{42r_issa2023blockchain}, fog--blockchain--FL integration~\cite{solis2024synergy}, blockchain-enabled FL defenses~\cite{11r_dib2026blockchain}, device, data, and model heterogeneity~\cite{24r_pei2024review,25r_fan2024survey}, and communication efficiency, decentralized FL with TinyML, and TinyFL~\cite{37r_10856890,38r_fragkou2024joint,45r_da2025tiny}. The present SLR uses a capability-specific evidence framework to identify, evaluate, and synthesize primary-study evidence~\cite{kitchenham2007guidelines}; Table~\ref{tab:related_reviews} is descriptive and is not used to claim exhaustive novelty.
 
-Table~\ref{tab:related_reviews} positions ten representative reviews by publication year, setting, and principal emphasis. They cover FL in IoT and its resource optimization~\cite{hosseinzadeh2022iot,ferreira2023resource}, blockchain-based FL for IoT security~\cite{42r_issa2023blockchain}, fog--blockchain--FL integration~\cite{solis2024synergy}, blockchain-enabled FL defenses~\cite{11r_dib2026blockchain}, device, data, and model heterogeneity~\cite{24r_pei2024review,25r_fan2024survey}, and communication efficiency, decentralized FL with TinyML, and TinyFL~\cite{37r_10856890,38r_fragkou2024joint,45r_da2025tiny}. The present SLR uses a capability-specific evidence framework to identify, evaluate, and synthesize primary-study evidence~\cite{kitchenham2007guidelines}; Table~\ref{tab:related_reviews} is descriptive and is not used to claim exhaustive novelty.
-
-\subsection{Review objective and questions}
 \label{sec:rqs}
 
-This review examines how the included primary studies address five capabilities: (a) live-resource-driven compression, (b) convergence-guaranteed aggregation across model mismatch, (c) contribution-integrity verification, (d) operation-specific verification-cost evidence, and (e) evaluation across heterogeneous hardware tiers. Its purpose is to determine how completely included studies address these capabilities and which combinations appear in the reviewed evidence. It asks:
+On this basis, the review examines how the included primary studies address five capabilities: (a) live-resource-driven compression, (b) convergence-guaranteed aggregation across model mismatch, (c) contribution-integrity verification, (d) operation-specific verification-cost evidence, and (e) evaluation across heterogeneous hardware tiers. Its purpose is to determine how completely included studies address these capabilities and which combinations appear in the reviewed evidence. It asks:
 \begin{enumerate}
   \item How are compression settings selected for clients with different or changing resource profiles?
   \item How are differently sized or represented client updates aggregated, and what convergence analysis is provided?
@@ -86,9 +82,7 @@ This review examines how the included primary studies address five capabilities:
 \end{enumerate}
 Each capability is rated independently for each study, so RQ1 to RQ5 address one capability each and RQ6 addresses their joint occurrence. Conclusions are restricted to the search, the eligibility criteria, and the included studies, and a capability not demonstrated in these studies is not claimed to be absent from all research.
 
-\subsection{Contributions and paper organization}
-
-The contributions of this review are:
+Accordingly, the contributions of this review are:
 \begin{itemize}
   \item An operationalized five-capability framework with an explicit rating scale (Demonstrated, Partially demonstrated, and Not demonstrated/reported) for each included study;
   \item An evidence synthesis covering 290 included studies, with capability ratings, reported metrics, hardware/testbed details, and study-level evidence boundaries;
