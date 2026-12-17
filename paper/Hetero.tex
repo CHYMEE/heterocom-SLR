@@ -431,12 +431,12 @@ Each capability column (A)--(E), answering RQ1--RQ5, is organized into sub-crite
 \begin{figure}[!t]
   \centering
 \includegraphics[width=\columnwidth]{figures/Figure_5_Five_Capability_Assessment_Framework.png}
-\caption{Five-capability assessment framework and rating scheme for RQ1--RQ6.}
+\caption{Five-capability assessment framework.}
   \label{fig:extraction-framework}
 \end{figure}
 Reporting characteristics were extracted through the threat-model, experimental-design, baseline, reproducibility, hardware-role, theorem-alignment, and blockchain-cost fields. The corresponding evidence is reported under RQ2--RQ5 and in Tables~\ref{tab:rq2-evidence-check}, \ref{tab:rq4-yes}, and \ref{tab:rq5-yes}.
 
-\textbf{Adaptive live-resource compression (Column (A), RQ1).} This criterion records how a study reduces training or communication cost and what sets the reduction level.
+\textbf{A) Adaptive live-resource compression (Column (A), RQ1)} This criterion records how a study reduces training or communication cost and what sets the reduction level.
 
 \textit{1. Compression technique.} The operation applied to the model or its updates.
 \par\noindent (a)~\textit{Quantization:} lowers the precision of weights or updates, such as 8-bit, 4-bit, or sign-based gradients \cite{327_jang2025quantized,112_wang2023blockchain,1_sakraoui2024fbmp}.
@@ -464,7 +464,7 @@ Reporting characteristics were extracted through the threat-model, experimental-
 \par\noindent (b)~\textit{Partially demonstrated:} the ratio is drawn from fine-grained but fixed tiers, or adapts at runtime to update or link conditions rather than to the device's measured resources.
 \par\noindent (c)~\textit{Not demonstrated/reported:} the ratio is fixed, or coarse tiers are assigned in advance.
 
-\textbf{Convergence-guaranteed aggregation (Column (B), RQ2).} This criterion records how client contributions are combined, where and when the combination takes place, and what convergence evidence supports it.
+\textbf{B) Convergence-guaranteed aggregation (Column (B), RQ2)} This criterion records how client contributions are combined, where and when the combination takes place, and what convergence evidence supports it.
 
 \textit{1. Aggregation rule.} The procedure that turns client contributions into a global model.
 \par\noindent (a)~\textit{Averaging-based:} FedAvg and its weighted or proximal variants applied to parameters of identical shape \cite{156_tian2023dfl,4_alshareet2025novel,24_zouaghia2026finsecure}.
@@ -491,7 +491,7 @@ Reporting characteristics were extracted through the threat-model, experimental-
 \par\noindent (b)~\textit{Partially demonstrated:} the size mismatch is handled in the aggregation, but convergence is supported only empirically.
 \par\noindent (c)~\textit{Not demonstrated/reported:} empirical results cover only equal-sized models, or all clients share one model size.
 
-\textbf{Contribution-integrity verification (Column (C), RQ3).} This criterion records which contribution property a study checks, the adversarial behavior or false claim addressed, the verification mechanism, and the reported evidence.
+\textbf{C) Contribution-integrity verification (Column (C), RQ3)} This criterion records which contribution property a study checks, the adversarial behavior or false claim addressed, the verification mechanism, and the reported evidence.
 
 \textit{1. Threat type.} The adversarial behavior in the threat model.
 \par\noindent (a)~\textit{Poisoning:} manipulated data or model updates, including label flipping, backdoors, and weight poisoning \cite{148_dong2024defending}.
@@ -521,7 +521,7 @@ Reporting characteristics were extracted through the threat-model, experimental-
 \par\noindent (c)~\textit{Not demonstrated/reported:} the study provides only generic Byzantine or poisoning defenses, passive logging, or no check of a specified contribution property.
 This broadened construct is not reported as a count of metadata-forgery defenses. Identity authentication or artifact binding alone remains Partially demonstrated unless the study also specifies the accepted property, the decision rule, and evidence that the rule performs the stated check.
 
-\textbf{Operation-specific verification cost (Column (D), RQ4).} This criterion records the role the blockchain plays, the ledger and consensus used, the exact verification operation, its scaling variable, and how per-operation and total-workflow costs are reported.
+\textbf{D) Operation-specific verification cost (Column (D), RQ4)} This criterion records the role the blockchain plays, the ledger and consensus used, the exact verification operation, its scaling variable, and how per-operation and total-workflow costs are reported.
 
 \textit{1. Blockchain role.} The ledger's function, following the distinction in Section~\ref{sec:blockchain_verification}. A study may combine several roles.
 \par\noindent (a)~\textit{Coordination:} the ledger or its smart contracts manage participation, submission, acceptance, or aggregation \cite{55_yang2024blockchain,5_saidi2025privacy,297_yin2026ebfl}. Coordination covers organizing participation, as in consortium grouping and collaborative FL architectures, and distributing work, as in sharding designs that divide ledger responsibilities and may add layered incentives and knowledge distillation~\cite{79_yin2024trusted,92_putra2024purefed,170_madill2022scalesfl,252_ma2026fedshard}. A platform for asynchronous training and inference of large models is a further architectural comparison~\cite{263_park2024brain}. These roles are recorded separately from numerical aggregation and verification.
@@ -558,7 +558,7 @@ This broadened construct is not reported as a count of metadata-forgery defenses
 \par\noindent (b)~\textit{Partially demonstrated:} verification overhead is reported or described as lightweight, but the scaling variable or full-workflow boundary is incomplete.
 \par\noindent (c)~\textit{Not demonstrated/reported:} the ledger only records transactions, or the study reports no operation-specific verification-cost evidence.
 
-\textbf{Heterogeneous multi-tier evaluation (Column (E), RQ5).} This criterion records the evaluation testbed, device roles, application data, and heterogeneity dimensions actually varied.
+\textbf{E) Heterogeneous multi-tier evaluation (Column (E), RQ5)} This criterion records the evaluation testbed, device roles, application data, and heterogeneity dimensions actually varied.
 
 \textit{1. Evaluation setting.} Degree of device heterogeneity.
 \par\noindent (a)~\textit{Single-host simulation:} all clients and ledger nodes run as processes on one machine \cite{64_feng2025sepp}.
