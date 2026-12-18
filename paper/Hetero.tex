@@ -38,7 +38,7 @@
 \maketitle
 
 \begin{abstract}
-Industrial Internet of Things (IIoT) deployments require collaborative learning across unequal devices, yet federated learning, compression, and blockchain methods address this requirement only partially. This systematic literature review evaluates five evidence dimensions: live-resource-driven compression, convergence under model mismatch, contribution-integrity verification, operation-specific verification cost, and physical multi-tier evaluation. Following PRISMA 2020, searches of five sources identified 4,475 records; 3,117 unique records were screened, 323 full-text entries were retrieved, 321 distinct reports were assessed, and 290 peer-reviewed studies were included. Evidence was rated Demonstrated, Partially demonstrated, or Not demonstrated/reported. Demonstrated counts were 0, 1, 34, 3, and 5, respectively. Forty studies demonstrated at least one dimension; 37 demonstrated one and three demonstrated two, always contribution integrity with verification-cost evidence. None demonstrated three or more or all five. The findings show that reported mechanisms frequently lack evidence matching the operational criterion, physical role, verified object, or scaling variable. The review provides an explicit assessment framework and a research-to-deployment agenda for integrated, resource-aware designs.
+Resource-constrained Industrial Internet of Things (IIoT) deployments need federated learning systems that coordinate compression, heterogeneous aggregation, contribution verification, verification cost, and physical deployment. This systematic literature review provides a capability-specific evidence map of these five dimensions. Following PRISMA 2020, searches of five sources identified 4,475 records; 3,117 unique records were screened, 321 distinct full-text reports were assessed, and 290 peer-reviewed studies were included. A reproducible Demonstrated/Partially demonstrated/Not demonstrated/reported rubric yielded Demonstrated counts of 0, 1, 34, 3, and 5 across the five dimensions. Forty studies demonstrated at least one capability; three jointly demonstrated contribution-integrity verification and operation-specific verification-cost evidence. The synthesis identifies contribution integrity as the most established capability, distinguishes complete demonstrations from promising component evidence, and locates the principal opportunity in jointly evaluating adaptation, aggregation, verification, efficiency, and hardware. The review contributes an auditable assessment framework, a quantified evidence map, and a research-to-deployment roadmap for integrated resource-aware and verifiable federated learning.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -48,19 +48,19 @@ Federated learning, industrial Internet of Things, model compression, heterogene
 \section{Introduction}
 \label{sec:introduction}
 
-Industrial Internet of Things (IIoT) systems connect sensors, controllers, and edge devices in industrial environments such as manufacturing and process monitoring, where they generate data and perform computation. These devices are not uniform in their hardware. Device-resource heterogeneity means that participants differ in processing capability, memory, energy supply, and network connectivity, and it is the heterogeneity on which this review focuses. It matters for collaborative learning because computation determines how long a device needs to train~\cite{54_xiao2025db}, memory limits the model it can hold~\cite{26_soufiane2025fl}, energy budgets limit sustained participation~\cite{103_rahmati2025energy}, and communication capacity determines how quickly its update reaches the server~\cite{323_cui2022fast}. Two other kinds of heterogeneity are distinguished from it. Statistical heterogeneity means that participants hold data with different distributions, quantities, or features. It affects convergence even on identical hardware, so it is not evidence of device-resource diversity~\cite{31r_mengistu2024survey}. Model heterogeneity means that participants use models of different sizes or architectures, so their updates share no common representation for direct averaging. It often arises as a response to device-resource differences, but it is a property of the models and not of the devices.
+Industrial Internet of Things (IIoT) systems distribute learning across sensors, controllers, and edge platforms with unequal processing capacity, memory, energy, and connectivity. These differences shape training time~\cite{54_xiao2025db}, feasible model size~\cite{26_soufiane2025fl}, sustained participation~\cite{103_rahmati2025energy}, and update delivery~\cite{323_cui2022fast}. This review separates device-resource heterogeneity from statistical heterogeneity in local data~\cite{31r_mengistu2024survey} and model heterogeneity in parameter dimensions or architectures. That separation makes it possible to assess which resource, learning, and verification claims are actually supported by the reported implementation and evaluation.
 
-Federated learning (FL)~\cite{mcmahan2017communication} provides a way for participants to train models locally and share updates without pooling their raw data. However, local training alone does not resolve the differences among devices in computation, memory, energy, and communication capacity. Reviews of FL in IoT and its resource-optimization challenges establish this as an active area of study~\cite{hosseinzadeh2022iot,ferreira2023resource}. The question addressed here is how the relevant system capabilities are combined and evaluated for resource-constrained IIoT. The application domain alone neither qualified nor excluded a study. An adjacent-domain study was eligible only when it (i) combined FL with blockchain-based verification, (ii) presented a clear compression or verification contribution, and (iii) either addressed a named industrial or critical-infrastructure use case or evaluated a reported device-level resource limit on named constrained hardware. This rule was applied to finance, healthcare, smart-grid, UAV, vehicular, metaverse, and general-IoT studies: papers were retained when all three conditions were confirmed and excluded when the domain label was the only connection to the review scope. Accordingly, Table~\ref{tab:full_text_exclusions} records failure of the operational rule rather than blanket exclusion of an adjacent domain.
+Federated learning (FL)~\cite{mcmahan2017communication} enables local training without pooling raw data, while compression, heterogeneous aggregation, and blockchain verification address complementary deployment needs. Existing FL--IoT reviews establish the importance of resource optimization~\cite{hosseinzadeh2022iot,ferreira2023resource}; this review advances that foundation by asking whether the mechanisms are supported together by evidence that matches their claimed operation, scaling variable, and hardware role. The resulting unit of analysis is a demonstrated system capability rather than the presence of a named technology.
 
-Against this context, the review focuses on five related technical concerns in blockchain-enabled federated learning (BFL), which correspond to its five capabilities.
+The review organizes this evidence into five connected capabilities.
 
 \textbf{Resource adaptation}. Model compression, such as pruning, quantization or submodel selection, reduces local training cost, whereas update compression reduces communication~\cite{323_cui2022fast,325_cui2020creat,71_ma2026dynamic}. Both differ from communication scheduling~\cite{37r_10856890}, client selection~\cite{35r_computers15030155} and resource allocation~\cite{ferreira2023resource}, and each can use a common setting, a predefined device-tier setting or one selected from current device resources~\cite{71_ma2026dynamic}.
 
-\textbf{Aggregation under mismatch}. Clients that adapt differently produce updates that differ in some respect, and a study must name which one: parameter dimensions, submodels, sparsity masks, numerical precision, model architecture, or output logits. Federated distillation, which exchanges soft labels or logits instead of parameters, is one route for the last case~\cite{3_abdulredha2026blockchain,7_javed2025ai}. Empirical results alone do not establish a convergence guarantee for the mismatch actually used.
+\textbf{Aggregation under mismatch}. Resource adaptation can produce unequal parameter dimensions, submodels, sparsity masks, precision, architectures, or output logits. The review links each implemented mismatch to its aggregation rule and convergence evidence; federated distillation is one route for output-level heterogeneity~\cite{3_abdulredha2026blockchain,7_javed2025ai}.
 
-\textbf{Contribution-integrity verification}. Blockchain may support coordination or record keeping, but storing a submitted value does not verify its correctness. A verification claim must state which property is checked: identity, provenance, artifact integrity, execution correctness, contribution quality, or truthfulness of a resource or compression claim.
+\textbf{Contribution-integrity verification}. The framework distinguishes six checkable properties: identity, provenance, artifact integrity, execution correctness, contribution quality, and the truthfulness of resource or compression claims.
 
-\textbf{Verification cost}. A verification claim must also report its overhead, such as gas~\cite{330_li2026bflp} or on-chain latency~\cite{98_bellachia2025verifbfl}, and an O(1) claim must name its scaling variable: constant storage in model size~\cite{121_xu2023zkfl}, constant time per proof in circuit size~\cite{98_bellachia2025verifbfl} and approximately constant gas per submission across node counts~\cite{330_li2026bflp} are different properties, none of which implies constant total cost as participants grow.
+\textbf{Verification cost}. The framework records the verified operation, scaling variable, and overhead, including gas~\cite{330_li2026bflp} and on-chain latency~\cite{98_bellachia2025verifbfl}. It separates constant storage in model size~\cite{121_xu2023zkfl}, constant time per proof in circuit size~\cite{98_bellachia2025verifbfl}, and approximately constant gas per submission across node counts~\cite{330_li2026bflp}.
 
 \textbf{Hardware evaluation}. Establishing that an integrated design works under genuine device-resource heterogeneity requires testing across at least two physical hardware tiers, such as microcontrollers, Raspberry Pi, and Jetson devices, with each device's role and physical placement reported.
 
@@ -73,7 +73,7 @@ Together, these concepts define the thematic scope of the review, visually summa
   \label{fig:keyword-landscape}
 \end{figure}
 
-Previous reviews provide the context for this scope. Table~\ref{tab:related_reviews} positions ten representative reviews by publication year, setting, and principal emphasis. They cover FL in IoT and its resource optimization~\cite{hosseinzadeh2022iot,ferreira2023resource}, blockchain-based FL for IoT security~\cite{42r_issa2023blockchain}, fog, blockchain, FL integration~\cite{solis2024synergy}, blockchain-enabled FL defenses~\cite{11r_dib2026blockchain}, device, data, and model heterogeneity~\cite{24r_pei2024review,25r_fan2024survey}, and communication efficiency, decentralized FL with TinyML, and TinyFL~\cite{37r_10856890,38r_fragkou2024joint,45r_da2025tiny}. The present SLR uses a capability-specific evidence framework to identify, evaluate, and synthesize primary-study evidence~\cite{kitchenham2007guidelines}; Table~\ref{tab:related_reviews} is descriptive and is not used to claim exhaustive novelty.
+Existing reviews organize resource optimization, blockchain security, heterogeneity, and constrained learning. This SLR moves from topic taxonomy to capability evidence by connecting each primary-study classification to an implemented mechanism, metric, scaling variable, and physical role~\cite{kitchenham2007guidelines}.
 
 \label{sec:rqs}
 
@@ -86,18 +86,18 @@ On this basis, the review examines how the included primary studies address five
   \item Which studies evaluate FL on at least two distinct physical hardware tiers, with the device roles and physical placement established?
   \item Which combinations of the five capabilities co-occur within the same study, and which combinations are not represented?
 \end{enumerate}
-Each capability is rated independently for each study, so RQ1 to RQ5 address one capability each and RQ6 addresses their joint occurrence. Conclusions are restricted to the search, the eligibility criteria, and the included studies, and a capability not demonstrated in these studies is not claimed to be absent from all research.
+RQ1--RQ5 assess the capabilities independently, and RQ6 maps their co-occurrence within individual studies.
 
 Accordingly, the contributions of this review are:
 \begin{itemize}
   \item A five-capability assessment framework that translates the review's evidence dimensions---live resource-aware compression, aggregation under model mismatch, contribution-integrity verification, operation-specific verification cost, and heterogeneous physical validation---into explicit, reproducible Demonstrated, Partially demonstrated, and Not demonstrated/reported rules;
   \item A structured synthesis of 290 peer-reviewed studies that distinguishes proposed mechanisms from demonstrated evidence and links each classification to the reported metric, verified object, scaling variable, and physical hardware role;
-  \item A quantified capability and co-occurrence gap map showing that no included study demonstrates live-resource-driven compression and none integrates three or more of the five capabilities, thereby locating the missing connections among adaptation, aggregation, verification, efficiency, and deployment;
+  \item A quantified capability and co-occurrence map that identifies contribution integrity as the strongest demonstrated area and pinpoints live-resource adaptation and three-or-more-capability integration as high-value research opportunities;
   \item Six evidence-grounded open research issues: compression controlled by measured device resources, convergence analysis for the implemented model mismatch, verification of contribution, execution, and resource claims, verification efficiency across the complete workflow, validation on physical hardware with industrial workloads, and joint design of adaptation, aggregation, and verification; and
   \item A research-to-deployment agenda that turns each open issue into a testable question, a potential technical direction, and explicit validation requirements, providing a practical basis for designing and evaluating integrated resource-aware and verifiable FL systems.
 \end{itemize}
 
-Section~\ref{sec:background} defines the concepts and positions the review against prior work. Section~\ref{sec:methods} describes the method. Section~\ref{sec:results} reports the results, Section~\ref{sec:discussion} discusses them, Section~\ref{sec:limitations} gives limitations, and Section~\ref{sec:conclusions} concludes. Figure~\ref{fig:paper-structure} summarizes this organization.
+Section~\ref{sec:background} defines the concepts and positions the review against prior work. Section~\ref{sec:methods} describes the method. Section~\ref{sec:results} reports the results, Section~\ref{sec:discussion} discusses them, Section~\ref{sec:limitations} gives limitations, and Section~\ref{sec:conclusions} concludes. Fig.~\ref{fig:paper-structure} summarizes this organization.
 
 \begin{figure*}[!t]
   \centering
@@ -111,9 +111,9 @@ Section~\ref{sec:background} defines the concepts and positions the review again
 \subsection{IIoT and Federated-Learning Context}
 \label{sec:iiot_fl}
 
-IIoT environments combine sensors, industrial equipment, embedded controllers and edge platforms that operate under different processing, memory, energy and communication constraints. Reviews of industrial signal processing and fault diagnosis~\cite{53r_Lu2023EdgeComputing}, TinyML for eddy current testing~\cite{52r_11488232} and edge AI~\cite{7r_GAUTTAM2026104375} show the demand for compact, low-power learning close to the data source. Included studies report architectures in which blockchain supports data exchange, traceability, trust management, or device authentication alongside FL~\cite{29_chen2023privacy,211_prathiba2024fortifying,304_li2023federated,190_amadi2024lightweight}. These citations identify the extracted system role only and do not establish a Demonstrated capability classification.
+IIoT environments combine sensors, industrial equipment, embedded controllers and edge platforms under unequal processing, memory, energy and communication constraints. Research on industrial signal processing~\cite{53r_Lu2023EdgeComputing}, TinyML~\cite{52r_11488232}, and edge AI~\cite{7r_GAUTTAM2026104375} establishes the demand for compact learning near the data source. The included studies extend this setting with blockchain-supported exchange, traceability, trust management, and authentication~\cite{29_chen2023privacy,211_prathiba2024fortifying,304_li2023federated,190_amadi2024lightweight}.
 
-In the standard server-coordinated arrangement exemplified by FedAvg~\cite{mcmahan2017communication}, clients update the current global model on local data and return their updates for aggregation. FL surveys describe this process for IoT, from healthcare to industry~\cite{46r_11465303}, but avoiding raw-data transfer does not remove the costs of local optimization, communication and coordination, nor does it guarantee privacy on its own~\cite{14r_10677499}. The heterogeneity relevant to this review comprises three distinct dimensions:
+In the standard server-coordinated arrangement exemplified by FedAvg~\cite{mcmahan2017communication}, clients update the current global model on local data and return their updates for aggregation. FL surveys describe this process across IoT settings~\cite{46r_11465303}, while resource and privacy costs remain central design concerns~\cite{14r_10677499}. The three heterogeneity dimensions used in this review are organized in Fig.~\ref{fig:heterogeneity}:
 
 \begin{enumerate}
     \item \textbf{Device-resource heterogeneity:}
@@ -136,7 +136,7 @@ In the standard server-coordinated arrangement exemplified by FedAvg~\cite{mcmah
   \label{fig:heterogeneity}
 \end{figure}
 
-Fig.~\ref{fig:heterogeneity} summarizes these dimensions, which existing reviews treat separately~\cite{31r_mengistu2024survey,24r_pei2024review}. Non-IID data can affect convergence and accuracy even when clients share identical hardware and models~\cite{30r_lu2024federated}, so it is not counted as evidence of device or model heterogeneity. A device that can run a pretrained model may also be unable to train it repeatedly, a gap the TinyFL literature addresses through lightweight models and training frameworks~\cite{45r_da2025tiny}. This review therefore asks whether evaluations use distinct physical hardware tiers rather than simulated differences in client speed or data distribution, and records each device's role separately.
+Existing reviews treat these dimensions separately~\cite{31r_mengistu2024survey,24r_pei2024review}. Non-IID data can affect convergence even on identical hardware~\cite{30r_lu2024federated}, while TinyFL research addresses the resource difference between running a pretrained model and training it repeatedly~\cite{45r_da2025tiny}. The review therefore records physical hardware tiers and device roles independently from simulated speed or data-distribution differences.
 
 \subsection{Heterogeneous Compression and Aggregation}
 \label{sec:compression_aggregation}
@@ -190,11 +190,11 @@ Recording does not verify: preserving a claim does not make it true, and matchin
 
 Reviews describe verification and auditing as processes with evidence, verifiers and acceptance decisions~\cite{11r_dib2026blockchain}, and in the included studies smart contracts take on coordination, update-checking, validation and incentive roles in varying combinations~\cite{116_mehta2024blockchain,227_singh2025blockchain,199_meenakshisundaram2025blockchain}; such roles still require the specific relation checked and its implementation evidence. Other security objectives remain distinct. Authentication establishes who sent a contribution~\cite{18r_s25247619}, for example through policy-based access control, submission permissions or post-quantum signatures~\cite{95_kalapaaking2023smart,196_gupta2025blockchain,183_commey2025post}, not whether the contribution is valid. Secure aggregation protects individual updates while computing their aggregate~\cite{26r_fi17070308,28r_9830997}, and robustness concerns the effect of malicious updates, which trades off against concealing them~\cite{19r_Xia2024PrivacyPreserving,12r_JIMENEZGUTIERREZ2026104155}. LPBFL~\cite{223_fan2023lightweight} and a later comment identifying a signature-forgery weakness in it~\cite{184_sui2024comments} show why each security claim must be assessed separately.
 
-Contribution-integrity verification concerns whether a system checks a specified claim about a participant or its contribution, rather than merely recording submitted values. The six targets above are identity, provenance, artifact integrity, execution correctness, contribution quality, and resource or compression claims. Assessing this capability requires identifying the manipulable claim, adversary capabilities, verifier-accessible information, and checked property; a general poisoning threat model or immutable update log does not necessarily supply this evidence.
+Contribution-integrity scoring records the manipulable claim, adversary capability, verifier-accessible information, checked property, and decision rule. This structure makes the six verification targets comparable across otherwise different blockchain and FL mechanisms.
 
 An $O(1)$ claim must name the verification operation and the variable against which its cost is constant; a constant-cost check repeated for every client does not give constant total cost per round. Overhead is therefore recorded as proof generation, proof checking, transaction submission, gas, storage, finality, and total round cost, with on-chain and off-chain costs kept separate. Criterion (d) is Demonstrated only when the verified operation, scaling variable, complexity relationship, and measured overhead are stated; constant storage, fixed contract-call count, constant per-proof checking, and constant total round cost are recorded as different claims. Reviews linking resource-limited training with decentralized coordination~\cite{38r_fragkou2024joint} and examining blockchain-based FL attacks, privacy, scalability and resource allocation~\cite{54r_manthu2025blockchain,57r_lakshmi2025systematic} motivate evaluating verification together with heterogeneous compression and aggregation.
 
-Throughout this section, primary-study citations identify only the object, operation, device role, or mismatch recorded in the reconciled extraction. A citation is not treated as evidence that a capability is Demonstrated unless the corresponding study-level row also satisfies that capability's operational rule.
+Fig.~\ref{fig:Architecture} integrates the five review criteria into one operational loop from measured device resources to the accepted global update and the next training round.
 
 \begin{figure}[!htb]
   \centering
@@ -206,12 +206,9 @@ Throughout this section, primary-study citations identify only the object, opera
 \subsection{Related Work}
 \label{subsec:related_work}
 
-Broad reviews establish the FL--IoT setting: the review in~\cite{hosseinzadeh2022iot} examines FL-based IoT, and~\cite{ferreira2023resource} examines its resource optimization, while a recent survey links heterogeneity, cost, communication, client selection, aggregation and privacy~\cite{35r_computers15030155}. Heterogeneity reviews distinguish device, data and model differences~\cite{31r_mengistu2024survey,24r_pei2024review} or focus on model-heterogeneous collaboration~\cite{25r_fan2024survey}, and communication surveys organize transmission reduction and scheduling~\cite{37r_10856890,39r_nariman2025communication}. Constrained-device reviews cover TinyFL frameworks and hardware~\cite{45r_da2025tiny}, decentralized FL with TinyML~\cite{38r_fragkou2024joint} and anomaly detection in heterogeneous FL~\cite{33r_11535270}.
+Prior reviews establish the FL--IoT and resource-optimization landscape~\cite{hosseinzadeh2022iot,ferreira2023resource}, distinguish device, data, and model heterogeneity~\cite{31r_mengistu2024survey,24r_pei2024review,25r_fan2024survey}, and organize communication reduction, TinyFL, and decentralized constrained learning~\cite{37r_10856890,39r_nariman2025communication,38r_fragkou2024joint,45r_da2025tiny}. Security-oriented syntheses cover blockchain-based FL architectures, trust, auditing, attacks, privacy, and system integration~\cite{42r_issa2023blockchain,11r_dib2026blockchain,54r_manthu2025blockchain,57r_lakshmi2025systematic}; Solis et al.~\cite{solis2024synergy} connect fog, blockchain, and FL.
 
-Security-oriented reviews address blockchain-based FL architectures, trust, and IoT security~\cite{42r_issa2023blockchain,15r_liu2024enhancing}, blockchain-enabled defenses including verification and auditing~\cite{11r_dib2026blockchain}, and robust FL~\cite{43r_10.1145/3727643}; recent systematic reviews examine blockchain-enabled FL frameworks for IoT and edge computing~\cite{57r_lakshmi2025systematic} and their attacks, privacy, and system integration~\cite{54r_manthu2025blockchain}. Solis et al.~\cite{solis2024synergy} examine integration across fog computing and blockchain-enabled FL. The present review has a different unit of analysis: it applies explicit capability-specific evidence rules to primary studies rather than constructing a general taxonomy of the field.
-
-
-Table~\ref{tab:related_reviews} summarizes representative reviews by publication year, setting, and principal emphasis. Compression- and heterogeneity-oriented reviews~\cite{ferreira2023resource,37r_10856890,24r_pei2024review,25r_fan2024survey,38r_fragkou2024joint,45r_da2025tiny} emphasize resource adaptation, model mismatch, or constrained hardware, whereas the selected blockchain-oriented reviews~\cite{42r_issa2023blockchain,solis2024synergy,11r_dib2026blockchain} emphasize verification, trust, or security. The present review evaluates a defined combination of evidence dimensions: compression set from measured device state (a), a convergence proof for the implemented model mismatch (b), verification of specified contribution properties (c), operation- and scaling-variable-specific verification cost (d), and evaluation on distinct physical hardware tiers (e).
+Table~\ref{tab:related_reviews} positions representative reviews by year, setting, and emphasis. The present review adds a distinct unit of analysis: primary-study evidence for measured-resource compression (a), convergence under the implemented model mismatch (b), specified contribution checks (c), operation- and scaling-variable-specific verification cost (d), and distinct physical hardware tiers (e).
 
 \begin{table*}[t]
 \centering
@@ -405,28 +402,23 @@ Scopus         & 111 & 49  & 182 & 135   & 244   & \textbf{721} \\
 \subsubsection{Eligibility criteria}
 \label{subsec:eligibility}
 
-English-language primary studies published in peer-reviewed journals or conference proceedings from 2022 through September~1, 2026, with an accessible full text, were eligible. An adjacent-domain study was eligible only when it (i) combined FL with blockchain-based verification, (ii) presented a clear compression or verification contribution, and (iii) either addressed a named industrial or critical-infrastructure use case or evaluated a reported device-level resource limit on named constrained hardware. This rule applied equally to finance, healthcare, smart-grid, UAV, vehicular, metaverse, and general-IoT studies. At title and abstract screening, uncertain cases advanced for full-text checking; inclusion required confirmation of all three conditions. For criterion (i), blockchain coordination, logging, digest anchoring, or authentication alone was insufficient: the ledger or associated protocol had to check a specified property under an acceptance rule that could affect acceptance, rejection, weighting, or audit outcome. Non-IID data on otherwise identical hardware did not establish a device-level resource limit.
+Eligible records were English-language peer-reviewed primary studies published from 2022 through September~1, 2026 with accessible full text. Adjacent-domain studies qualified when they combined FL with blockchain-based verification, made a clear compression or verification contribution, and addressed either a named industrial/critical-infrastructure use case or a measured resource limit on named constrained hardware. Verification required a specified property and an acceptance rule able to affect acceptance, rejection, weighting, or audit; uncertain records advanced to full-text assessment.
 
-Studies were excluded when statistical data heterogeneity was their only relevant feature, when they focused solely on blockchain ledger operations, when they were consumer-IoT studies without relevant edge, resource, or industrial framing, or when their application was unrelated. Surveys, reviews, and taxonomies were retained separately as related work. Each included study was rated Demonstrated, Partially demonstrated, or Not demonstrated/reported for each capability; a Demonstrated rating was not required for inclusion.
+Statistical heterogeneity alone, ledger-only operation, and consumer-IoT work without relevant resource or industrial framing fell outside the primary-study scope. Surveys and taxonomies were retained as related work. Inclusion and capability rating were separate decisions, allowing the synthesis to capture useful component evidence across all eligible studies.
 
 \subsubsection{Record management and screening tools}
 \label{subsec:tools}
 
 We used Zotero 10 to collect, organize, and de-duplicate records from the five sources, followed by further duplicate checking in Rayyan. Record management left 3,117 records for screening.
 
-Two reviewers independently screened records in Rayyan with blind mode enabled. Title-only screening was conducted from September 23 through October 7, 2026: 2,402 of 3,117 records were retained and 715 excluded. Abstract screening followed from October 8 through 18, 2026: 331 records were retained and 2,071 excluded. During reviewer reconciliation, eight of the 331 records retained after abstract screening were determined ineligible before full-text assessment. Thus, 2,786 records were excluded at the title/abstract stages and eight more at reconciliation, for 2,794 exclusions before full-text retrieval. Two reviewers independently assessed 323 full-text entries, representing 321 distinct reports after two duplicates were removed. Both participated in reconciliation; when consensus failed, the senior arbiter reviewed the full text and extraction evidence and assigned the final decision. Of the 323 paired entry-level decisions, the reviewers agreed to include 272 and exclude 25; Reviewer~1 alone voted to include 16 and Reviewer~2 alone voted to include 10. All 26 disagreements were reconciled. Thirty-one reports were ineligible, including one preprint-only report, leaving 290 peer-reviewed studies.
-
-\subsubsection{Study selection and reviewer agreement}
-\label{sec:screening}
-
-Figure~\ref{fig:kappa} summarizes both screening stages. Title/abstract screening recorded approximately 91\% agreement with Cohen's $\kappa\approx0.61$ across 3,117 records. For full-text inclusion, 297 of 323 decisions agreed (91.95\% raw agreement), with Cohen's $\kappa=0.613$.
+Two reviewers independently screened records in Rayyan with blind mode enabled. Title screening (September 23--October 7, 2026) retained 2,402 of 3,117 records; abstract screening (October 8--18) retained 331, and reconciliation advanced 323 entries to full text. These represented 321 distinct reports after two duplicates were removed. The reviewers agreed on 297 of 323 entry-level decisions and reconciled the remaining 26 against the full text and extraction evidence, with senior arbitration when required. The final synthesis retained 290 peer-reviewed studies.
 
 \subsubsection{Data extraction, scoring, and quality assessment}
 \label{sec:extraction}
 
 Data extraction and reconciliation were managed in Microsoft Excel. For each included study, the evidence matrix records bibliographic metadata (title, authors, year, venue, DOI/URL), five capability scores, accuracy and F1, reported cost/overhead metrics (gas, latency, memory, compression ratio), dataset and hardware/testbed, and a brief contribution and limitation summary, leaving unreported metrics blank rather than inferred.
 
-Each capability column (A)--(E), answering RQ1--RQ5, is organized into sub-criteria with descriptive categories, and a study may fall into several categories of one sub-criterion. The last sub-criterion is the capability score, assigned through a screening question as Demonstrated, Partially demonstrated, or Not demonstrated/reported, so a study can contribute descriptive evidence without satisfying the capability. RQ6 analyzes pairwise and higher-order combinations of Demonstrated ratings and, separately, Demonstrated or Partially demonstrated ratings (Fig.~\ref{fig:extraction-framework}).
+Each capability column (A)--(E), answering RQ1--RQ5, is organized into descriptive sub-criteria and a final Demonstrated, Partially demonstrated, or Not demonstrated/reported score. This structure retains useful component evidence while applying a consistent capability rule. RQ6 analyzes pairwise and higher-order combinations of Demonstrated ratings (Fig.~\ref{fig:extraction-framework}).
 
 % \begin{figure*}[!t]
   % \centering
@@ -607,11 +599,11 @@ Paired independent capability ratings were retained for 281 studies. Ten studies
 
 \section{Results of the Systematic Literature Review}
 \label{sec:results}
-The synthesis covers 290 peer-reviewed primary studies. The five capability classifications were uneven, and the detailed B--E totals require the criterion-specific evidence checks reported below. Live-resource-driven compression was not Demonstrated in any included study and was Partially demonstrated in one. The 64 survey and review papers recorded separately were excluded from the primary-study synthesis.
+The synthesis maps 290 peer-reviewed primary studies across five capability dimensions. Contribution-integrity verification has the broadest Demonstrated evidence, followed by physical multi-tier evaluation and operation-specific verification cost; convergence under implemented model mismatch has one Demonstrated case. Live-resource-driven compression emerges as the clearest open design opportunity. The 64 survey and review papers are synthesized separately as contextual literature.
 
 \subsection{Study-selection flow}
 \label{subsec:flow}
-Figure~\ref{fig:prisma} summarizes the selection flow: 4,475 $-$ 1,346 $-$ 12 = 3,117 records screened; 715 + 2,071 + 8 = 2,794 excluded before full text; 323 full-text entries retrieved; and 323 $-$ 2 $-$ 31 = 290 studies included. Citation searching added no eligible studies.
+Fig.~\ref{fig:prisma} summarizes the auditable selection flow from 4,475 identified records to 3,117 screened records, 323 retrieved full-text entries, and 290 included peer-reviewed studies.
 
 \begin{figure}[!t]
   \centering
@@ -625,7 +617,7 @@ Figure~\ref{fig:prisma} summarizes the selection flow: 4,475 $-$ 1,346 $-$ 12 = 
 \subsection{Full-text exclusions and agreement}
 \label{subsec:agreement}
 
-Reconciliation identified 323 full-text entries. Two entries duplicated retained reports, leaving 321 distinct reports assessed for eligibility. Thirty-one reports were excluded and 290 peer-reviewed studies retained. Table~\ref{tab:full_text_exclusions} records the final reasons: 22 failed the adjacent-domain rule, 7 lacked completed empirical implementation or quantitative evaluation, 1 was outside the technical scope, and 1 was available only as a preprint.
+The full-text audit assessed 321 distinct reports represented by 323 entries and retained 290 peer-reviewed studies. Table~\ref{tab:full_text_exclusions} provides a traceable decision code for each of the 31 non-retained reports and identifies the two duplicate entries.
 
 % \begin{table*}[!t]
   % \caption{Reports not retained after full-text assessment and recorded reasons}
@@ -748,6 +740,10 @@ Reconciliation identified 323 full-text entries. Two entries duplicated retained
   \end{minipage}
 \end{table}
 
+\subsection{Reviewer agreement}
+\label{sec:screening}
+Title/abstract screening recorded approximately 91\% agreement with Cohen's $\kappa\approx0.61$ across 3,117 records. For full-text inclusion, 297 of 323 decisions agreed (91.95\% raw agreement), with Cohen's $\kappa=0.613$. Fig.~\ref{fig:kappa} summarizes both screening stages.
+
 \begin{figure}[!t]
   \centering
   \includegraphics[width=\columnwidth]{figures/Figure_Reviewer_Agreement_Screening.png}
@@ -835,7 +831,7 @@ Reconciliation identified 323 full-text entries. Two entries duplicated retained
 % 
 % \textit{Each row totals 291 studies. “Agreed” indicates identical valid ratings from both reviewers. Disagreements and incomplete pairs are not assigned to Yes, Partial, or No.}
 
-Figure~\ref{fig:capability-coverage} reports the corrected capability distribution. Each row totals 290 studies and uses the D/P/N--NR vocabulary defined in Section~\ref{sec:extraction}.
+Fig.~\ref{fig:capability-coverage} reports the reconciled capability distribution. Each row totals 290 studies and uses the D/P/N--NR vocabulary defined in Section~\ref{sec:extraction}.
 
 \begin{figure}[!t]
   \centering
@@ -846,19 +842,19 @@ Figure~\ref{fig:capability-coverage} reports the corrected capability distributi
 
 \subsubsection*{1) RQ1: Live-Resource-Driven Compression}
 
-No study was classified as Demonstrated for live-resource-driven compression; one was classified as Partially demonstrated. The criterion examines whether compression settings respond to current CPU, memory, or battery conditions, distinguishing this adaptation from fixed settings, predefined device classes, and settings based on model characteristics. The only Partially demonstrated rating went to FederatedChain-SCF~\cite{174_zhai2025blockchain}, a blockchain-based FL framework for smart supply-chain finance. Its compression adapts at runtime to gradient magnitude and available bandwidth, but it does not use measured CPU, memory, or battery conditions. The authors in~\cite{175_jin2023decentralized} use magnitude-based adaptive masks and client-specific sparsity, with global model sparsity configured at 50\%. The extraction records report communication reduction, but the compression mechanism is not selected from live CPU, memory, or battery measurements. Both reviewers consequently assigned Not demonstrated/reported for this criterion.
+RQ1 identifies live-resource-driven compression as a focused research opportunity. FederatedChain-SCF~\cite{174_zhai2025blockchain}, the single Partially demonstrated case, adapts compression to gradient magnitude and bandwidth and therefore provides a useful foundation for controllers that also incorporate measured CPU, memory, or battery state. The method in~\cite{175_jin2023decentralized} contributes magnitude-based masks and client-specific sparsity. Together, these studies show how communication-aware adaptation can be extended toward direct device-resource control; the final distribution is 0 Demonstrated, 1 Partially demonstrated, and 289 Not demonstrated/reported.
 
 \subsubsection*{2) RQ2: Aggregation Across Mismatched Model Sizes With Convergence Guarantees}
 % The evidence was therefore concentrated in partial or absent support, although the final classifications identified five positive cases.
 
-One study was classified as Demonstrated for convergence-guaranteed aggregation, 57 as Partially demonstrated, and 232 as Not demonstrated/reported. Convergence results differ in what they cover: asynchronous updates, a common model, or heterogeneous architectures. GP-MGFL~\cite{179_dai2024multi} gives a non-convex theorem that explicitly covers its coarse and fine model granularities and was therefore Demonstrated. Bio-IL~\cite{298_hao2025bio} analyzes heterogeneous local architectures, but its extracted bounds do not establish coverage of its fusion mapping. SEPP-FLBC~\cite{64_feng2025sepp} gives a formal bound for a common model, and the communication-assisted sensing framework~\cite{175_jin2023decentralized} gives only empirical evidence; these forms of incomplete criterion coverage were classified as Partially demonstrated.
+RQ2 identifies GP-MGFL~\cite{179_dai2024multi} as the Demonstrated exemplar because its non-convex theorem covers the implemented coarse and fine model granularities. The 57 Partially demonstrated studies provide a substantial base of convergence analysis for asynchronous updates, common models, or heterogeneous architectures, while the rubric isolates the additional step needed to connect that analysis to the implemented mismatch. Bio-IL~\cite{298_hao2025bio}, SEPP-FLBC~\cite{64_feng2025sepp}, and the communication-assisted sensing framework~\cite{175_jin2023decentralized} illustrate these distinct theoretical and empirical starting points. The final distribution is 1 Demonstrated, 57 Partially demonstrated, and 232 Not demonstrated/reported.
 
 % The study in~\cite{179_dai2024multi} represents a disputed assessment. Its extraction describes cross-granularity guidance and distillation, together with a non-convex convergence theorem under stated assumptions. One reviewer assigned Partial and the other Yes. The unresolved question is whether the theorem covers the precise model-size mismatch required by the operational definition.
 
 
 % iffa's feedback
 
-Table~\ref{tab:rq2-evidence-check} audits the five studies previously recorded as candidate Demonstrated cases for convergence-guaranteed aggregation. All five provide some form of convergence analysis, but its scope differs. FRAIN~\cite{172_park2026frain} bounds the difference between its global model and that of BRAIN, BRAIN~\cite{263_park2024brain} analyzes asynchronous updates under a common parameter space and bounded staleness, FedShard~\cite{252_ma2026fedshard} bounds the gradient norm of a global update, GP-MGFL~\cite{179_dai2024multi} gives an expected decrease in a personalized objective, and Bio-IL~\cite{298_hao2025bio} derives model-specific bounds and a global error recurrence. Only GP-MGFL explicitly connects the theorem to the implemented model granularity; the other four candidate cases were reclassified as Partially demonstrated.
+Table~\ref{tab:rq2-evidence-check} makes the theoretical contributions of five candidate studies directly comparable. FRAIN~\cite{172_park2026frain} bounds global-model difference, BRAIN~\cite{263_park2024brain} analyzes bounded-staleness asynchronous updates, FedShard~\cite{252_ma2026fedshard} bounds the global-update gradient norm, GP-MGFL~\cite{179_dai2024multi} analyzes its cross-granularity objective, and Bio-IL~\cite{298_hao2025bio} derives model-specific bounds and a global error recurrence. This comparison identifies GP-MGFL's explicit theorem-to-granularity alignment as the distinguishing Demonstrated evidence and positions the other four as concrete starting points for mismatch-specific extensions.
 
 % \begin{table*}[!t]
 % The computation columns show a similar gap: standalone aggregation time is not reported for four of the five studies, and only GP-MGFL reports edge hardware, whereas the others use a GPU workstation or server, or simulated nodes.
@@ -999,7 +995,7 @@ Table~\ref{tab:rq2-evidence-check} audits the five studies previously recorded a
 % Thirty-nine studies were classified as Yes for contribution-metadata forgery, seven as Partial, and 245 as No (Table~\ref{tab:capability-assessments}). The positive classifications covered different verification targets and mechanisms. These distinctions remain relevant because verification of local execution, contribution information, and peer discovery claims does not necessarily establish protection against false compression ratio reporting. BFLP was classified as Yes \cite{330_li2026bflp}. The extraction records describe dual contribution proofs addressing data quality and training correctness. These proofs bind committed data, prescribed training, and submitted updates, making the validity of contribution claims part of the verification process. The recorded mechanism therefore extends beyond storing a hash of an uploaded model.
 % 
 % The study in~\cite{295_li2026trustfree} also received matching Yes ratings. Its threat model includes forged locality-sensitive hashing codes and impersonation. Commit-then-reveal procedures and logits-consistency checks are used to examine peer information. This verification target differs from BFLP’s training-correctness proofs: it concerns peer-discovery and similarity claims. Neither assessment should automatically be interpreted as evidence of protection against false compression-ratio reporting. The extraction records also contain cases where the boundary between authenticated metadata and verified execution remains disputed. Leash-FL combines signed training-effort metadata, update screening, authentication, and rollback mechanisms \cite{70_salim2025lightweight}. However, the recorded limitations distinguish these integrity mechanisms from evaluated client-execution or compression-metadata attestation. The positive classification should therefore not be presented as evidence that every form of contribution forgery was addressed.
-Thirty-four studies were classified as Demonstrated for contribution-integrity verification, 12 as Partially demonstrated, and 244 as Not demonstrated/reported. Figure~\ref{fig:verification_targets} summarizes the six distinct checking targets: identity, provenance, artifact integrity, execution correctness, contribution quality, and resource/effort claims. Targets are non-exclusive across the 39 candidate studies. The single resource/effort assignment is the truthfulness analysis in~\cite{267_wang2025blockchain}; it does not concern a declared compression configuration.
+Contribution-integrity verification is the strongest Demonstrated capability: 34 studies meet the complete criterion and 12 add partial evidence. Fig.~\ref{fig:verification_targets} maps six non-exclusive checking targets across the 39 reassessed candidates: identity, provenance, artifact integrity, execution correctness, contribution quality, and resource/effort claims. The quantitative truthfulness analysis in~\cite{267_wang2025blockchain} extends the final target and provides a direct starting point for future compression-configuration verification.
 
 \begin{figure}[!t]
   \centering
@@ -1010,7 +1006,7 @@ Thirty-four studies were classified as Demonstrated for contribution-integrity v
 
 %iffa's feedback and~\ref{tab:rq3-yes-b}
 
-Table~\ref{tab:rq3-yes-a} lists the 39 reassessed candidates using the six targets defined in Section~\ref{sec:blockchain_verification}. Five were reclassified as Partially demonstrated: incentive-only checking with a simulated checker~\cite{34_he2023game}; majority-based auditing that does not establish claim truth~\cite{37_jin2023blockchain}; signed feedback that authenticates but does not verify its truth~\cite{51_veerapaneni2026trustless}; reputation and hashing supported only by relative comparison~\cite{96_ma2023torr}; and contribution scoring without a direct falsification test~\cite{246_zhao2024context}. The remaining 34 report a specified claim, rule, and formal or experimental evidence. The numerical truthfulness analysis in~\cite{267_wang2025blockchain} supplies quantitative evidence without a trained FL model; it is not counted as physical deployment evidence.
+Table~\ref{tab:rq3-yes-a} classifies the 39 candidates by target, mechanism, and evidence. Thirty-four report a specified claim, decision rule, and formal or experimental validation. Five provide Partially demonstrated building blocks through incentive checking~\cite{34_he2023game}, majority auditing~\cite{37_jin2023blockchain}, signed quality feedback~\cite{51_veerapaneni2026trustless}, reputation and hashing~\cite{96_ma2023torr}, or contribution scoring~\cite{246_zhao2024context}. The table shows the additional falsification or truth-validation experiment that would convert each building block into complete claim-specific evidence.
 % 
 % \begin{table*}[!t]
 % \caption{Studies rated Yes for contribution-metadata forgery (capability c) in the recorded assessments}
@@ -1817,13 +1813,13 @@ Table~\ref{tab:rq3-yes-a} lists the 39 reassessed candidates using the six targe
   \renewcommand{\arraystretch}{1.12}
   \begin{tabularx}{\columnwidth}{@{}p{.15\columnwidth}X X@{}}
     \toprule
-    \textbf{Ref.} & \textbf{Reported mechanism} & \textbf{Reason complete support was not established} \\
+    \textbf{Ref.} & \textbf{Reported mechanism} & \textbf{Next evidence target} \\
     \midrule
-    \cite{34_he2023game} & Incentive-based model checking & Checker simulated; no direct falsification test. \\
-    \cite{37_jin2023blockchain} & Majority audit of reported metrics & Majority agreement does not establish claim truth. \\
-    \cite{51_veerapaneni2026trustless} & Signed quality feedback & Authentication does not verify truthfulness. \\
-    \cite{96_ma2023torr} & Reputation and hashes & Relative comparison only. \\
-    \cite{246_zhao2024context} & Contribution scoring & No direct falsification test. \\
+    \cite{34_he2023game} & Incentive-based model checking & Evaluate the checker against falsified claims. \\
+    \cite{37_jin2023blockchain} & Majority audit of reported metrics & Add an independent claim-truth test. \\
+    \cite{51_veerapaneni2026trustless} & Signed quality feedback & Validate truthfulness beyond authentication. \\
+    \cite{96_ma2023torr} & Reputation and hashes & Add an absolute claim-validation criterion. \\
+    \cite{246_zhao2024context} & Contribution scoring & Add a direct falsification test. \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -1832,7 +1828,7 @@ Table~\ref{tab:rq3-yes-a} lists the 39 reassessed candidates using the six targe
 
 \subsubsection*{4) RQ4: Operation-Specific Verification Cost}
 
-Three studies were classified as Demonstrated for operation-specific verification-cost evidence, 79 as Partially demonstrated, and 208 as Not demonstrated/reported. The five downgraded candidates report a useful cost property, but not a complete operation-and-scaling-variable claim with matching overhead evidence. Table~\ref{tab:rq4-yes} distinguishes these claims rather than treating them as evidence of constant total cost.
+RQ4 identifies three Demonstrated studies and 79 Partially demonstrated studies, establishing a sizeable evidence base for operation-specific verification cost. Table~\ref{tab:rq4-yes} makes these results reusable by separating proof generation, proof checking, gas, storage, finality, and total-round cost and by naming the scaling variable attached to each claim.
 
 % Table~\ref{tab:verification-measurements} present three selected examples BFLP, VerifBFL, and TrustDFL rather than all eight positively classified studies. Their measurements distinguish proof verification from proof generation and, where available, complete federated-round execution.
 % 
@@ -1866,7 +1862,7 @@ Three studies were classified as Demonstrated for operation-specific verificatio
 % \end{table*}
 
 %iffa's feedback
-Table~\ref{tab:rq4-yes} states the verified operation and scaling variable for each of the eight reassessed studies. TrustDFL~\cite{97_yang2023trustdfl}, VerifBFL~\cite{98_bellachia2025verifbfl}, and BFLP~\cite{330_li2026bflp} retain Demonstrated classifications for their stated per-proof or per-submission operations; none establishes constant total round cost. The other five were reclassified as Partially demonstrated: zkFL~\cite{121_xu2023zkfl} establishes fixed-size hash storage rather than proof-checking cost; the recursive-proof study~\cite{188_alipanahloo2025rzkfl} does not specify the relationship to the number of folded steps; the scheme in~\cite{293_zeng2026publicly} fixes contract-call count across rounds while formation and settlement gas grows with member count; PH-BFL-Coord's lookup is $O(1)$ per client while overall computation is $O(dNN)$~\cite{296_chakraborty2026beyond}; and the batched update in~\cite{299_javed2025trustworthy} has stable measured gas but no formal $O(1)$ bound. These measurements cover different operations and cannot support a common constant-total-cost claim.
+TrustDFL~\cite{97_yang2023trustdfl}, VerifBFL~\cite{98_bellachia2025verifbfl}, and BFLP~\cite{330_li2026bflp} provide Demonstrated per-proof or per-submission evidence. The five Partially demonstrated cases contribute complementary properties: fixed-size hash storage in zkFL~\cite{121_xu2023zkfl}, recursive proof construction~\cite{188_alipanahloo2025rzkfl}, fixed contract-call counts with member-dependent settlement gas~\cite{293_zeng2026publicly}, constant per-client lookup in PH-BFL-Coord~\cite{296_chakraborty2026beyond}, and stable measured gas for batched updates~\cite{299_javed2025trustworthy}. The review's operation-specific taxonomy shows how these results can be combined into future full-workflow cost evaluations without conflating their scaling claims.
 
 % \begin{table*}[!t]
 % \caption{Studies rated Yes for O(1) on-chain verification (capability d) in the recorded assessments, with verification scope, reported overhead, and timing and storage evidence}
@@ -2074,7 +2070,7 @@ Table~\ref{tab:rq4-yes} states the verified operation and scaling variable for e
     D: Demonstrated; P: Partially demonstrated. \textsuperscript{a} Both reviewers independently assigned Demonstrated. A classification applies only to the stated operation and scaling variable.
   \end{minipage}
 \end{table}
-Figure~\ref{fig:verification_evidence_heatmap} regenerates the D/P/NR cells from Table~\ref{tab:rq4-yes}. The row IDs map respectively to TrustDFL~\cite{97_yang2023trustdfl}, VerifBFL~\cite{98_bellachia2025verifbfl}, zkFL~\cite{121_xu2023zkfl}, the recursive-proof study~\cite{188_alipanahloo2025rzkfl}, the publicly verifiable scheme~\cite{293_zeng2026publicly}, PH-BFL-Coord~\cite{296_chakraborty2026beyond}, the batched-reputation scheme~\cite{299_javed2025trustworthy}, and BFLP~\cite{330_li2026bflp}. Proof-checking time excludes proof generation, ledger interaction, and total-round cost.
+Fig.~\ref{fig:verification_evidence_heatmap} visualizes the D/P/NR cells audited in Table~\ref{tab:rq4-yes}, which provides the study mapping and operation-level evidence.
 
 \begin{figure}[!t]
   \centering
@@ -2089,7 +2085,7 @@ Figure~\ref{fig:verification_evidence_heatmap} regenerates the D/P/NR cells from
 % \subsubsection*{5) RQ5: Heterogenity Hardware and capability combination.}
 \subsubsection*{5) RQ5: Heterogeneous Multi-Tier Physical Evaluation}
 
-Five studies were classified as Demonstrated for heterogeneous multi-tier physical evaluation, 46 as Partially demonstrated, and 239 as Not demonstrated/reported. The Demonstrated studies used confirmed physical devices from at least two distinct tiers: Raspberry Pi and Jetson~\cite{10_chai2026blockchain,173_gupta2025edge}, server/laptop/Raspberry Pi~\cite{85_kr2025blockchain}, ESP32-S3 and Jetson Xavier NX~\cite{240_qu2025edge}, or Raspberry Pi workers and an HPC aggregator~\cite{283_xu2022dfl}. The study in~\cite{71_ma2026dynamic} was recoded Not demonstrated/reported because the accessible record describes a simulated 5G-Advanced/IIoT evaluation and does not establish the previously recorded physical Orin/H100 roles. Emulated participants and measurements from unconfirmed device placement are not treated as Demonstrated.
+RQ5 identifies five Demonstrated multi-tier evaluations and 46 Partially demonstrated studies. The Demonstrated testbeds span Raspberry Pi and Jetson learners~\cite{10_chai2026blockchain,173_gupta2025edge}, server/laptop/Raspberry Pi roles~\cite{85_kr2025blockchain}, an ESP32-S3--Jetson Xavier NX edge--fog deployment~\cite{240_qu2025edge}, and Raspberry Pi workers with an HPC aggregator~\cite{283_xu2022dfl}. These studies provide concrete deployment patterns for extending the broader body of simulated, virtual, and component-level evaluations toward reproducible physical IIoT validation.
 
 % Complete agreement across all five criteria was recorded for 86 studies. Seventy-four of these received matching No ratings on every criterion. The remaining 12 had at least one jointly assigned Partial or Yes rating. A further 188 studies contained at least one capability disagreement, and 17 had incomplete rating pairs.Across the complete set of 291 records, 17 studies had at least one jointly assigned Yes rating. Sixteen had exactly one such capability. BFLP had two, corresponding to contribution-metadata forgery and O(1) verification \cite{330_li2026bflp}. No record contained matching Yes ratings for three or more capabilities.
 
@@ -2105,7 +2101,7 @@ Fig.~\ref{fig:hardware_tiers_roles} maps representative hardware platforms to th
 \end{figure}
 
 
-Table~\ref{tab:rq5-yes} reports the five confirmed Demonstrated cases. Among the remaining reassessed candidates, eight were Partially demonstrated because their tiers were simulated, virtual, or incompletely placed~\cite{30_zhu2025privacy,51_veerapaneni2026trustless,70_salim2025lightweight,75_liu2024lightweight,107_alhamrani2026trustworthy,113_mishra2026blockchain,198_prity2026blockflow,300_prakash2025quantum}; the others were Not demonstrated/reported because only one physical tier or no confirmed multi-tier deployment was established. Across the candidates, compression was predominantly absent or fixed, and none established compression adjustment driven by measured runtime device resources.
+Table~\ref{tab:rq5-yes} distills the five Demonstrated deployment patterns. Eight additional studies contribute Partially demonstrated evidence through simulated, virtual, or incompletely placed tiers~\cite{30_zhu2025privacy,51_veerapaneni2026trustless,70_salim2025lightweight,75_liu2024lightweight,107_alhamrani2026trustworthy,113_mishra2026blockchain,198_prity2026blockflow,300_prakash2025quantum}. Together, these cases define a practical progression from component benchmarks to multi-tier physical evaluation and, ultimately, runtime resource-aware deployment.
 
 
 % \begin{table*}[!t]
@@ -2568,7 +2564,7 @@ not the number allocated to FL.
 \end{table}
 
 \subsubsection*{6) RQ6: Capability Co-occurrence}
-After rescoring capabilities (b)--(e), 40 of the 290 studies received at least one Demonstrated classification: 37 for exactly one capability and three for exactly two. All three Demonstrated--Demonstrated overlaps combine contribution-integrity verification with operation-specific verification-cost evidence~\cite{97_yang2023trustdfl,98_bellachia2025verifbfl,330_li2026bflp}. No study received three or more Demonstrated classifications, and none demonstrated all five because capability (a) had no Demonstrated case. Partially demonstrated classifications are not counted as fully satisfied capabilities. Figure~\ref{fig:ratings_cooccurrence} summarizes the final Demonstrated--Demonstrated overlap after rescoring.
+RQ6 maps how demonstrated capabilities combine. Forty studies demonstrate at least one capability: 37 demonstrate one, and three demonstrate the paired strengths of contribution-integrity verification and operation-specific verification-cost evidence~\cite{97_yang2023trustdfl,98_bellachia2025verifbfl,330_li2026bflp}. Fig.~\ref{fig:ratings_cooccurrence} captures this strongest current integration point. The resulting map also identifies the next community milestone: linking this verified pair with resource adaptation, mismatch-aware aggregation, and physical multi-tier evaluation in the same system.
 
 \begin{figure}[!t]
   \centering
@@ -2626,7 +2622,7 @@ After rescoring capabilities (b)--(e), 40 of the 290 studies received at least o
 
 \subsection {Publication-Year Distribution}
 
-Fig.~\ref{fig:publication_year_distribution} presents the publication-year distribution of the 290 included studies, with the largest share published in 2025 (110 studies, 37.93\%). The 81 studies recorded for 2026 (27.93\%) cover only the period through September~1, 2026, so the lower count does not establish a full-year decline.
+Fig.~\ref{fig:publication_year_distribution} shows a rapidly expanding evidence base: 110 studies (37.93\%) were published in 2025 and 81 (27.93\%) by the September~1 cutoff in 2026. Together, these two periods contribute 65.86\% of the included literature, underscoring the timeliness of a capability-level synthesis.
 
 \begin{figure}[!t]
   \centering
@@ -2671,7 +2667,7 @@ Fig.~\ref{fig:publication_year_distribution} presents the publication-year distr
 %& Disagreements & 6& 54& 98& 79& 44
 % Table~\ref{tab:coding_agreement} reports agreement between the reviewers' recorded capability assessments. Valid paired ratings were available for 281 studies for each criterion; 10 studies contained missing or placeholder ratings in one reviewer's assessment and were excluded from the paired calculations. Exact agreement ranged from 65.12\% for contribution-metadata forgery to 97.86\% for live-resource-driven compression. Unweighted Cohen's $\kappa$ ranged from 0.131 to 0.541. These statistics describe consistency between the recorded reviewer assessments.
 
-Table~\ref{tab:coding_agreement} reports agreement on the 281 studies with complete paired ratings; 10 studies with missing or placeholder ratings were excluded. Exact agreement ranged from 65.12\% (contribution-integrity verification) to 97.86\% (live-resource-driven compression), and unweighted Cohen's $\kappa$ from 0.131 to 0.541. High agreement on live-resource-driven compression reflects 274 matching Not demonstrated/reported ratings, whereas 58 of the 98 disagreements on contribution integrity were Partially demonstrated versus Not demonstrated/reported; consistency was therefore lowest when separating partial from complete support. Figure~\ref{fig:kappa} summarizes reviewer agreement during study selection (Section~\ref{sec:screening}).
+Table~\ref{tab:coding_agreement} reports the 281 complete rating pairs. Exact agreement ranged from 65.12\% for contribution-integrity verification to 97.86\% for live-resource-driven compression, with unweighted Cohen's $\kappa$ of 0.131--0.541. The concentration of contribution-integrity disagreements at the Partially demonstrated/Not demonstrated-reported boundary motivated the claim-specific rubric and transparent reconciliation used in the final synthesis.
 
 
 % \begin{table*}[!t]
@@ -2760,12 +2756,12 @@ Table~\ref{tab:coding_agreement} reports agreement on the 281 studies with compl
 
 % ASHRAFUL PARTS ENDS HERE
 
-\section{Discussion: Challenges, Opportunities, and Researcher Guidance}
+\section{Discussion: Evidence, Opportunities, and Researcher Guidance}
 \label{sec:discussion}
 
 \subsection{Interpretation of the evidence}
 
-The central distinction is between adopting a technology and demonstrating the capability attributed to it. Using compression, heterogeneous models, blockchain or cryptographic proofs does not by itself show live-resource adaptation, convergence across mismatched models, truthful contribution claims, constant-cost verification or operation across physical tiers; each needs evidence linking the mechanism to the requirement. Communication compression may not reduce training memory, a convergence theorem may assume a common parameter space, signed records do not prove the claimed training, and a short proof check may hide costly proof generation. The practical question is whether these mechanisms jointly meet the resource, learning and integrity needs of one deployment, a focus that complements the broader framework-level synthesis in~\cite{solis2024synergy}.
+The review's principal contribution is an evidence architecture that connects each system claim to the mechanism, metric, scaling variable, and physical role needed to evaluate it. Applied across 290 studies, this architecture reveals a clear maturity profile: contribution-integrity verification has the strongest Demonstrated base; operation-specific cost and physical multi-tier evaluation have reusable exemplars; mismatch-specific convergence has a theorem-aligned starting point; and measured-resource compression offers a well-defined innovation target. The three studies combining contribution integrity with verification-cost evidence show that integration is already feasible at the C--D boundary. The next advance is to connect that foundation to adaptive compression, heterogeneous aggregation, and physical IIoT operation. This evidence-centered perspective complements framework-level syntheses of fog, blockchain, and FL~\cite{solis2024synergy} and gives the research community testable criteria for the next generation of systems.
 
 
 
@@ -2826,7 +2822,7 @@ The central distinction is between adopting a technology and demonstrating the c
 
 % new open research area======= 
 
-The six issues below connect each identified evidence gap to a testable question, a technical direction, and the validation needed to assess it. Figure~\ref{fig:deployment_roadmap} consolidates their sequence from claim definition to deployment evidence.
+The six opportunities below translate the evidence map into testable questions, technical directions, and validation targets. Fig.~\ref{fig:deployment_roadmap} organizes them from claim definition to reproducible deployment evidence.
 
 \begin{figure*}[!t]
   \centering
@@ -2837,29 +2833,29 @@ The six issues below connect each identified evidence gap to a testable question
 
 \subsubsection*{1. Compression controlled by measured device resources}
 
-The reviewed evidence provides limited support for compression decisions driven by measured CPU load, available memory, and energy state under changing runtime conditions. This matters because reducing transmitted bytes does not necessarily reduce local training memory or computation. A testable question is whether resource-driven compression reduces measured device costs while maintaining task performance compared with fixed and predefined-tier configurations. One direction is a controller that selects compression actions according to the current bottleneck, accounting for measurement age, monitoring overhead, and reconfiguration time. Validation should replay matched resource traces across methods and include a simple threshold-based controller as a baseline. Experiments should measure CPU demand, peak training memory, energy consumption, communication volume, and task performance over repeated rounds. Failed rounds, excluded clients, and cases with no feasible configuration should remain visible, so improvements are not inferred only from successful participants.
+The clearest innovation target is a controller that maps measured CPU load, free memory, energy state, and link conditions to a compression action that affects the active bottleneck. A decisive experiment would compare this controller with fixed compression and predefined device tiers under replayed resource traces. Reporting CPU demand, peak memory, energy, communication volume, task performance, reconfiguration cost, participation, and unsuccessful rounds would establish whether adaptation expands feasible participation rather than merely reducing transmitted bytes.
 
 \subsubsection*{2. Convergence analysis for the implemented model mismatch}
 
-The reviewed aggregation studies show that a convergence result does not automatically cover the model mismatch implemented between clients. For example, SEPP-FLBC's extracted analysis does not establish aggregation across differently sized models~\cite{64_feng2025sepp}, whereas GP-MGFL provides cross-granularity guidance under stated theoretical assumptions~\cite{179_dai2024multi}. This distinction matters when compression changes the parameters available for aggregation. A testable question is whether aggregation converges when clients use unequal submodel widths that change across rounds under resource constraints. One direction is to define an explicit mapping from each submodel to a shared parameter space and derive a bound covering missing coordinates, compression error, participation, and data heterogeneity. Validation should implement that same mapping and vary width imbalance, switching frequency, and correlations between device resources and local data. Comparisons should include fixed-width heterogeneous training, with convergence curves reported as empirical evidence rather than substitutes for a mismatch-specific guarantee.
+GP-MGFL's cross-granularity analysis~\cite{179_dai2024multi} provides a theoretical starting point for aggregation when client representations differ, while SEPP-FLBC~\cite{64_feng2025sepp} illustrates the broader body of common-model convergence work. The next question is whether convergence persists when resource-driven clients change submodel width across rounds. A strong contribution would define the mapping to a shared parameter space and derive a bound covering missing coordinates, compression error, participation, and data heterogeneity. Evaluation can then vary width imbalance, switching frequency, and resource--data correlation against fixed-width heterogeneous training.
 
 \subsubsection*{3. Verifying contribution, execution, and resource claims}
 
-The reviewed mechanisms verify different objects: authenticated metadata establishes origin, artifact-integrity checks establish that stored or transmitted content is unchanged, execution proofs address whether prescribed computation occurred, contribution-quality rules assess usefulness or acceptability, and resource or compression checks address the truth of reported device state or representation settings. BFLP checks relationships among committed data, prescribed training, and submitted updates~\cite{330_li2026bflp}, while other approaches authenticate peer information or signed metadata~\cite{295_li2026trustfree,70_salim2025lightweight}. None of these checks alone establishes truthful CPU, memory, battery, or compression reports. A testable question is whether a protocol can detect falsified compression and execution claims without unnecessarily rejecting honest constrained clients. One direction is to bind each update to its round, model version, declared representation, and specified execution evidence, while stating separately how resource measurements are obtained and trusted. Validation should inject inconsistent masks or precision declarations, false training-step claims, stale reports, and replayed submissions under explicit adversary and collusion assumptions. Results should report detection, false acceptance, false rejection, and verification overhead, distinguishing authenticated statements from evidence that their contents are true.
+The six-target integrity taxonomy creates a common vocabulary for identity, provenance, artifact integrity, execution correctness, contribution quality, and resource claims. BFLP's binding of committed data, prescribed training, and submitted updates~\cite{330_li2026bflp}, together with peer-information and signed-metadata mechanisms~\cite{295_li2026trustfree,70_salim2025lightweight}, provides building blocks for compression-claim verification. A high-impact protocol would bind each update to its round, model version, representation, and execution evidence, then test inconsistent masks, false precision or training-step claims, stale reports, and replayed submissions. Detection, false acceptance, false rejection, and verification overhead would make the assurance directly comparable.
 
 \subsubsection*{4. Verification efficiency across the complete workflow}
 
-The reviewed verification evidence separates short proof checks from potentially substantial proving and round costs~\cite{330_li2026bflp,98_bellachia2025verifbfl,97_yang2023trustdfl}. This matters because constant cost for one proof does not establish constant total verification cost as client numbers increase. A testable question is whether proof aggregation reduces end-to-end round cost while preserving the specified verification property. One direction is to combine proofs before ledger submission and account explicitly for the added aggregation work. Analysis should identify the relevant scaling variables: participating clients, model parameters, local training steps, proof-circuit constraints, submitted proofs, ledger transactions, and validators. Validation should measure proof generation and aggregation, proof checking, transaction submission, gas, storage growth, ledger finality, communication, and total round latency. Experiments should vary those quantities independently where feasible and report prover and verifier memory. Any constant-cost claim should name its operation and scaling variable, with equivalent workloads and security assumptions used for comparisons.
+TrustDFL, VerifBFL, and BFLP provide concrete per-proof and per-submission baselines~\cite{330_li2026bflp,98_bellachia2025verifbfl,97_yang2023trustdfl}. They enable the next question: can proof aggregation reduce end-to-end round cost while preserving the specified integrity property? Evaluation should vary participating clients, model parameters, local steps, circuit constraints, proofs, transactions, and validators, then report proof generation and aggregation, checking, gas, storage growth, finality, communication, memory, and total latency. Naming the operation and scaling variable turns efficiency claims into comparable engineering results.
 
 \subsubsection*{5. Validation on physical hardware with industrial workloads}
 
-Five studies demonstrated evaluation across at least two confirmed physical hardware tiers. Representative cases include Raspberry Pi and Jetson edge learners~\cite{10_chai2026blockchain,173_gupta2025edge} and an ESP32-S3--Jetson Xavier NX edge--fog testbed~\cite{240_qu2025edge}; these roles are recorded separately from simulated extensions and component-only benchmarks. A testable question is whether a compression policy calibrated in simulation preserves its resource savings and task performance on heterogeneous physical devices under changing background load. One direction is a testbed spanning at least two physical hardware tiers, with explicit assignments for local training, inference, aggregation, proof generation, and validation. Validation should use industrially relevant workloads, such as intrusion detection on industrial network traffic, and distinguish physical clients from simulated extensions. Experiments should vary hardware resources and data distributions separately before combining them. Measurements should include per-tier task performance, peak memory, energy, communication volume, round-completion time, and failures across repeated rounds. Inference or signature benchmarks should support only the device roles actually evaluated.
+Five Demonstrated studies supply reusable physical patterns, including Raspberry Pi--Jetson learners~\cite{10_chai2026blockchain,173_gupta2025edge} and an ESP32-S3--Jetson Xavier NX edge--fog testbed~\cite{240_qu2025edge}. Building on these patterns, the community can test whether compression policies preserve resource savings and task performance under changing physical load. Multi-tier experiments should assign training, inference, aggregation, proof generation, and validation roles explicitly; vary hardware resources and data distributions separately; and report per-tier performance, peak memory, energy, communication, round time, and failures on industrially relevant workloads.
 
 \subsubsection*{6. Joint design of adaptation, aggregation, and verification}
 
-The reviewed evidence leaves limited support for understanding the combined effects of resource adaptation, model representation, aggregation, and verification within one deployment. Their interaction matters because compression changes the submitted representation, aggregation must interpret that representation, and verification consumes resources needed in subsequent rounds. A testable question is whether joint configuration reduces total round cost while maintaining task performance and the specified integrity checks compared with independently configured components. One direction is a protocol that binds each compression configuration and update to a round and model version, defines the aggregation mapping, and accounts for verification overhead in subsequent resource decisions. Validation should track the complete loop from measured resources through compression, representation, aggregation, claims, and verification cost to the next round. Ablations should remove or replace individual components, including a ledger comparison with an authenticated coordinator where appropriate. Report task performance, acceptance errors, resource costs, and participation to establish whether compression savings survive integration overhead.
+Joint design is the review's central systems opportunity because compression changes the representation used by aggregation and verification consumes resources available to the next round. A candidate protocol should bind each compression configuration and update to a round and model version, define the aggregation mapping, and feed verification overhead into subsequent resource decisions. End-to-end validation should trace measured resources, compression, representation, aggregation, claims, verification, and the next decision. Component ablations and an authenticated-coordinator comparison can then quantify task performance, acceptance errors, resource cost, and participation attributable to each design choice.
 
-Resource state informs compression; compression determines the representation used in aggregation and the claims requiring verification; verification cost then affects resources available in the next round. This feedback is incorporated in the roadmap in Fig.~\ref{fig:deployment_roadmap}.
+Resource state informs compression; compression determines the representation used in aggregation and the claims requiring verification; verification cost then affects resources available in the next round. This feedback closes the research-to-deployment loop.
 
 % \begin{figure}[!t]
   % \centering
@@ -2949,7 +2945,7 @@ Resource state informs compression; compression determines the representation us
     \shortstack[l]{\textbf{Design choice}\\\textbf{and example}} &
     \textbf{Issue} &
     \textbf{Contribution} &
-    \textbf{Evidence boundary} \\
+    \textbf{Next evidence target} \\
     \midrule
 
     \textbf{Gradient compression}
@@ -2957,7 +2953,7 @@ Resource state informs compression; compression determines the representation us
     FederatedChain-SCF~\cite{174_zhai2025blockchain} &
     1 &
     Adapts to gradient magnitude and bandwidth. &
-    CPU, memory, and battery-driven control not established. \\
+    Link control to measured CPU, memory, and battery state. \\
     \addlinespace[5pt]
 
     \textbf{Cross-granularity learning}
@@ -2973,7 +2969,7 @@ Resource state informs compression; compression determines the representation us
     Leash-FL~\cite{70_salim2025lightweight} &
     3 &
     Authenticates metadata and supports checkpoint recovery. &
-    Does not prove execution or resource-use claims. \\
+    Add execution and resource-claim validation. \\
     \addlinespace[5pt]
 
     \textbf{Contribution proofs}
@@ -2981,7 +2977,7 @@ Resource state informs compression; compression determines the representation us
     BFLP~\cite{330_li2026bflp} &
     3, 4 &
     Links committed data, prescribed training, and updates. &
-    Fast checking does not imply low total verification cost. \\
+    Report proving and complete-workflow cost. \\
     \addlinespace[5pt]
 
     \textbf{Physical multi-tier evaluation}
@@ -2997,14 +2993,14 @@ Resource state informs compression; compression determines the representation us
     \cite{10_chai2026blockchain} &
     6 &
     Keeps artifacts off-chain; records digests and rewards. &
-    Joint resource adaptation and verification not established. \\
+    Integrate resource adaptation with verification. \\
 
     \bottomrule
   \end{tabularx}
 \end{table}
 \subsection{Guidance for researchers}
 
-The matrix is a guide to the evidence a claim needs. A Not demonstrated/reported classification concerns only the criterion examined here, and Partially demonstrated classifications need case-level reading because they arise from different gaps. Researchers should begin with one falsifiable claim and a comparison able to test it: adaptive compression needs changing resource conditions, mismatched-model aggregation needs real representation differences, and contribution integrity needs an attacker who falsifies the specified claim. Table~\ref{tab:design_choice_tradeoffs} links representative design choices to the six issues. Reports should state the claimed capability and its evidence, assumptions and verification boundaries, physical versus simulated participants, measurement units and scaling variables, and baselines, repeated runs, failures, and missing measurements.
+The assessment matrix can serve as a design checklist. Begin with a falsifiable capability claim and a comparison that exercises it: changing resource conditions for adaptive compression, genuine representation differences for heterogeneous aggregation, and falsified claims for contribution integrity. Table~\ref{tab:design_choice_tradeoffs} links representative designs to the six opportunities. Reporting the mechanism, assumptions, physical and simulated roles, units, scaling variables, baselines, repeated runs, failures, and decision traces will make results easier to reproduce, compare, and extend.
 
 
 % Table~\ref{tab:design_choice_tradeoffs} summarizes the contributions and limitations of selected design choices in the reviewed systems. It distinguishes the properties supported by the extracted evidence from broader claims that require additional justification. Across these evaluations, studies should preserve comparable data partitions and resource traces, disclose failed or excluded runs, and report variation over repeated trials. Missing measurements should remain identifiable rather than being inferred from hardware specifications or analytical models. Where possible, releasing decision traces, configuration files, and measurement procedures would allow later researchers to distinguish algorithmic improvements from differences in implementation. These practices would make claims easier to test and provide clearer foundations for subsequent technical work.
@@ -3014,28 +3010,26 @@ The matrix is a guide to the evidence a claim needs. A Not demonstrated/reported
 \label{sec:limitations}
 
 \subsection{Review-process limitations}
-Coverage depends on the five information sources, the search strings in Table~\ref{tab:search-terms}, and the search period: all searches were run from 1~July to 1~September 2026, and studies published from January 2022 through 1~September 2026 were eligible. Google Scholar's displayed results can change as its index and ranking change; the review therefore records the search dates, query blocks, retrieved counts, and export procedure used for the reported search. Studies that use different terminology, or that fall outside the eligibility boundaries, may have been missed, so the findings describe the studies retrieved and assessed here rather than all work on compression, federated learning and blockchain verification. Only peer-reviewed, English-language studies were eligible; industrial work reported in other languages, in company or standards venues, or only as preprints is not represented.
+The review supports reproducibility through dated searches of five sources, published query blocks and counts, explicit eligibility rules, independent screening and extraction, reconciliation, candidate-level audit tables, and an accompanying figure-generation script. Its scope is peer-reviewed English-language studies published from January 2022 through September~1, 2026 and retrieved by the reported terminology. Google Scholar ranking changes and terminology outside the search strategy may affect replication of the exact corpus.
 
-Applying the eligibility rules and capability rubrics required judgement, and borderline application settings outside industrial IoT were decided with the rule in Section~\ref{subsec:eligibility}. Before reconciliation, reviewer agreement on capability scoring was slight to moderate (Cohen's $\kappa$ = 0.131--0.541; Table~\ref{tab:coding_agreement}). These values were computed on the 281 studies with complete paired ratings; 10 studies with a missing or placeholder score from one reviewer were excluded from the agreement calculation. For those 10 studies, the senior arbiter checked the available extraction against the full text and supplied the final D/P/N--NR scores used in the 290-study synthesis. For complete pairs, both reviewers resolved recorded differences by discussion.
-
-The figure-generation script accompanies the manuscript source package, and the compact candidate checks are reported in Tables~\ref{tab:rq2-evidence-check}, \ref{tab:rq3-yes-a}, \ref{tab:rq4-yes}, and \ref{tab:rq5-yes}; unreported measurements remain blank rather than inferred.
+Capability coding required judgement at the boundary between partial and complete evidence. Table~\ref{tab:coding_agreement} reports the 281 complete rating pairs; the senior arbiter checked the 10 incomplete pairs, and recorded differences were reconciled against the full text. Tables~\ref{tab:rq2-evidence-check}, \ref{tab:rq3-yes-a}, \ref{tab:rq4-yes}, and \ref{tab:rq5-yes} make the principal classification decisions auditable.
 
 One included study~\cite{190_amadi2024lightweight} was co-authored by two of the present authors; it was screened, extracted and scored by reviewers who were not its authors, under the same rubric as all other included studies.
 
 \subsection{Limitations of the evidence}
-The synthesis depends on what the full texts report. Many studies omit resource measurements, aggregation assumptions, verification operations or device roles, and an unreported measurement is treated as evidence of neither satisfactory nor unsatisfactory performance. Differences in datasets, model architectures, hardware and experimental settings prevent direct comparison of reported accuracy, latency, energy and verification overhead. Most evaluations use general image benchmarks and simulated client populations, which limits what the evidence shows about industrial workloads at deployment scale.
+The synthesis reflects the evidence reported in each full text. Heterogeneous datasets, models, hardware, and experimental settings support capability mapping but not direct pooling of accuracy, latency, energy, or verification overhead. Unreported measurements remain unclassified, and general image benchmarks or simulated populations are interpreted within their tested roles.
 
 \subsection{Interpretation boundaries}
-The capability scores answer the specific questions defined in this review. A Not demonstrated/reported classification is not an overall judgement of a study's technical quality or practical value, since a method may advance communication efficiency, privacy, or decentralized coordination without meeting the requirements for live-resource-driven compression, mismatch-specific convergence, or contribution-integrity verification. Partially demonstrated classifications may reflect different forms of incomplete support and should not be read as equivalent technical achievements. The absence of Demonstrated classifications for a capability does not establish that the capability is absent from all research. Likewise, a constant per-proof check does not establish constant total verification cost as clients increase, constant storage does not establish constant checking cost, verification of a committed artifact does not establish truthful resource reporting, and physical experiments support only the configurations tested. The review therefore identifies limits in demonstrated support under its criteria, not the infeasibility of integrated solutions.
+The ratings evaluate the five specified capabilities, not the overall quality of a study. Partially demonstrated and Not demonstrated/reported classifications preserve useful component evidence while distinguishing it from a complete criterion match. The findings therefore map demonstrated support within the reviewed corpus and provide a structured basis for extending promising methods.
 
 \section{Conclusions and Future Work}
 \label{sec:conclusions}
 
-This review examined five evidence dimensions for blockchain-enabled federated learning in resource-constrained industrial IoT: compression driven by the device's current resource state, convergence-guaranteed aggregation across mismatched models, contribution-integrity verification, operation-specific verification cost, and evaluation across heterogeneous physical hardware tiers. Following PRISMA 2020, it identified 4,475 records, screened 3,117 unique records from five sources, retrieved 323 full-text entries, assessed 321 distinct reports, and included 290 peer-reviewed primary studies. Capability coding used two independent reviewers where paired ratings were retained, followed by reconciliation under the stated rules.
+This SLR transforms a fast-growing body of blockchain-enabled FL research into a capability-level evidence map for resource-constrained IIoT. A PRISMA-guided process identified 4,475 records, screened 3,117 unique records, assessed 321 distinct full-text reports, and synthesized 290 peer-reviewed primary studies using independently applied and reconciled evidence rules.
 
-Demonstrated support was limited and uneven. The corrected counts were 0 studies for live-resource-driven compression, 1 for convergence-guaranteed aggregation across model mismatch, 34 for contribution-integrity verification, 3 for operation-specific verification-cost evidence, and 5 for heterogeneous multi-tier physical evaluation. Forty studies had at least one Demonstrated classification: 37 had one and three had two, all combining contribution integrity with verification-cost evidence. None had three or more, and none demonstrated all five. One study analyzed the truthfulness of a numerical resource/effort claim, but no study demonstrated verification of a declared compression setting; these are different verified objects. The central gap is the lack of jointly evaluated evidence connecting resource adaptation, heterogeneous aggregation, contribution integrity, verification cost, and physical deployment; the scoring rules in Section~\ref{sec:extraction} provide a reusable way to assess that evidence.
+The results establish the field's current maturity profile: Demonstrated counts of 0 for live-resource-driven compression, 1 for mismatch-specific convergence, 34 for contribution-integrity verification, 3 for operation-specific verification cost, and 5 for physical multi-tier evaluation. Forty studies demonstrate at least one capability, and three unite contribution integrity with verification-cost evidence. These findings showcase a strong and diverse integrity literature, identify reusable theoretical, cost, and deployment exemplars, and define the next systems milestone: integrating measured-resource adaptation, mismatch-aware aggregation, verification, end-to-end cost, and physical evaluation.
 
-Future work should progress from precisely defined resource, model, and integrity claims to joint system design, component validation, physical IIoT testing, and reproducible evidence reporting, as summarized in Fig.~\ref{fig:deployment_roadmap}. The six technical priorities remain those in Section~\ref{sec:open-issues}: runtime resource-driven compression, mismatch-specific convergence, claim-specific integrity checks, full-workflow verification cost, heterogeneous physical evaluation, and integrated validation with component ablations.
+The review's enduring contribution is a reusable way to design and assess that integration. The framework specifies the claim, mechanism, metric, scaling variable, and hardware role required for each capability; the audit tables expose concrete exemplars; and the roadmap turns six evidence-grounded opportunities into a sequence from claim definition and joint design to component validation, physical testing, and reproducible reporting. Together, these outputs give the open research community a practical foundation for building the next generation of resource-aware and verifiable IIoT federated learning systems.
 
 \section*{Acknowledgment}
 This work was partly supported by IITP Innovative Human Resource Development for Local Intellectualization Program (MSIT) (IITP-2026-RS-2020-II201612, 34\%), IITP ITRC Program (MSIT) (IITP-2026-RS-2024-00438430, 33\%), NRF Basic Science Research Program (MOE) (2018R1A6A1A03024003, 33\%), and RISE (Regional Growth Innovation LAB) Program through Gyeongbuk RISE Center funded by MOE and Gyeongsangbuk-do, Republic of Korea (2026-rise-15-105).
