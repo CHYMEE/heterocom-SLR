@@ -81,7 +81,7 @@ On this basis, the review examines how the included primary studies address five
 \begin{enumerate}
   \item How are compression settings selected for clients with different or changing resource profiles?
   \item How are differently sized or represented client updates aggregated, and what convergence analysis is provided?
-  \item Which specified contribution properties---identity, provenance, artifact integrity, execution correctness, contribution quality, or resource/compression truth---are checked against explicit rules, by what mechanisms, and with what evidence?
+  \item Which specified contribution properties, including identity, provenance, artifact integrity, execution correctness, contribution quality, and resource/compression truth, are checked against explicit rules, by what mechanisms, and with what evidence?
   \item For each verification operation, how does per-operation cost scale with its stated variable, and what proof-generation, ledger-interaction, and total-workflow overhead is reported?
   \item Which studies evaluate FL on at least two distinct physical hardware tiers, with the device roles and physical placement established?
   \item Which combinations of the five capabilities co-occur within the same study, and which combinations are not represented?
@@ -90,7 +90,7 @@ RQ1--RQ5 assess the capabilities independently, and RQ6 maps their co-occurrence
 
 Accordingly, the contributions of this review are:
 \begin{itemize}
-  \item A five-capability assessment framework that translates the review's evidence dimensions---live resource-aware compression, aggregation under model mismatch, contribution-integrity verification, operation-specific verification cost, and heterogeneous physical validation---into explicit, reproducible Demonstrated, Partially demonstrated, and Not demonstrated/reported rules;
+  \item A five-capability assessment framework that translates the review's evidence dimensions, including live resource-aware compression, aggregation under model mismatch, contribution-integrity verification, operation-specific verification cost, and heterogeneous physical validation, into explicit, reproducible Demonstrated, Partially demonstrated, and Not demonstrated/reported rules;
   \item A structured synthesis of 290 peer-reviewed studies that distinguishes proposed mechanisms from demonstrated evidence and links each classification to the reported metric, verified object, scaling variable, and physical hardware role;
   \item A quantified capability and co-occurrence map that identifies contribution integrity as the strongest demonstrated area and pinpoints live-resource adaptation and three-or-more-capability integration as high-value research opportunities;
   \item Six evidence-grounded open research issues: compression controlled by measured device resources, convergence analysis for the implemented model mismatch, verification of contribution, execution, and resource claims, verification efficiency across the complete workflow, validation on physical hardware with industrial workloads, and joint design of adaptation, aggregation, and verification; and
@@ -278,7 +278,7 @@ to the present study. Years indicate publication years, not search periods.}
 & Verification, auditing, reputation, privacy, and aggregation defenses. \\
 
 \textbf{This work}
-& ---
+& 2026
 & \textbf{Heterogeneous-compression FL and blockchain verification
 for constrained IIoT}
 & \textbf{Five-capability assessment: live-resource compression,
@@ -513,7 +513,7 @@ Reporting characteristics were extracted through the threat-model, experimental-
 \par\noindent (b)~\textit{Formal analysis:} cryptographic security proofs and soundness analyses \cite{265_wang2026dvfl,97_yang2023trustdfl,27_yang2025lightweight}, game-theoretic equilibrium analysis \cite{34_he2023game,127_han2025repeated}, incentive compatibility, truthfulness, and individual rationality \cite{110_ouyang2023towards,267_wang2025blockchain}, and automated ProVerif protocol verification \cite{208_khor2026blockchain}.
 \par\noindent (c)~\textit{Attack experiments:} model accuracy under label-poisoning attacks \cite{147_chen2024blockchain}, robustness against random-gradient and Byzantine sign-flipping attacks \cite{8_qin2025improved,154_du2023credit}, resilience to targeted attacks on local clients \cite{53_wan2024research}, and detection, localization, and classification of malicious network nodes \cite{124_gebremariam2023blockchain}.
 
-\textit{4. Capability score (c).} Screening question: does the study identify and verify a specific contribution property---identity, provenance, artifact integrity, execution correctness, contribution quality, or a resource/compression claim---against an explicit acceptance rule?
+\textit{4. Capability score (c).} Screening question: does the study identify and verify a specific contribution property, such as identity, provenance, artifact integrity, execution correctness, contribution quality, or a resource/compression claim, against an explicit acceptance rule?
 \par\noindent (a)~\textit{Demonstrated:} the exact contribution property, verification rule, and supporting formal or experimental evidence are reported.
 \par\noindent (b)~\textit{Partially demonstrated:} the study authenticates, records, or binds a contribution claim, but does not establish the truth of the claimed property or provides incomplete evidence.
 \par\noindent (c)~\textit{Not demonstrated/reported:} the study provides only generic Byzantine or poisoning defenses, passive logging, or no check of a specified contribution property.
@@ -630,7 +630,7 @@ The full-text audit assessed 321 distinct reports represented by 323 entries and
     % @{\hspace{1.25em}}>{\raggedright\arraybackslash}X@{}
   % }
     % \toprule
-    % \textbf{Report---Title} & \textbf{Recorded exclusion reason} \\
+    % \textbf{Report title} & \textbf{Recorded exclusion reason} \\
     % \midrule
     % Byzantine-Fault-Tolerant FL for IoV & Not recorded; earlier rating: Include \\
     % Hierarchical Blockchain Secure Aggregation for IoV & Off-vertical: IoV \\
@@ -1127,7 +1127,7 @@ Table~\ref{tab:rq3-yes-a} classifies the 39 candidates by target, mechanism, and
 
 % Legacy 39-row draft table disabled; it is not part of the reconciled evidence or supplement.
 \iffalse
-% ---------- Table VIII: first part ----------
+% Table VIII, first part
 \begin{table}[!t]
   \caption{Contribution-integrity claims, mechanisms,
   reported evidence, and limitations}
@@ -1245,7 +1245,7 @@ Table~\ref{tab:rq3-yes-a} classifies the 39 candidates by target, mechanism, and
 \end{table}
 
 
-% ---------- Table VIII: continued ----------
+% Table VIII, continued
 % Repeat the preceding table number.
 \begin{table}[!t]
   \addtocounter{table}{-1}
@@ -1526,7 +1526,7 @@ Table~\ref{tab:rq3-yes-a} classifies the 39 candidates by target, mechanism, and
 % \bottomrule
 % \end{tabular}
 % \end{table*}
-% ---------- Table VIII: continued, next 10 studies ----------
+% Table VIII, continued, next 10 studies
 \begin{table}[!t]
   \addtocounter{table}{-1}
   \caption[]{Contribution-integrity claims, mechanisms,
@@ -1654,7 +1654,7 @@ Table~\ref{tab:rq3-yes-a} classifies the 39 candidates by target, mechanism, and
 \end{table}
 
 
-% ---------- Table VIII: continued, final 9 studies ----------
+% Table VIII, continued, final 9 studies
 \begin{table}[!t]
   \addtocounter{table}{-1}
   \caption[]{Contribution-integrity claims, mechanisms,
