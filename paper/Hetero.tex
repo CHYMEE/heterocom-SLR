@@ -11,6 +11,12 @@
 \usepackage{url}
 \usepackage{float}
 
+% Keep figure captions close to the visible artwork. Tables retain the
+% IEEEtran caption spacing defined by the class.
+\makeatletter
+\renewcommand{\@IEEEfigurecaptionsepspace}{\vskip 3pt\relax}
+\makeatother
+
 \ifdefined\pdfinfo
 \pdfinfo{
   /Title (Resource-Aware Compression and Blockchain Verification in Heterogeneous Federated Learning for Industrial IoT: A Systematic Literature Review)
@@ -62,7 +68,7 @@ Together, these concepts define the thematic scope of the review, visually summa
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/Figure_Keyword_Cloud_Review_Scope.png}
+  \includegraphics[width=\columnwidth,trim=5bp 30bp 5bp 0bp,clip]{figures/Figure_Keyword_Cloud_Review_Scope.png}
   \caption{Thematic keyword landscape spanning federated learning, blockchain verification, model compression, contribution integrity, resource heterogeneity, and physical evaluation.}
   \label{fig:keyword-landscape}
 \end{figure}
@@ -95,7 +101,7 @@ Section~\ref{sec:background} defines the concepts and positions the review again
 
 \begin{figure*}[!t]
   \centering
-  \includegraphics[width=1.0\textwidth]{figures/Figure_2_Paper_Structure_Glossy.png}
+  \includegraphics[width=1.0\textwidth,trim=5bp 35bp 5bp 50bp,clip]{figures/Figure_2_Paper_Structure_Glossy.png}
   \caption{Organization of the review. The upper sequence shows the progression through the seven manuscript sections, while the lower sequence summarizes the operational SLR workflow from planning and search through screening, extraction, assessment, synthesis, and research-agenda development.}
   \label{fig:paper-structure}
 \end{figure*}
@@ -125,7 +131,7 @@ In the standard server-coordinated arrangement exemplified by FedAvg~\cite{mcmah
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=\columnwidth]{figures/Heterogeneity.png}
+  \includegraphics[width=\columnwidth,trim=10bp 10bp 10bp 5bp,clip]{figures/Heterogeneity.png}
   \caption{Device-resource, data-distribution, and model-representation heterogeneity considered in this review.}
   \label{fig:heterogeneity}
 \end{figure}
@@ -430,7 +436,7 @@ Each capability column (A)--(E), answering RQ1--RQ5, is organized into sub-crite
 % \end{figure*}
 \begin{figure}[!t]
   \centering
-\includegraphics[width=\columnwidth]{figures/Figure_5_Five_Capability_Assessment_Framework.png}
+\includegraphics[width=\columnwidth,trim=15bp 8bp 15bp 15bp,clip]{figures/Figure_5_Five_Capability_Assessment_Framework.png}
 \caption{Five-capability assessment framework for RQ1--RQ5. RQ6 evaluates co-occurrence across the resulting D/P/N--NR ratings.}
   \label{fig:extraction-framework}
 \end{figure}
@@ -609,7 +615,7 @@ Figure~\ref{fig:prisma} summarizes the selection flow: 4,475 $-$ 1,346 $-$ 12 = 
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/Figure_6_PRISMA_Study_Selection.png}
+  \includegraphics[width=\columnwidth,trim=5bp 25bp 10bp 30bp,clip]{figures/Figure_6_PRISMA_Study_Selection.png}
   \caption{PRISMA-style selection flow. The 323 retrieved full-text entries comprised 321 distinct reports after two duplicates were removed; 31 reports were excluded (22 adjacent-domain, 7 without completed empirical or quantitative evaluation, 1 outside technical scope, and 1 preprint-only report).}
   \label{fig:prisma}
 \end{figure}
@@ -833,7 +839,7 @@ Figure~\ref{fig:capability-coverage} reports the corrected capability distributi
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/Figure_7_Capability_Coverage_290_Corrected.png}
+  \includegraphics[width=\columnwidth,trim=10bp 15bp 0bp 10bp,clip]{figures/Figure_7_Capability_Coverage_290_Corrected.png}
   \caption{Capability coverage across 290 included peer-reviewed studies. Each bar reports Demonstrated, Partially demonstrated, and Not demonstrated/reported counts under the operational rules.}
   \label{fig:capability-coverage}
 \end{figure}
@@ -997,7 +1003,7 @@ Thirty-four studies were classified as Demonstrated for contribution-integrity v
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/Figure_8_Contribution_Integrity_Targets_White.png}
+  \includegraphics[width=\columnwidth,trim=12bp 25bp 8bp 3bp,clip]{figures/Figure_8_Contribution_Integrity_Targets_White.png}
   \caption{Contribution-integrity targets in the 39 candidate studies. Targets are non-exclusive; counts are assignments, not numbers of Demonstrated studies.}
   \label{fig:verification_targets}
 \end{figure}
@@ -2072,7 +2078,7 @@ Figure~\ref{fig:verification_evidence_heatmap} regenerates the D/P/NR cells from
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/Figure_9_Verification_Evidence_White.png}
+  \includegraphics[width=\columnwidth,trim=30bp 75bp 10bp 30bp,clip]{figures/Figure_9_Verification_Evidence_White.png}
   \caption{Reconciled operation-specific verification and cost evidence for the eight candidate studies. D, P, and NR denote Demonstrated evidence, Partial evidence, and Not reported, respectively.}
   \label{fig:verification_evidence_heatmap}
 \end{figure}
@@ -2566,7 +2572,7 @@ After rescoring capabilities (b)--(e), 40 of the 290 studies received at least o
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/Figure_12_Final_Demonstrated_Overlap_White.png}
+  \includegraphics[width=\columnwidth,trim=5bp 215bp 0bp 235bp,clip]{figures/Figure_12_Final_Demonstrated_Overlap_White.png}
   \caption{Final Demonstrated--Demonstrated capability overlap after rescoring. Three studies demonstrate both contribution-integrity verification and operation-specific verification-cost evidence.}
   \label{fig:ratings_cooccurrence}
 \end{figure}
@@ -2624,7 +2630,7 @@ Fig.~\ref{fig:publication_year_distribution} presents the publication-year distr
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/Figure_11_Publication_Year_Distribution_White.png}
+  \includegraphics[width=\columnwidth,trim=110bp 75bp 95bp 70bp,clip]{figures/Figure_11_Publication_Year_Distribution_White.png}
   \caption{Publication-year distribution of the 290 included studies. The 2026 segment covers publications through the September~1, 2026 eligibility cutoff.}
   \label{fig:publication_year_distribution}
 \end{figure}
@@ -2824,7 +2830,7 @@ The six issues below connect each identified evidence gap to a testable question
 
 \begin{figure*}[!t]
   \centering
-  \includegraphics[width=\textwidth]{figures/Figure_15_Research_to_Deployment_Roadmap_3D_White.png}
+  \includegraphics[width=\textwidth,trim=25bp 155bp 25bp 185bp,clip]{figures/Figure_15_Research_to_Deployment_Roadmap_3D_White.png}
   \caption{Research-to-deployment roadmap for integrated resource adaptation, heterogeneous aggregation, and claim-specific blockchain verification.}
   \label{fig:deployment_roadmap}
 \end{figure*}
