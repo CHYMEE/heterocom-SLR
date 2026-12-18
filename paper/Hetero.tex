@@ -2822,6 +2822,13 @@ The central distinction is between adopting a technology and demonstrating the c
 
 The six issues below connect each identified evidence gap to a testable question, a technical direction, and the validation needed to assess it. Figure~\ref{fig:deployment_roadmap} consolidates their sequence from claim definition to deployment evidence.
 
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/Figure_15_Research_to_Deployment_Roadmap_3D_White.png}
+  \caption{Research-to-deployment roadmap for integrated resource adaptation, heterogeneous aggregation, and claim-specific blockchain verification.}
+  \label{fig:deployment_roadmap}
+\end{figure*}
+
 \subsubsection*{1. Compression controlled by measured device resources}
 
 The reviewed evidence provides limited support for compression decisions driven by measured CPU load, available memory, and energy state under changing runtime conditions. This matters because reducing transmitted bytes does not necessarily reduce local training memory or computation. A testable question is whether resource-driven compression reduces measured device costs while maintaining task performance compared with fixed and predefined-tier configurations. One direction is a controller that selects compression actions according to the current bottleneck, accounting for measurement age, monitoring overhead, and reconfiguration time. Validation should replay matched resource traces across methods and include a simple threshold-based controller as a baseline. Experiments should measure CPU demand, peak training memory, energy consumption, communication volume, and task performance over repeated rounds. Failed rounds, excluded clients, and cases with no feasible configuration should remain visible, so improvements are not inferred only from successful participants.
@@ -3023,13 +3030,6 @@ This review examined five evidence dimensions for blockchain-enabled federated l
 Demonstrated support was limited and uneven. The corrected counts were 0 studies for live-resource-driven compression, 1 for convergence-guaranteed aggregation across model mismatch, 34 for contribution-integrity verification, 3 for operation-specific verification-cost evidence, and 5 for heterogeneous multi-tier physical evaluation. Forty studies had at least one Demonstrated classification: 37 had one and three had two, all combining contribution integrity with verification-cost evidence. None had three or more, and none demonstrated all five. One study analyzed the truthfulness of a numerical resource/effort claim, but no study demonstrated verification of a declared compression setting; these are different verified objects. The central gap is the lack of jointly evaluated evidence connecting resource adaptation, heterogeneous aggregation, contribution integrity, verification cost, and physical deployment; the scoring rules in Section~\ref{sec:extraction} provide a reusable way to assess that evidence.
 
 Future work should progress from precisely defined resource, model, and integrity claims to joint system design, component validation, physical IIoT testing, and reproducible evidence reporting, as summarized in Fig.~\ref{fig:deployment_roadmap}. The six technical priorities remain those in Section~\ref{sec:open-issues}: runtime resource-driven compression, mismatch-specific convergence, claim-specific integrity checks, full-workflow verification cost, heterogeneous physical evaluation, and integrated validation with component ablations.
-
-\begin{figure*}[!t]
-  \centering
-  \includegraphics[width=\textwidth]{figures/Figure_15_Research_to_Deployment_Roadmap.png}
-  \caption{Research-to-deployment roadmap for integrated resource adaptation, heterogeneous aggregation, and claim-specific blockchain verification.}
-  \label{fig:deployment_roadmap}
-\end{figure*}
 
 \section*{Acknowledgment}
 This work was partly supported by IITP Innovative Human Resource Development for Local Intellectualization Program (MSIT) (IITP-2026-RS-2020-II201612, 34\%), IITP ITRC Program (MSIT) (IITP-2026-RS-2024-00438430, 33\%), NRF Basic Science Research Program (MOE) (2018R1A6A1A03024003, 33\%), and RISE (Regional Growth Innovation LAB) Program through Gyeongbuk RISE Center funded by MOE and Gyeongsangbuk-do, Republic of Korea (2026-rise-15-105).
