@@ -292,7 +292,7 @@ and physical hardware evaluation}. \\
 \subsection{Planning the Review}
 \label{subsec:design}
 
-PRISMA 2020~\cite{page2021prisma} guided the selection flow and applicable reporting items; PRISMA-S~\cite{rethlefsen2021prismas} guided reporting of sources, dates, query concepts, citation searching, and deduplication. Quantitative-synthesis items concerning effect measures, meta-analysis, heterogeneity, and sensitivity analysis were not applicable because this review uses descriptive synthesis. PRISMA-S items for trial registries and search updates were also not applicable. The scope was defined with the Population, Intervention, Comparison, Outcome, and Context (PICOC) framework, summarized in Table~\ref{tab:picoc}.
+PRISMA 2020~\cite{page2021prisma} guided the selection flow and reporting items; PRISMA-S~\cite{rethlefsen2021prismas} guided reporting of sources, dates, query concepts, citation searching, and deduplication. The scope was defined with the Population, Intervention, Comparison, Outcome, and Context (PICOC) framework, summarized in Table~\ref{tab:picoc}.
 
 \begin{table}[t]
 \caption{PICOC Framework}
@@ -327,7 +327,7 @@ The six research questions are those stated in Section~\ref{sec:rqs}: RQ1--RQ5 e
 \subsubsection{Information sources and search}
 \label{subsec:search}
 
-The search covered IEEE Xplore, ACM Digital Library, Google Scholar, Web of Science, and Scopus. Searches ran from July 1 through September 1, 2026, covering publications from 2022 through September 1, 2026. Five master concept queries, one per capability column (A)--(E), were used to generate candidates. For Google Scholar, the five queries were run separately and every result retrievable through the final displayed results page on the search date was exported to Zotero; the resulting column totals were 170, 151, 177, 193, and 175 (Table~\ref{tab:stage1}). Table~\ref{tab:search-terms} records the master blocks; it is not a database-execution log.
+The search covered IEEE Xplore, ACM Digital Library, Google Scholar, Web of Science, and Scopus. Searches ran from July 1 through September 1, 2026, covering publications from 2022 through September 1, 2026. Five master concept queries, one per capability column (A)--(E), were used to generate candidates. For Google Scholar, the five queries were run separately and every result retrievable through the final displayed results page on the search date was exported to Zotero; the resulting column totals were 170, 151, 177, 193, and 175 (Table~\ref{tab:stage1}). Table~\ref{tab:search-terms} presents the master concept blocks and capability queries used for candidate generation.
 
 \begin{table}[t]
 \caption{Master concept blocks and capability queries used for candidate generation.}
@@ -431,7 +431,7 @@ Each capability column (A)--(E), answering RQ1--RQ5, is organized into sub-crite
 \begin{figure}[!t]
   \centering
 \includegraphics[width=\columnwidth]{figures/Figure_5_Five_Capability_Assessment_Framework.png}
-\caption{Five-capability assessment framework.}
+\caption{Five-capability assessment framework for RQ1--RQ5. RQ6 evaluates co-occurrence across the resulting D/P/N--NR ratings.}
   \label{fig:extraction-framework}
 \end{figure}
 Reporting characteristics were extracted through the threat-model, experimental-design, baseline, reproducibility, hardware-role, theorem-alignment, and blockchain-cost fields. The corresponding evidence is reported under RQ2--RQ5 and in Tables~\ref{tab:rq2-evidence-check}, \ref{tab:rq4-yes}, and \ref{tab:rq5-yes}.
@@ -744,7 +744,7 @@ Reconciliation identified 323 full-text entries. Two entries duplicated retained
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/Figure_6_Inter_Assessor_Reliability_Updated.png}
+  \includegraphics[width=\columnwidth]{figures/Figure_Reviewer_Agreement_Screening.png}
   \caption{Reviewer agreement across title/abstract screening (approximately 91\%; $\kappa\approx0.61$; $n=3{,}117$) and full-text screening (297/323 decisions; 91.95\%; $\kappa=0.613$). Full-text agreement comprised 272 agreed inclusions and 25 agreed exclusions; 26 disagreements were reconciled.}
   \label{fig:kappa}
 \end{figure}
@@ -833,21 +833,21 @@ Figure~\ref{fig:capability-coverage} reports the corrected capability distributi
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/Figure_7_Capability_Coverage_290.pdf}
+  \includegraphics[width=\columnwidth]{figures/Figure_7_Capability_Coverage_290_Corrected.png}
   \caption{Capability coverage across 290 included peer-reviewed studies. Each bar reports Demonstrated, Partially demonstrated, and Not demonstrated/reported counts under the operational rules.}
   \label{fig:capability-coverage}
 \end{figure}
 
 \subsubsection*{1) RQ1: Live-Resource-Driven Compression}
 
-No study was classified as Demonstrated for live-resource-driven compression; one was classified as Partially demonstrated. The criterion examines whether compression settings respond to current CPU, memory, or battery conditions, distinguishing this adaptation from fixed settings, predefined device classes, and settings based on model characteristics. The only Partially demonstrated rating went to FederatedChain-SCF~\cite{174_zhai2025blockchain}, a blockchain-based FL framework for smart supply-chain finance. Its compression adapts at runtime to gradient magnitude and available bandwidth, but it does not use measured CPU, memory, or battery conditions. A different compression mechanism appears in \textit{Decentralized Communication-assisted Sensing based on Federated Learning Framework for IIoT} \cite{175_jin2023decentralized}. The study uses magnitude-based adaptive masks and client-specific sparsity, with global model sparsity configured at 50\%. The extraction records report communication reduction, but the compression mechanism is not selected from live CPU, memory, or battery measurements. Both reviewers consequently assigned Not demonstrated/reported for this criterion.
+No study was classified as Demonstrated for live-resource-driven compression; one was classified as Partially demonstrated. The criterion examines whether compression settings respond to current CPU, memory, or battery conditions, distinguishing this adaptation from fixed settings, predefined device classes, and settings based on model characteristics. The only Partially demonstrated rating went to FederatedChain-SCF~\cite{174_zhai2025blockchain}, a blockchain-based FL framework for smart supply-chain finance. Its compression adapts at runtime to gradient magnitude and available bandwidth, but it does not use measured CPU, memory, or battery conditions. The authors in~\cite{175_jin2023decentralized} use magnitude-based adaptive masks and client-specific sparsity, with global model sparsity configured at 50\%. The extraction records report communication reduction, but the compression mechanism is not selected from live CPU, memory, or battery measurements. Both reviewers consequently assigned Not demonstrated/reported for this criterion.
 
 \subsubsection*{2) RQ2: Aggregation Across Mismatched Model Sizes With Convergence Guarantees}
 % The evidence was therefore concentrated in partial or absent support, although the final classifications identified five positive cases.
 
 One study was classified as Demonstrated for convergence-guaranteed aggregation, 57 as Partially demonstrated, and 232 as Not demonstrated/reported. Convergence results differ in what they cover: asynchronous updates, a common model, or heterogeneous architectures. GP-MGFL~\cite{179_dai2024multi} gives a non-convex theorem that explicitly covers its coarse and fine model granularities and was therefore Demonstrated. Bio-IL~\cite{298_hao2025bio} analyzes heterogeneous local architectures, but its extracted bounds do not establish coverage of its fusion mapping. SEPP-FLBC~\cite{64_feng2025sepp} gives a formal bound for a common model, and the communication-assisted sensing framework~\cite{175_jin2023decentralized} gives only empirical evidence; these forms of incomplete criterion coverage were classified as Partially demonstrated.
 
-% \textit{Multi-Granularity Federated Learning by Graph-Partitioning} represents a disputed assessment \cite{179_dai2024multi}. Its extraction describes cross-granularity guidance and distillation, together with a non-convex convergence theorem under stated assumptions. One reviewer assigned Partial and the other Yes. The unresolved question is whether the theorem covers the precise model-size mismatch required by the operational definition.
+% The study in~\cite{179_dai2024multi} represents a disputed assessment. Its extraction describes cross-granularity guidance and distillation, together with a non-convex convergence theorem under stated assumptions. One reviewer assigned Partial and the other Yes. The unresolved question is whether the theorem covers the precise model-size mismatch required by the operational definition.
 
 
 % iffa's feedback
@@ -992,12 +992,12 @@ Table~\ref{tab:rq2-evidence-check} audits the five studies previously recorded a
 
 % Thirty-nine studies were classified as Yes for contribution-metadata forgery, seven as Partial, and 245 as No (Table~\ref{tab:capability-assessments}). The positive classifications covered different verification targets and mechanisms. These distinctions remain relevant because verification of local execution, contribution information, and peer discovery claims does not necessarily establish protection against false compression ratio reporting. BFLP was classified as Yes \cite{330_li2026bflp}. The extraction records describe dual contribution proofs addressing data quality and training correctness. These proofs bind committed data, prescribed training, and submitted updates, making the validity of contribution claims part of the verification process. The recorded mechanism therefore extends beyond storing a hash of an uploaded model.
 % 
-% \textit{Trust-free Personalized Decentralized Learning} also received matching Yes ratings \cite{295_li2026trustfree}. Its threat model includes forged locality-sensitive hashing codes and impersonation. Commit-then-reveal procedures and logits-consistency checks are used to examine peer information. This verification target differs from BFLP’s training-correctness proofs: it concerns peer-discovery and similarity claims. Neither assessment should automatically be interpreted as evidence of protection against false compression-ratio reporting. The extraction records also contain cases where the boundary between authenticated metadata and verified execution remains disputed. Leash-FL combines signed training-effort metadata, update screening, authentication, and rollback mechanisms \cite{70_salim2025lightweight}. However, the recorded limitations distinguish these integrity mechanisms from evaluated client-execution or compression-metadata attestation. The positive classification should therefore not be presented as evidence that every form of contribution forgery was addressed.
+% The study in~\cite{295_li2026trustfree} also received matching Yes ratings. Its threat model includes forged locality-sensitive hashing codes and impersonation. Commit-then-reveal procedures and logits-consistency checks are used to examine peer information. This verification target differs from BFLP’s training-correctness proofs: it concerns peer-discovery and similarity claims. Neither assessment should automatically be interpreted as evidence of protection against false compression-ratio reporting. The extraction records also contain cases where the boundary between authenticated metadata and verified execution remains disputed. Leash-FL combines signed training-effort metadata, update screening, authentication, and rollback mechanisms \cite{70_salim2025lightweight}. However, the recorded limitations distinguish these integrity mechanisms from evaluated client-execution or compression-metadata attestation. The positive classification should therefore not be presented as evidence that every form of contribution forgery was addressed.
 Thirty-four studies were classified as Demonstrated for contribution-integrity verification, 12 as Partially demonstrated, and 244 as Not demonstrated/reported. Figure~\ref{fig:verification_targets} summarizes the six distinct checking targets: identity, provenance, artifact integrity, execution correctness, contribution quality, and resource/effort claims. Targets are non-exclusive across the 39 candidate studies. The single resource/effort assignment is the truthfulness analysis in~\cite{267_wang2025blockchain}; it does not concern a declared compression configuration.
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/Figure_8_Contribution_Integrity_Targets_Corrected.pdf}
+  \includegraphics[width=\columnwidth]{figures/Figure_8_Contribution_Integrity_Targets_White.png}
   \caption{Contribution-integrity targets in the 39 candidate studies. Targets are non-exclusive; counts are assignments, not numbers of Demonstrated studies.}
   \label{fig:verification_targets}
 \end{figure}
@@ -2072,7 +2072,7 @@ Figure~\ref{fig:verification_evidence_heatmap} regenerates the D/P/NR cells from
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/Figure_9_Verification_Evidence_Preserved.png}
+  \includegraphics[width=\columnwidth]{figures/Figure_9_Verification_Evidence_White.png}
   \caption{Reconciled operation-specific verification and cost evidence for the eight candidate studies. D, P, and NR denote Demonstrated evidence, Partial evidence, and Not reported, respectively.}
   \label{fig:verification_evidence_heatmap}
 \end{figure}
@@ -2093,7 +2093,7 @@ Fig.~\ref{fig:hardware_tiers_roles} maps representative hardware platforms to th
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/Figure_10_Hardware_Tiers_and_Roles_Preserved_Icons.png}
+  \includegraphics[width=\columnwidth]{figures/Figure_10_Hardware_Tiers_and_Roles_Corrected_White.png}
   \caption{Representative hardware platforms and their reported evaluation roles.}
   \label{fig:hardware_tiers_roles}
 \end{figure}
@@ -2562,7 +2562,14 @@ not the number allocated to FL.
 \end{table}
 
 \subsubsection*{6) RQ6: Capability Co-occurrence}
-After rescoring capabilities (b)--(e), 40 of the 290 studies received at least one Demonstrated classification: 37 for exactly one capability and three for exactly two. All three Demonstrated--Demonstrated overlaps combine contribution-integrity verification with operation-specific verification-cost evidence~\cite{97_yang2023trustdfl,98_bellachia2025verifbfl,330_li2026bflp}. No study received three or more Demonstrated classifications, and none demonstrated all five because capability (a) had no Demonstrated case. Partially demonstrated classifications are not counted as fully satisfied capabilities. For audit traceability, Fig.~\ref{fig:ratings_cooccurrence} separately reproduces the Yes--Yes overlaps in the recorded assessments; these are not the final Demonstrated--Demonstrated counts after rescoring.
+After rescoring capabilities (b)--(e), 40 of the 290 studies received at least one Demonstrated classification: 37 for exactly one capability and three for exactly two. All three Demonstrated--Demonstrated overlaps combine contribution-integrity verification with operation-specific verification-cost evidence~\cite{97_yang2023trustdfl,98_bellachia2025verifbfl,330_li2026bflp}. No study received three or more Demonstrated classifications, and none demonstrated all five because capability (a) had no Demonstrated case. Partially demonstrated classifications are not counted as fully satisfied capabilities. Figure~\ref{fig:ratings_cooccurrence} summarizes the final Demonstrated--Demonstrated overlap after rescoring.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/Figure_12_Final_Demonstrated_Overlap_White.png}
+  \caption{Final Demonstrated--Demonstrated capability overlap after rescoring. Three studies demonstrate both contribution-integrity verification and operation-specific verification-cost evidence.}
+  \label{fig:ratings_cooccurrence}
+\end{figure}
 
 % \begin{table}[!t]
   % \caption{Studies rated Yes on two capabilities, grouped by capability pair}
@@ -2617,16 +2624,9 @@ Fig.~\ref{fig:publication_year_distribution} presents the publication-year distr
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/Figure_11_Publication_Year_Distribution_290_Preserved_Icons.pdf}
-  \caption{Publication-year distribution of the 290 included studies. The 2026 bar covers publications through the September~1, 2026 eligibility cutoff.}
+  \includegraphics[width=\columnwidth]{figures/Figure_11_Publication_Year_Distribution_White.png}
+  \caption{Publication-year distribution of the 290 included studies. The 2026 segment covers publications through the September~1, 2026 eligibility cutoff.}
   \label{fig:publication_year_distribution}
-\end{figure}
-
-\begin{figure}[!t]
-  \centering
-  \includegraphics[width=\columnwidth]{figures/Figure_12_Observed_Capability_Overlaps_Upgraded.pdf}
-  \caption{Observed capability overlaps based on Yes--Yes classifications in the recorded assessments.}
-  \label{fig:ratings_cooccurrence}
 \end{figure}
 
 % The included studies were published from 2022 to 2026 (Table~\ref{tab:publication-year-distribution}). The largest group was published in 2025. Together, 2025 and 2026 account for 192 studies, or 65.98\% of the included set.
